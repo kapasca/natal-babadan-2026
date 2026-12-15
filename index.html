@@ -1,1376 +1,1275 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pemetaan Rencana Kehadiran Misa Natal 2026 — Paroki Gereja Babadan</title>
-    <meta name="description" content="Survei singkat pemetaan perkiraan kehadiran umat pada Misa Natal 2026 Paroki Gereja Babadan." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-      :root {
-        --bg: #faf8f5;
-        --surface: #ffffff;
-        --surface-soft: #f4efe8;
-        --border: #e2dbd0;
-        --border-strong: #c9bfa9;
-        --text: #1e2421;
-        --text-muted: #56605b;
-        --primary: #1f5c47;
-        --primary-hover: #174736;
-        --primary-soft: #e7f2ee;
-        --accent: #a63a2b;
-        --accent-soft: #fbece9;
-        --gold: #9a6b19;
-        --gold-soft: #fdf5e4;
-        --radius-lg: 18px;
-        --radius-md: 12px;
-        --shadow: 0 6px 24px rgba(30, 36, 33, 0.06);
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemetaan Rencana Kehadiran Misa Natal 2026 — Gereja St. Petrus &amp; Paulus Babadan Yogyakarta</title>
+  <meta name="description" content="Survei singkat pemetaan perkiraan kehadiran umat pada Misa Natal 2026 Gereja St. Petrus & Paulus Babadan Yogyakarta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EFE8;
+      --border: #E2DBD0;
+      --border-strong: #C9BFA9;
+      --text: #1E2421;
+      --text-muted: #56605B;
+      --primary: #1F5C47;
+      --primary-hover: #174736;
+      --primary-soft: #E7F2EE;
+      --accent: #A63A2B;
+      --accent-soft: #FBECE9;
+      --gold-soft: #FDF5E4;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow: 0 4px 18px rgba(30, 36, 33, 0.05);
+    }
 
-      * {
-        box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent;
-      }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-      body {
-        margin: 0;
-        font-family:
-          "Plus Jakarta Sans",
-          -apple-system,
-          BlinkMacSystemFont,
-          sans-serif;
-        background-color: var(--bg);
-        color: var(--text);
-        font-size: 16px;
-        line-height: 1.6;
-        padding-bottom: 48px;
-      }
+    html {
+      overflow-x: hidden;
+    }
 
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.55;
+      padding-bottom: 40px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px;
+    }
+
+    /* Header / Kop */
+    .hero {
+      background: linear-gradient(145deg, #1F5C47 0%, #154032 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-kicker {
+      display: block;
+      font-size: clamp(14.5px, 3.6vw, 17px);
+      font-weight: 600;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px 0;
+      font-size: clamp(23px, 6vw, 30px);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .hero-greeting {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .hero-intro {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-note {
+      margin-top: 13px;
+      padding: 11px 13px;
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #F3C96B;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #FFFDF8;
+    }
+
+    /* Card Umum */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 600px) {
       .container {
-        max-width: 760px;
-        margin: 0 auto;
         padding: 20px 16px;
       }
-
-      /* Header / Kop */
       .hero {
-        background: linear-gradient(145deg, #1f5c47 0%, #164233 100%);
-        color: #ffffff;
-        border-radius: var(--radius-lg);
-        padding: 26px 22px;
-        margin-bottom: 20px;
-        box-shadow: var(--shadow);
+        padding: 24px 22px;
       }
-
-      .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(255, 255, 255, 0.14);
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        margin-bottom: 12px;
-      }
-
-      .hero h1 {
-        margin: 0 0 10px 0;
-        font-size: clamp(22px, 4.5vw, 28px);
-        line-height: 1.28;
-        font-weight: 800;
-      }
-
-      .hero p {
-        margin: 0;
-        font-size: 15.5px;
-        line-height: 1.55;
-        color: rgba(255, 255, 255, 0.92);
-      }
-
-      .hero-note {
-        margin-top: 14px;
-        padding: 12px 14px;
-        background: rgba(255, 255, 255, 0.11);
-        border-left: 4px solid #f3c96b;
-        border-radius: 8px;
-        font-size: 14.5px;
-        color: #fffdf8;
-      }
-
-      /* Card Umum */
       .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
         padding: 22px 20px;
-        margin-bottom: 20px;
-        box-shadow: var(--shadow);
       }
+    }
 
-      .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-bottom: 16px;
-      }
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 20px;
+    }
 
-      .section-title {
-        margin: 0;
-        font-size: 19px;
-        font-weight: 800;
-        color: var(--text);
-      }
+    .form-label {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
 
-      .section-subtitle {
-        margin: 4px 0 0 0;
-        font-size: 14.5px;
-        color: var(--text-muted);
-      }
+    .req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
 
-      /* Live Indicator Pill */
-      .live-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--primary-soft);
-        color: var(--primary);
-        border: 1px solid #c3dfd5;
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 700;
-        white-space: nowrap;
-      }
+    .form-hint {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+    }
 
-      .live-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #1d8f63;
-        animation: pulse 1.8s infinite;
-      }
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
 
-      @keyframes pulse {
-        0% {
-          box-shadow: 0 0 0 0 rgba(29, 143, 99, 0.55);
-        }
-        70% {
-          box-shadow: 0 0 0 8px rgba(29, 143, 99, 0);
-        }
-        100% {
-          box-shadow: 0 0 0 0 rgba(29, 143, 99, 0);
-        }
-      }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 92, 71, 0.15);
+    }
 
-      /* Live Counter Grid */
-      .schedule-stats-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-      }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
 
-      @media (max-width: 620px) {
-        .schedule-stats-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .stat-card {
-        border: 1.5px solid var(--border);
-        background: var(--bg);
-        border-radius: var(--radius-md);
-        padding: 16px;
-        transition:
-          border-color 0.2s ease,
-          transform 0.2s ease;
-      }
-
-      .stat-card.is-peak {
-        border-color: #d69b36;
-        background: #fffdf7;
-      }
-
-      .stat-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 6px;
-      }
-
-      .stat-day {
-        font-size: 13px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-        color: var(--primary);
-      }
-
-      .peak-badge {
-        font-size: 12px;
-        font-weight: 700;
-        background: var(--gold-soft);
-        color: var(--gold);
-        border: 1px solid #ebd39d;
-        padding: 3px 9px;
-        border-radius: 999px;
-      }
-
-      .lengang-badge {
-        font-size: 12px;
-        font-weight: 700;
-        background: var(--primary-soft);
-        color: var(--primary);
-        padding: 3px 9px;
-        border-radius: 999px;
-      }
-
-      .stat-time {
-        font-size: 20px;
-        font-weight: 800;
-        color: var(--text);
-        margin-bottom: 2px;
-      }
-
-      .stat-priest {
-        font-size: 13.5px;
-        color: var(--text-muted);
-        margin-bottom: 12px;
-        min-height: 21px;
-      }
-
-      .stat-number-row {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 8px;
-        margin-bottom: 8px;
-      }
-
-      .stat-count {
-        font-size: 30px;
-        font-weight: 800;
-        line-height: 1.1;
-        color: var(--text);
-      }
-
-      .stat-count span {
-        font-size: 14.5px;
-        font-weight: 600;
-        color: var(--text-muted);
-      }
-
-      .stat-kk {
-        font-size: 13.5px;
-        font-weight: 600;
-        color: var(--text-muted);
-      }
-
-      .progress-track {
-        width: 100%;
-        height: 9px;
-        background: #e6dfd5;
-        border-radius: 999px;
-        overflow: hidden;
-      }
-
-      .progress-fill {
-        height: 100%;
-        width: 0%;
-        background: var(--primary);
-        border-radius: 999px;
-        transition: width 0.5s ease;
-      }
-
-      .stat-card.is-peak .progress-fill {
-        background: #c6831e;
-      }
-
-      .update-meta {
-        margin-top: 12px;
-        font-size: 13px;
-        color: var(--text-muted);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      /* Form Controls */
-      .form-group {
-        margin-bottom: 22px;
-      }
-
-      .form-label {
-        display: block;
-        font-size: 16.5px;
-        font-weight: 700;
-        margin-bottom: 6px;
-        color: var(--text);
-      }
-
-      .req {
-        color: var(--accent);
-        margin-left: 2px;
-      }
-
-      .form-hint {
-        display: block;
-        font-size: 14px;
-        color: var(--text-muted);
-        margin-bottom: 10px;
-      }
-
-      input[type="text"],
-      input[type="number"],
-      select {
-        width: 100%;
-        min-height: 50px;
-        padding: 12px 14px;
-        font-family: inherit;
-        font-size: 16px;
-        color: var(--text);
-        background: #ffffff;
-        border: 1.5px solid var(--border-strong);
-        border-radius: var(--radius-md);
-        transition:
-          border-color 0.15s ease,
-          box-shadow 0.15s ease;
-      }
-
-      input[type="text"]:focus,
-      input[type="number"]:focus,
-      select:focus {
-        outline: none;
-        border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(31, 92, 71, 0.15);
-      }
-
+    @media (max-width: 560px) {
       .two-col {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        grid-template-columns: 1fr;
       }
+    }
 
-      @media (max-width: 560px) {
-        .two-col {
-          grid-template-columns: 1fr;
-        }
-      }
+    /* Kelompok Jadwal Malam Natal & Hari Raya Natal */
+    .mass-groups {
+      display: grid;
+      gap: 12px;
+    }
 
-      /* Radio Cards untuk Jadwal Misa */
-      .radio-cards {
-        display: grid;
-        gap: 10px;
-      }
+    .mass-group-box {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
 
-      .radio-option {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 14px 16px;
-        border: 1.5px solid var(--border-strong);
-        border-radius: var(--radius-md);
-        background: #ffffff;
-        cursor: pointer;
-        min-height: 54px;
-        transition: all 0.15s ease;
-      }
+    .mass-group-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
 
-      .radio-option:hover {
-        border-color: var(--primary);
-        background: #fafdfc;
-      }
+    .mass-options {
+      display: grid;
+      gap: 8px;
+    }
 
-      .radio-option input[type="radio"] {
-        width: 22px;
-        height: 22px;
-        margin-top: 2px;
-        accent-color: var(--primary);
-        flex-shrink: 0;
-        cursor: pointer;
-      }
+    .mass-check-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: #FFFFFF;
+      cursor: pointer;
+      min-height: 48px;
+      transition: all 0.15s ease;
+    }
 
-      .radio-option.selected {
-        border-color: var(--primary);
-        background: var(--primary-soft);
-      }
+    .mass-check-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
 
-      .radio-text-main {
-        font-weight: 700;
-        font-size: 16px;
-        display: block;
-      }
+    .mass-check-card input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
 
-      .radio-text-sub {
-        font-size: 14px;
-        color: var(--text-muted);
-        display: block;
-        margin-top: 2px;
-      }
+    .mass-time-label {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
 
-      /* Pemilih Jumlah Orang */
+    /* Pemilih Jumlah Orang */
+    .quick-numbers {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    @media (max-width: 420px) {
       .quick-numbers {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 10px;
+        grid-template-columns: repeat(3, 1fr);
       }
+    }
 
-      .num-pill {
-        min-width: 50px;
-        min-height: 48px;
-        padding: 10px 14px;
-        border-radius: var(--radius-md);
-        border: 1.5px solid var(--border-strong);
-        background: #ffffff;
-        font-family: inherit;
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--text);
-        cursor: pointer;
-      }
+    .num-pill {
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
 
-      .num-pill.active {
-        background: var(--primary);
-        color: #ffffff;
-        border-color: var(--primary);
-      }
+    .num-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
 
-      /* Transportasi List */
-      .transport-list {
-        display: grid;
-        gap: 10px;
-      }
+    /* Transportasi List */
+    .transport-list {
+      display: grid;
+      gap: 9px;
+    }
 
-      .transport-item {
-        border: 1.5px solid var(--border-strong);
-        border-radius: var(--radius-md);
-        padding: 12px 14px;
-        background: #ffffff;
-      }
+    .transport-item {
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: #FFFFFF;
+    }
 
-      .transport-item.checked {
-        border-color: var(--primary);
-        background: #f6fbf9;
-      }
+    .transport-item.checked {
+      border-color: var(--primary);
+      background: #F6FBF9;
+    }
 
-      .transport-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        min-height: 36px;
-      }
+    .transport-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-      .check-label {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 16px;
-        font-weight: 600;
-        cursor: pointer;
-        flex: 1;
-        min-height: 40px;
-      }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1 1 190px;
+      min-height: 38px;
+    }
 
-      .check-label input[type="checkbox"] {
-        width: 22px;
-        height: 22px;
-        accent-color: var(--primary);
-        flex-shrink: 0;
-        cursor: pointer;
-      }
+    .check-label input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
 
-      .stepper {
-        display: none;
-        align-items: center;
-        gap: 8px;
-      }
+    .stepper {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
 
-      .transport-item.checked .stepper {
-        display: inline-flex;
-      }
+    .transport-item.checked .stepper {
+      display: inline-flex;
+    }
 
-      .stepper-btn {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-        border: 1.5px solid var(--border-strong);
-        background: #ffffff;
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--text);
-        cursor: pointer;
-      }
+    .stepper-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
 
-      .stepper input {
-        width: 64px;
-        min-height: 42px;
-        text-align: center;
-        padding: 6px;
-        font-weight: 700;
-      }
+    .stepper input {
+      width: 58px;
+      min-height: 40px;
+      text-align: center;
+      padding: 6px;
+      font-weight: 700;
+    }
 
-      .transport-other-input {
-        display: none;
-        margin-top: 10px;
-      }
+    .transport-other-input {
+      display: none;
+      margin-top: 9px;
+    }
 
-      .transport-item.checked .transport-other-input {
-        display: block;
-      }
+    .transport-item.checked .transport-other-input {
+      display: block;
+    }
 
-      /* Kebutuhan Khusus */
+    /* Kebutuhan Khusus */
+    .needs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    @media (max-width: 540px) {
       .needs-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        grid-template-columns: 1fr;
       }
+    }
 
-      @media (max-width: 560px) {
-        .needs-grid {
-          grid-template-columns: 1fr;
-        }
-      }
+    .need-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      min-height: 48px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+    }
 
-      .need-card {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 14px;
-        border: 1.5px solid var(--border-strong);
-        border-radius: var(--radius-md);
-        background: #ffffff;
-        min-height: 52px;
-        cursor: pointer;
-        font-weight: 600;
-      }
+    .need-card input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
 
-      .need-card input[type="checkbox"] {
-        width: 22px;
-        height: 22px;
-        accent-color: var(--primary);
-        flex-shrink: 0;
-      }
+    /* Alert & Banner */
+    .banner-info {
+      background: var(--gold-soft);
+      border: 1px solid #EBD39D;
+      color: #6B490E;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      margin-bottom: 16px;
+      display: none;
+    }
 
-      /* Alert & Banner */
-      .banner-info {
-        background: var(--gold-soft);
-        border: 1px solid #ebd39d;
-        color: #6b490e;
-        padding: 14px 16px;
-        border-radius: var(--radius-md);
-        font-size: 14.5px;
-        margin-bottom: 18px;
-        display: none;
-      }
+    .banner-error {
+      background: var(--accent-soft);
+      border: 1px solid #E6B3AA;
+      color: var(--accent);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
 
-      .banner-error {
-        background: var(--accent-soft);
-        border: 1px solid #e6b3aa;
-        color: var(--accent);
-        padding: 14px 16px;
-        border-radius: var(--radius-md);
-        font-size: 15px;
-        font-weight: 600;
-        margin-bottom: 16px;
-        display: none;
-      }
+    /* Submit Button */
+    .btn-submit {
+      width: 100%;
+      min-height: 54px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
 
-      /* Submit Button */
-      .btn-submit {
-        width: 100%;
-        min-height: 56px;
-        background: var(--primary);
-        color: #ffffff;
-        border: none;
-        border-radius: var(--radius-md);
-        font-family: inherit;
-        font-size: 17.5px;
-        font-weight: 800;
-        cursor: pointer;
-        transition:
-          background 0.15s ease,
-          transform 0.1s ease;
-      }
+    .btn-submit:hover {
+      background: var(--primary-hover);
+    }
 
-      .btn-submit:hover {
-        background: var(--primary-hover);
-      }
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
 
-      .btn-submit:disabled {
-        opacity: 0.65;
-        cursor: not-allowed;
-      }
+    /* Success View */
+    .success-box {
+      display: none;
+      text-align: left;
+    }
 
-      /* Success View */
-      .success-box {
-        display: none;
-        text-align: left;
-      }
+    .success-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
 
-      .success-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 14px;
-      }
+    .success-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
 
-      .success-icon {
-        width: 46px;
-        height: 46px;
-        border-radius: 50%;
-        background: var(--primary-soft);
-        color: var(--primary);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        font-weight: 800;
-        flex-shrink: 0;
-      }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14.5px;
+    }
 
-      .summary-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 14px 0;
-        font-size: 15px;
-      }
+    .summary-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
 
-      .summary-table td {
-        padding: 9px 0;
-        border-bottom: 1px solid var(--border);
-        vertical-align: top;
-      }
+    .summary-table td:first-child {
+      color: var(--text-muted);
+      width: 40%;
+      padding-right: 10px;
+    }
 
-      .summary-table td:first-child {
-        color: var(--text-muted);
-        width: 42%;
-      }
+    .summary-table td:last-child {
+      font-weight: 700;
+      word-break: break-word;
+    }
 
-      .summary-table td:last-child {
-        font-weight: 700;
-      }
+    .access-tip {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin: 12px 0;
+    }
 
-      .access-tip {
-        background: var(--primary-soft);
-        border-left: 4px solid var(--primary);
-        padding: 13px 15px;
-        border-radius: 8px;
-        font-size: 14.5px;
-        margin: 14px 0;
-      }
+    .btn-secondary {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 16px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
 
-      .btn-secondary {
-        min-height: 48px;
-        padding: 12px 18px;
-        background: #ffffff;
-        border: 1.5px solid var(--border-strong);
-        border-radius: var(--radius-md);
-        font-family: inherit;
-        font-size: 15.5px;
-        font-weight: 700;
-        color: var(--text);
-        cursor: pointer;
-      }
+    /* Card Live Compact di Paling Bawah */
+    .live-strip-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
 
-      footer {
-        text-align: center;
-        font-size: 13.5px;
-        color: var(--text-muted);
-        margin-top: 24px;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <!-- KOP / HEADER -->
-      <header class="hero">
-        <div class="hero-badge">Natal 2026 &bull; Paroki Gereja Babadan</div>
-        <h1>Pemetaan Rencana Kehadiran Misa Natal 2026</h1>
-        <p>
-          Berkah Dalem, Bapak/Ibu dan Saudara/i terkasih. Mohon kesediaannya mengisi survei singkat ini (kurang dari 1 menit) untuk membantu panitia menyiapkan tempat duduk, akses ramah
-          lansia/difabel, dan lahan parkir.
-        </p>
-        <div class="hero-note">
-          <strong>Catatan Penting:</strong> Formulir ini <strong>bukan pendaftaran tiket/kursi</strong>, melainkan perkiraan awal kehadiran umat. Satu keluarga atau rombongan cukup mengisi
-          <strong>1 kali</strong>.
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #C3DFD5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1D8F63;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(29, 143, 99, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(29, 143, 99, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(29, 143, 99, 0); }
+    }
+
+    .live-strip-caption {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .compact-stats-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .compact-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .compact-sesi {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .compact-val {
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- KOP / HEADER -->
+    <header class="hero">
+      <div class="hero-badge">Natal 2026 &bull; Gereja St. Petrus &amp; Paulus Babadan Yogyakarta</div>
+      <h1>
+        <span class="hero-kicker">Pemetaan Rencana Kehadiran</span>
+        Misa Natal 2026
+      </h1>
+      <p class="hero-greeting">Berkah Dalem, Bapak/Ibu dan Saudara/i terkasih.</p>
+      <p class="hero-intro">Mohon kesediaannya mengisi survei singkat ini untuk membantu panitia menyiapkan tempat duduk, akses ramah lansia/difabel, dan lahan parkir.</p>
+      <div class="hero-note">
+        <strong>Catatan:</strong> Formulir ini <strong>bukan pendaftaran tiket/kursi</strong>, melainkan perkiraan awal kehadiran umat. Satu keluarga atau rombongan cukup mengisi <strong>1 kali</strong>.
+      </div>
+    </header>
+
+    <!-- FORMULIR PENGISIAN UMAT -->
+    <main class="card" id="form-card">
+      <div class="banner-info" id="repeat-device-banner"></div>
+      <div class="banner-error" id="error-banner" role="alert"></div>
+
+      <form id="natal-form" novalidate>
+        <!-- 1. Nama KK / Perwakilan -->
+        <div class="form-group">
+          <label class="form-label" for="nama_perwakilan">
+            1. Nama KK atau Perwakilan Keluarga <span class="req">*</span>
+          </label>
+          <span class="form-hint">Contoh: Keluarga Budi Santoso / Ibu Maria R.</span>
+          <input type="text" id="nama_perwakilan" name="nama_perwakilan" placeholder="Masukkan nama KK atau perwakilan" required autocomplete="name" />
         </div>
-      </header>
 
-      <!-- PANTAUAN REAL-TIME PER JADWAL MISA -->
-      <section class="card" aria-labelledby="live-heading">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title" id="live-heading">Pantauan Rencana Kehadiran Saat Ini</h2>
-            <p class="section-subtitle">Perkiraan jumlah umat yang sudah tercatat pada tiap sesi misa (diperbarui otomatis).</p>
-          </div>
-          <div class="live-pill" id="live-status">
-            <span class="live-dot"></span>
-            <span>Live Update</span>
-          </div>
-        </div>
-
-        <div class="schedule-stats-grid" id="schedule-stats">
-          <!-- Diisi otomatis oleh JavaScript -->
-        </div>
-
-        <div class="update-meta">
-          <span id="last-updated-text">Memuat data terkini...</span>
-          <span>Tanpa batas kuota &bull; Sebagai gambaran kepadatan sesi</span>
-        </div>
-      </section>
-
-      <!-- FORMULIR PENGISIAN UMAT -->
-      <main class="card" id="form-card">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Isi Rencana Kehadiran Anda</h2>
-            <p class="section-subtitle">Silakan lengkapi data di bawah ini sesuai rencana keluarga/rombongan.</p>
-          </div>
-        </div>
-
-        <div class="banner-info" id="repeat-device-banner"></div>
-        <div class="banner-error" id="error-banner" role="alert"></div>
-
-        <form id="natal-form" novalidate>
-          <!-- 1. Nama KK / Perwakilan -->
-          <div class="form-group">
-            <label class="form-label" for="nama_perwakilan"> 1. Nama KK atau Perwakilan Keluarga <span class="req">*</span> </label>
-            <span class="form-hint">Contoh: Keluarga Budi Santoso / Ibu Maria R. (cukup 1 perwakilan per keluarga).</span>
-            <input type="text" id="nama_perwakilan" name="nama_perwakilan" placeholder="Masukkan nama KK atau perwakilan" required autocomplete="name" />
-          </div>
-
-          <!-- 2. Asal Wilayah & Lingkungan -->
-          <div class="form-group">
-            <label class="form-label"> 2. Asal Wilayah &amp; Lingkungan <span class="req">*</span> </label>
-            <span class="form-hint">Pilih Wilayah terlebih dahulu, lalu pilih Lingkungan Anda.</span>
-            <div class="two-col">
-              <div>
-                <select id="wilayah" name="wilayah" aria-label="Pilih Wilayah" required>
-                  <option value="">-- Pilih Wilayah --</option>
-                </select>
-              </div>
-              <div>
-                <select id="lingkungan" name="lingkungan" aria-label="Pilih Lingkungan" required disabled>
-                  <option value="">-- Pilih Lingkungan --</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. Pilihan Jadwal Misa -->
-          <div class="form-group">
-            <label class="form-label"> 3. Pilihan Jadwal Misa yang Akan Diikuti <span class="req">*</span> </label>
-            <span class="form-hint">Anda dapat mempertimbangkan sesi yang lebih lengang pada pantauan di atas.</span>
-            <div class="radio-cards" id="jadwal-options">
-              <!-- Diisi otomatis oleh JavaScript -->
-            </div>
-          </div>
-
-          <!-- 4. Perkiraan Jumlah Orang -->
-          <div class="form-group">
-            <label class="form-label" for="jumlah_orang"> 4. Perkiraan Jumlah Orang yang Hadir <span class="req">*</span> </label>
-            <span class="form-hint">Termasuk diri sendiri, pasangan, anak-anak, dan lansia yang berangkat bersama.</span>
-            <div class="quick-numbers" id="quick-numbers">
-              <button type="button" class="num-pill" data-val="1">1</button>
-              <button type="button" class="num-pill" data-val="2">2</button>
-              <button type="button" class="num-pill" data-val="3">3</button>
-              <button type="button" class="num-pill active" data-val="4">4</button>
-              <button type="button" class="num-pill" data-val="5">5</button>
-              <button type="button" class="num-pill" data-val="6">6</button>
-            </div>
-            <input type="number" id="jumlah_orang" name="jumlah_orang" min="1" max="100" value="4" required />
-          </div>
-
-          <!-- 5. Transportasi & Jumlah Unit -->
-          <div class="form-group">
-            <label class="form-label"> 5. Transportasi yang Digunakan &amp; Jumlahnya <span class="req">*</span> </label>
-            <span class="form-hint">Centang transportasi yang dipakai (boleh lebih dari satu) lalu atur jumlah unitnya.</span>
-            <div class="transport-list" id="transport-list">
-              <div class="transport-item" data-key="motor">
-                <div class="transport-row">
-                  <label class="check-label">
-                    <input type="checkbox" class="transport-check" value="motor" />
-                    <span>Motor</span>
-                  </label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi motor">&minus;</button>
-                    <input type="number" class="transport-qty" min="1" max="50" value="1" aria-label="Jumlah unit motor" />
-                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah motor">+</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="transport-item" data-key="mobil_kecil">
-                <div class="transport-row">
-                  <label class="check-label">
-                    <input type="checkbox" class="transport-check" value="mobil_kecil" />
-                    <span>Mobil kecil (Sedan / City Car / MPV / SUV)</span>
-                  </label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi mobil kecil">&minus;</button>
-                    <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah unit mobil kecil" />
-                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah mobil kecil">+</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="transport-item" data-key="mobil_besar">
-                <div class="transport-row">
-                  <label class="check-label">
-                    <input type="checkbox" class="transport-check" value="mobil_besar" />
-                    <span>Mobil besar (Elf / Hiace / Minibus / Bus)</span>
-                  </label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi mobil besar">&minus;</button>
-                    <input type="number" class="transport-qty" min="1" max="20" value="1" aria-label="Jumlah unit mobil besar" />
-                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah mobil besar">+</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="transport-item" data-key="jalan_kaki">
-                <div class="transport-row">
-                  <label class="check-label">
-                    <input type="checkbox" class="transport-check" value="jalan_kaki" />
-                    <span>Jalan kaki</span>
-                  </label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi pejalan kaki">&minus;</button>
-                    <input type="number" class="transport-qty" min="1" max="50" value="1" aria-label="Jumlah kelompok jalan kaki" />
-                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah pejalan kaki">+</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="transport-item" data-key="angkot_online">
-                <div class="transport-row">
-                  <label class="check-label">
-                    <input type="checkbox" class="transport-check" value="angkot_online" />
-                    <span>Angkutan online / Ojek online / Diantar</span>
-                  </label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi angkutan online">&minus;</button>
-                    <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah angkutan online" />
-                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah angkutan online">+</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="transport-item" data-key="lain">
-                <div class="transport-row">
-                  <label class="check-label">
-                    <input type="checkbox" class="transport-check" value="lain" />
-                    <span>Lain-lain (Sepeda, dll.)</span>
-                  </label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi transportasi lain">&minus;</button>
-                    <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah transportasi lain" />
-                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah transportasi lain">+</button>
-                  </div>
-                </div>
-                <div class="transport-other-input">
-                  <input type="text" id="transportasi_lain_jenis" placeholder="Sebutkan jenis transportasi (misal: Sepeda)" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 6. Kebutuhan Khusus -->
-          <div class="form-group">
-            <label class="form-label"> 6. Kebutuhan Khusus (Opsional) </label>
-            <span class="form-hint">Centang jika dalam rombongan ada yang membutuhkan perhatian akses khusus.</span>
-            <div class="needs-grid">
-              <label class="need-card">
-                <input type="checkbox" name="kebutuhan" value="Kursi roda" />
-                <span>Kursi roda</span>
-              </label>
-              <label class="need-card">
-                <input type="checkbox" name="kebutuhan" value="Alat bantu jalan" />
-                <span>Alat bantu jalan</span>
-              </label>
-              <label class="need-card">
-                <input type="checkbox" name="kebutuhan" value="Stroller / Bayi" />
-                <span>Stroller / Bayi</span>
-              </label>
-              <label class="need-card">
-                <input type="checkbox" name="kebutuhan" value="Lansia butuh akses dekat pintu" />
-                <span>Lansia (akses dekat pintu)</span>
-              </label>
-            </div>
-            <div style="margin-top: 10px">
-              <input type="text" id="kebutuhan_khusus_lain" placeholder="Kebutuhan khusus lainnya (jika ada)" />
-            </div>
-          </div>
-
-          <button type="submit" class="btn-submit" id="submit-btn">Kirim Rencana Kehadiran</button>
-        </form>
-
-        <!-- KARTU KONFIRMASI SETELAH SUBMIT -->
-        <div class="success-box" id="success-box">
-          <div class="success-header">
-            <div class="success-icon">&#10003;</div>
+        <!-- 2. Asal Wilayah & Lingkungan -->
+        <div class="form-group">
+          <label class="form-label">
+            2. Asal Wilayah &amp; Lingkungan <span class="req">*</span>
+          </label>
+          <span class="form-hint">Pilih Wilayah terlebih dahulu, lalu pilih Lingkungan.</span>
+          <div class="two-col">
             <div>
-              <h2 class="section-title" style="margin: 0">Terima Kasih, Data Tercatat!</h2>
-              <p class="section-subtitle" style="margin: 2px 0 0 0">Berkah Dalem. Perkiraan kehadiran Anda sudah masuk ke rekap panitia.</p>
+              <select id="wilayah" name="wilayah" aria-label="Pilih Wilayah" required>
+                <option value="">-- Pilih Wilayah --</option>
+              </select>
+            </div>
+            <div>
+              <select id="lingkungan" name="lingkungan" aria-label="Pilih Lingkungan" required disabled>
+                <option value="">-- Pilih Lingkungan --</option>
+              </select>
             </div>
           </div>
-
-          <table class="summary-table" id="summary-table"></table>
-
-          <div class="access-tip" id="access-tip" style="display: none"></div>
-
-          <button type="button" class="btn-secondary" id="reset-form-btn">Isi Lagi untuk Jadwal / Rombongan Lain</button>
         </div>
-      </main>
 
-      <footer>Panitia Natal 2026 &bull; Paroki Gereja Babadan</footer>
-    </div>
+        <!-- 3. Pilihan Jadwal Misa (Dipisah Malam Natal & Hari Raya Natal) -->
+        <div class="form-group">
+          <label class="form-label">
+            3. Rencana Jadwal Misa yang Akan Diikuti <span class="req">*</span>
+          </label>
+          <span class="form-hint">Bisa centang lebih dari satu sesi (misalnya ikut Misa Malam Natal dan juga Misa Hari Raya Natal).</span>
 
-    <script>
-      // =========================================================
-      // KONFIGURASI SUPABASE (Kredensial Publik Aman dengan RLS)
-      // =========================================================
-      const SUPABASE_URL = "https://lywxywhmrzhdgxmzjclj.supabase.co";
-      const SUPABASE_KEY = "sb_publishable_6bCsmh1N6vwuivGsQXmizQ_VBAyFtg2";
-      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+          <div class="mass-groups">
+            <div class="mass-group-box">
+              <div class="mass-group-title">Misa Malam Natal (Kamis, 24 Desember 2026)</div>
+              <div class="mass-options">
+                <label class="mass-check-card">
+                  <input type="checkbox" class="mass-check" data-group="malam" value="2026-12-24_17:00" />
+                  <span class="mass-time-label">Pukul 17:00 WIB</span>
+                </label>
+                <label class="mass-check-card">
+                  <input type="checkbox" class="mass-check" data-group="malam" value="2026-12-24_20:00" />
+                  <span class="mass-time-label">Pukul 20:00 WIB</span>
+                </label>
+              </div>
+            </div>
 
-      // =========================================================
-      // DATA MASTER JADWAL MISA & WILAYAH/LINGKUNGAN BABADAN
-      // =========================================================
-      const JADWAL_LIST = [
-        {
-          id: "2026-12-24_17:00",
-          hari: "Malam Natal • Kamis, 24 Des 2026",
-          jam: "17:00 WIB",
-          selebran: "Rm. Antonius Saptana Hadi, Pr"
-        },
-        {
-          id: "2026-12-24_20:00",
-          hari: "Malam Natal • Kamis, 24 Des 2026",
-          jam: "20:00 WIB",
-          selebran: "Rm. Jacobus Aditya Christie M., SJ"
-        },
-        {
-          id: "2026-12-25_07:00",
-          hari: "Hari Raya Natal • Jumat, 25 Des 2026",
-          jam: "07:00 WIB",
-          selebran: "Rm. Antonius Saptana Hadi, Pr"
-        },
-        {
-          id: "2026-12-25_09:00",
-          hari: "Hari Raya Natal • Jumat, 25 Des 2026",
-          jam: "09:00 WIB",
-          selebran: "Rm. Antonius Saptana Hadi, Pr"
+            <div class="mass-group-box">
+              <div class="mass-group-title">Misa Hari Raya Natal (Jumat, 25 Desember 2026)</div>
+              <div class="mass-options">
+                <label class="mass-check-card">
+                  <input type="checkbox" class="mass-check" data-group="raya" value="2026-12-25_07:00" />
+                  <span class="mass-time-label">Pukul 07:00 WIB</span>
+                </label>
+                <label class="mass-check-card">
+                  <input type="checkbox" class="mass-check" data-group="raya" value="2026-12-25_09:00" />
+                  <span class="mass-time-label">Pukul 09:00 WIB</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Perkiraan Jumlah Orang -->
+        <div class="form-group">
+          <label class="form-label" for="jumlah_orang">
+            4. Perkiraan Jumlah Orang yang Hadir <span class="req">*</span>
+          </label>
+          <span class="form-hint">Termasuk diri sendiri, pasangan, anak-anak, dan lansia.</span>
+          <div class="quick-numbers" id="quick-numbers">
+            <button type="button" class="num-pill" data-val="1">1</button>
+            <button type="button" class="num-pill" data-val="2">2</button>
+            <button type="button" class="num-pill" data-val="3">3</button>
+            <button type="button" class="num-pill active" data-val="4">4</button>
+            <button type="button" class="num-pill" data-val="5">5</button>
+            <button type="button" class="num-pill" data-val="6">6</button>
+          </div>
+          <input type="number" id="jumlah_orang" name="jumlah_orang" min="1" max="100" value="4" required />
+        </div>
+
+        <!-- 5. Transportasi & Jumlah Unit -->
+        <div class="form-group">
+          <label class="form-label">
+            5. Transportasi yang Digunakan &amp; Jumlahnya <span class="req">*</span>
+          </label>
+          <span class="form-hint">Centang transportasi yang dipakai lalu atur jumlah unitnya.</span>
+          <div class="transport-list" id="transport-list">
+            <div class="transport-item" data-key="motor">
+              <div class="transport-row">
+                <label class="check-label">
+                  <input type="checkbox" class="transport-check" value="motor" />
+                  <span>Motor</span>
+                </label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi motor">&minus;</button>
+                  <input type="number" class="transport-qty" min="1" max="50" value="1" aria-label="Jumlah unit motor" />
+                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah motor">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="transport-item" data-key="mobil_kecil">
+              <div class="transport-row">
+                <label class="check-label">
+                  <input type="checkbox" class="transport-check" value="mobil_kecil" />
+                  <span>Mobil kecil</span>
+                </label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi mobil kecil">&minus;</button>
+                  <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah unit mobil kecil" />
+                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah mobil kecil">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="transport-item" data-key="mobil_besar">
+              <div class="transport-row">
+                <label class="check-label">
+                  <input type="checkbox" class="transport-check" value="mobil_besar" />
+                  <span>Mobil besar</span>
+                </label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi mobil besar">&minus;</button>
+                  <input type="number" class="transport-qty" min="1" max="20" value="1" aria-label="Jumlah unit mobil besar" />
+                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah mobil besar">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="transport-item" data-key="jalan_kaki">
+              <div class="transport-row">
+                <label class="check-label">
+                  <input type="checkbox" class="transport-check" value="jalan_kaki" />
+                  <span>Jalan kaki</span>
+                </label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi pejalan kaki">&minus;</button>
+                  <input type="number" class="transport-qty" min="1" max="50" value="1" aria-label="Jumlah kelompok jalan kaki" />
+                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah pejalan kaki">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="transport-item" data-key="angkot_online">
+              <div class="transport-row">
+                <label class="check-label">
+                  <input type="checkbox" class="transport-check" value="angkot_online" />
+                  <span>Angkutan online / Diantar</span>
+                </label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi angkutan online">&minus;</button>
+                  <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah angkutan online" />
+                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah angkutan online">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="transport-item" data-key="lain">
+              <div class="transport-row">
+                <label class="check-label">
+                  <input type="checkbox" class="transport-check" value="lain" />
+                  <span>Lain-lain</span>
+                </label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi transportasi lain">&minus;</button>
+                  <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah transportasi lain" />
+                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah transportasi lain">+</button>
+                </div>
+              </div>
+              <div class="transport-other-input">
+                <input type="text" id="transportasi_lain_jenis" placeholder="Sebutkan jenis transportasi (misal: Sepeda)" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Kebutuhan Khusus -->
+        <div class="form-group">
+          <label class="form-label">
+            6. Kebutuhan Khusus (Opsional)
+          </label>
+          <span class="form-hint">Centang jika ada yang membutuhkan perhatian akses atau tempat duduk khusus.</span>
+          <div class="needs-grid">
+            <label class="need-card">
+              <input type="checkbox" name="kebutuhan" value="Kursi roda" />
+              <span>Kursi roda</span>
+            </label>
+            <label class="need-card">
+              <input type="checkbox" name="kebutuhan" value="Alat bantu jalan" />
+              <span>Alat bantu jalan</span>
+            </label>
+            <label class="need-card">
+              <input type="checkbox" name="kebutuhan" value="Stroller / Bayi" />
+              <span>Stroller / Bayi</span>
+            </label>
+            <label class="need-card">
+              <input type="checkbox" name="kebutuhan" value="Lansia butuh akses dekat pintu" />
+              <span>Lansia (akses dekat pintu)</span>
+            </label>
+            <label class="need-card">
+              <input type="checkbox" name="kebutuhan" value="Gangguan pendengaran" />
+              <span>Gangguan pendengaran</span>
+            </label>
+            <label class="need-card">
+              <input type="checkbox" name="kebutuhan" value="Ibu hamil / menyusui" />
+              <span>Ibu hamil / menyusui</span>
+            </label>
+          </div>
+          <div style="margin-top: 9px;">
+            <input type="text" id="kebutuhan_khusus_lain" placeholder="Kebutuhan khusus lainnya (isian manual)" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submit-btn">
+          Kirim Rencana Kehadiran
+        </button>
+      </form>
+
+      <!-- KARTU KONFIRMASI SETELAH SUBMIT -->
+      <div class="success-box" id="success-box">
+        <div class="success-header">
+          <div class="success-icon">&#10003;</div>
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Data Tercatat</h2>
+            <p style="margin:2px 0 0 0; font-size:14px; color:#56605B;">Berkah Dalem. Perkiraan kehadiran Anda sudah masuk ke rekap.</p>
+          </div>
+        </div>
+
+        <table class="summary-table" id="summary-table"></table>
+
+        <div class="access-tip" id="access-tip" style="display:none;"></div>
+
+        <button type="button" class="btn-secondary" id="reset-form-btn">
+          Isi Lagi untuk Keluarga / Rombongan Lain
+        </button>
+      </div>
+    </main>
+
+    <!-- CARD LIVE COMPACT DI PALING BAWAH -->
+    <section class="card" aria-label="Pantauan pencatatan jumlah umat terkini">
+      <div class="live-strip-header">
+        <span class="live-pill"><span class="live-dot"></span> Live Update</span>
+        <span class="live-strip-caption">Pantauan pencatatan jumlah umat terkini (realtime)</span>
+      </div>
+      <div class="compact-stats-list" id="compact-stats-list"></div>
+    </section>
+
+    <footer>
+      Gereja St. Petrus &amp; Paulus Babadan Yogyakarta
+    </footer>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://lywxywhmrzhdgxmzjclj.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_6bCsmh1N6vwuivGsQXmizQ_VBAyFtg2';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const SESI_ORDER = [
+      { id: '2026-12-24_17:00', label: 'Malam Natal (24 Des) • 17:00 WIB' },
+      { id: '2026-12-24_20:00', label: 'Malam Natal (24 Des) • 20:00 WIB' },
+      { id: '2026-12-25_07:00', label: 'Hari Raya Natal (25 Des) • 07:00 WIB' },
+      { id: '2026-12-25_09:00', label: 'Hari Raya Natal (25 Des) • 09:00 WIB' }
+    ];
+
+    const WILAYAH_DATA = {
+      'Wilayah Monika': [
+        'Lingkungan Maria',
+        'Lingkungan Fransiskus Asisi',
+        'Lingkungan Benediktus',
+        'Lingkungan Skolastika',
+        'Lingkungan Ignasius'
+      ],
+      'Wilayah Thomas Aquinas': [
+        'Lingkungan Mikael',
+        'Lingkungan Agustinus Hippo',
+        'Lingkungan Gabriel',
+        'Lingkungan Maria Ratu Kenyo'
+      ],
+      'Wilayah Theresia': [
+        'Lingkungan Yustinus',
+        'Lingkungan Elisabeth',
+        'Lingkungan Pius',
+        'Lingkungan Petrus',
+        'Lingkungan Paulus'
+      ],
+      'Wilayah Yakobus': [
+        'Lingkungan Stefanus Martir',
+        'Lingkungan Yohanes',
+        'Lingkungan Vinsensius',
+        'Lingkungan Carolus'
+      ],
+      'Wilayah Agatha': [
+        'Lingkungan Antonius',
+        'Lingkungan Emmanuel',
+        'Lingkungan Helena'
+      ],
+      'Wilayah St. Clara': [
+        'Lingkungan Maria Ratu Rosari',
+        'Lingkungan Sisilia',
+        'Lingkungan Robertus'
+      ],
+      'Wilayah Fransiskus Xaverius': [
+        'Lingkungan Sebastianus',
+        'Lingkungan Yusuf',
+        'Lingkungan Agustinus',
+        'Lingkungan Stefanus',
+        'Lingkungan Martinus'
+      ],
+      'Tamu / Luar Paroki': [
+        'Tamu / Luar Paroki Babadan'
+      ]
+    };
+
+    let currentCounts = {};
+    SESI_ORDER.forEach(s => {
+      currentCounts[s.id] = { total_umat: 0, total_rombongan: 0 };
+    });
+
+    const wilayahSelect = document.getElementById('wilayah');
+    const lingkunganSelect = document.getElementById('lingkungan');
+    const compactStatsEl = document.getElementById('compact-stats-list');
+
+    Object.keys(WILAYAH_DATA).forEach(w => {
+      const opt = document.createElement('option');
+      opt.value = w;
+      opt.textContent = w;
+      wilayahSelect.appendChild(opt);
+    });
+
+    wilayahSelect.addEventListener('change', () => {
+      const selectedWilayah = wilayahSelect.value;
+      lingkunganSelect.innerHTML = '<option value="">-- Pilih Lingkungan --</option>';
+      if (!selectedWilayah || !WILAYAH_DATA[selectedWilayah]) {
+        lingkunganSelect.disabled = true;
+        return;
+      }
+      WILAYAH_DATA[selectedWilayah].forEach(ling => {
+        const opt = document.createElement('option');
+        opt.value = ling;
+        opt.textContent = ling;
+        lingkunganSelect.appendChild(opt);
+      });
+      lingkunganSelect.disabled = false;
+      if (WILAYAH_DATA[selectedWilayah].length === 1) {
+        lingkunganSelect.value = WILAYAH_DATA[selectedWilayah][0];
+      }
+    });
+
+    document.querySelectorAll('.mass-check').forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.mass-check-card').classList.toggle('selected', cb.checked);
+      });
+    });
+
+    function renderCompactStats() {
+      compactStatsEl.innerHTML = SESI_ORDER.map(s => {
+        const row = currentCounts[s.id] || { total_umat: 0, total_rombongan: 0 };
+        const umat = Number(row.total_umat || 0);
+        return `
+          <div class="compact-stat-row">
+            <span class="compact-sesi">${s.label}</span>
+            <span class="compact-val">${umat.toLocaleString('id-ID')} umat</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderCompactStats();
+
+    async function fetchRekapPerJadwal() {
+      try {
+        const { data, error } = await sb.rpc('get_rekap_per_jadwal');
+        if (error) throw error;
+        if (Array.isArray(data)) {
+          data.forEach(item => {
+            currentCounts[item.jadwal_misa] = {
+              total_umat: Number(item.total_umat || 0),
+              total_rombongan: Number(item.total_rombongan || 0)
+            };
+          });
+          renderCompactStats();
         }
-      ];
+      } catch (err) {
+        console.warn('Gagal memuat rekap terbaru:', err.message);
+      }
+    }
 
-      const WILAYAH_DATA = {
-        "Wilayah Monika": ["Lingkungan Maria", "Lingkungan Fransiskus Asisi", "Lingkungan Benediktus", "Lingkungan Skolastika", "Lingkungan Ignasius"],
-        "Wilayah Thomas Aquinas": ["Lingkungan Mikael", "Lingkungan Agustinus Hippo", "Lingkungan Gabriel", "Lingkungan Maria Ratu Kenyo"],
-        "Wilayah Theresia": ["Lingkungan Yustinus", "Lingkungan Elisabeth", "Lingkungan Pius", "Lingkungan Petrus", "Lingkungan Paulus"],
-        "Wilayah Yakobus": ["Lingkungan Stefanus Martir", "Lingkungan Yohanes", "Lingkungan Vinsensius", "Lingkungan Carolus"],
-        "Wilayah Agatha": ["Lingkungan Antonius", "Lingkungan Emmanuel", "Lingkungan Helena"],
-        "Wilayah St. Clara": ["Lingkungan Maria Ratu Rosari", "Lingkungan Sisilia", "Lingkungan Robertus"],
-        "Wilayah Fransiskus Xaverius": ["Lingkungan Sebastianus", "Lingkungan Yusuf", "Lingkungan Agustinus", "Lingkungan Stefanus", "Lingkungan Martinus"],
-        "Tamu / Luar Paroki": ["Tamu / Luar Paroki Babadan"]
+    fetchRekapPerJadwal();
+
+    sb.channel('rekap-misa-natal-babadan')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'kehadiran_misa_natal' },
+        () => fetchRekapPerJadwal()
+      )
+      .subscribe();
+
+    setInterval(() => {
+      if (!document.hidden) fetchRekapPerJadwal();
+    }, 20000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) fetchRekapPerJadwal();
+    });
+
+    const jumlahOrangInput = document.getElementById('jumlah_orang');
+    const quickButtons = document.querySelectorAll('.num-pill');
+
+    quickButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-val');
+        jumlahOrangInput.value = val;
+        quickButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    jumlahOrangInput.addEventListener('input', () => {
+      const val = jumlahOrangInput.value;
+      quickButtons.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-val') === val);
+      });
+    });
+
+    document.querySelectorAll('.transport-item').forEach(item => {
+      const checkbox = item.querySelector('.transport-check');
+      const qtyInput = item.querySelector('.transport-qty');
+      const btns = item.querySelectorAll('.stepper-btn');
+
+      checkbox.addEventListener('change', () => {
+        item.classList.toggle('checked', checkbox.checked);
+      });
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dir = Number(btn.getAttribute('data-dir'));
+          const current = Number(qtyInput.value || 1);
+          qtyInput.value = Math.max(1, current + dir);
+        });
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function checkPreviousSubmission() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('natal_babadan_2026_last') || 'null');
+        const banner = document.getElementById('repeat-device-banner');
+        if (saved && saved.nama) {
+          banner.style.display = 'block';
+          banner.innerHTML = `<strong>Pengingat:</strong> Perangkat ini sebelumnya sudah mencatat data atas nama <strong>${escapeHtml(saved.nama)}</strong>.`;
+        }
+      } catch (_) {}
+    }
+
+    checkPreviousSubmission();
+
+    const form = document.getElementById('natal-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorBanner = document.getElementById('error-banner');
+    const successBox = document.getElementById('success-box');
+
+    function showError(msg) {
+      errorBanner.textContent = msg;
+      errorBanner.style.display = 'block';
+      errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function generateUUID() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+        const r = (Math.random() * 16) | 0;
+        const v = c === 'x' ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBanner.style.display = 'none';
+
+      const nama = document.getElementById('nama_perwakilan').value.trim();
+      const wilayah = wilayahSelect.value;
+      const lingkungan = lingkunganSelect.value;
+      const jumlahOrang = parseInt(jumlahOrangInput.value, 10);
+
+      const jadwalMalam = Array.from(document.querySelectorAll('.mass-check[data-group="malam"]:checked')).map(el => el.value);
+      const jadwalRaya = Array.from(document.querySelectorAll('.mass-check[data-group="raya"]:checked')).map(el => el.value);
+      const semuaJadwal = [...jadwalMalam, ...jadwalRaya];
+
+      if (nama.length < 2) {
+        return showError('Mohon isi Nama KK atau Perwakilan Keluarga.');
+      }
+      if (!wilayah || !lingkungan) {
+        return showError('Mohon pilih Asal Wilayah dan Lingkungan.');
+      }
+      if (semuaJadwal.length === 0) {
+        return showError('Mohon pilih minimal satu jadwal Misa Malam Natal atau Hari Raya Natal.');
+      }
+      if (!jumlahOrang || jumlahOrang < 1 || jumlahOrang > 100) {
+        return showError('Mohon isi perkiraan jumlah orang yang hadir (1–100).');
+      }
+
+      const transportUnits = {
+        jalan_kaki: 0,
+        motor: 0,
+        mobil_kecil: 0,
+        mobil_besar: 0,
+        angkot_online: 0,
+        lain: 0
+      };
+      const transportSummary = [];
+
+      document.querySelectorAll('.transport-item').forEach(item => {
+        const key = item.getAttribute('data-key');
+        const checked = item.querySelector('.transport-check').checked;
+        if (checked) {
+          const qty = Math.max(1, parseInt(item.querySelector('.transport-qty').value || '1', 10));
+          transportUnits[key] = qty;
+          const labelName = item.querySelector('.check-label span').textContent.trim();
+          transportSummary.push(`${qty} ${labelName}`);
+        }
+      });
+
+      const totalTransportChosen = Object.values(transportUnits).reduce((a, b) => a + b, 0);
+      if (totalTransportChosen === 0) {
+        return showError('Mohon pilih minimal satu jenis transportasi.');
+      }
+
+      const transportLainJenis = transportUnits.lain > 0
+        ? (document.getElementById('transportasi_lain_jenis').value.trim() || 'Lainnya')
+        : null;
+
+      const kebutuhanKhusus = Array.from(document.querySelectorAll('input[name="kebutuhan"]:checked'))
+        .map(el => el.value);
+      const kebutuhanKhususLain = document.getElementById('kebutuhan_khusus_lain').value.trim() || null;
+
+      const payload = {
+        request_id: generateUUID(),
+        nama_perwakilan: nama,
+        wilayah,
+        lingkungan,
+        jadwal_misa: semuaJadwal[0],
+        jadwal_malam_natal: jadwalMalam,
+        jadwal_hari_raya: jadwalRaya,
+        jumlah_orang: jumlahOrang,
+        jalan_kaki_unit: transportUnits.jalan_kaki,
+        motor_unit: transportUnits.motor,
+        mobil_kecil_unit: transportUnits.mobil_kecil,
+        mobil_besar_unit: transportUnits.mobil_besar,
+        angkot_online_unit: transportUnits.angkot_online,
+        transportasi_lain_jenis: transportLainJenis,
+        transportasi_lain_unit: transportUnits.lain,
+        kebutuhan_khusus: kebutuhanKhusus,
+        kebutuhan_khusus_lain: kebutuhanKhususLain
       };
 
-      let currentCounts = {};
-      JADWAL_LIST.forEach((j) => {
-        currentCounts[j.id] = { total_umat: 0, total_rombongan: 0 };
-      });
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sedang Mengirim...';
 
-      // =========================================================
-      // INISIALISASI UI (WILAYAH, JADWAL, LIVE CARDS)
-      // =========================================================
-      const wilayahSelect = document.getElementById("wilayah");
-      const lingkunganSelect = document.getElementById("lingkungan");
-      const jadwalOptionsEl = document.getElementById("jadwal-options");
-      const scheduleStatsEl = document.getElementById("schedule-stats");
+      try {
+        const { error } = await sb.from('kehadiran_misa_natal').insert([payload]);
+        if (error) throw error;
 
-      // Populate Wilayah
-      Object.keys(WILAYAH_DATA).forEach((w) => {
-        const opt = document.createElement("option");
-        opt.value = w;
-        opt.textContent = w;
-        wilayahSelect.appendChild(opt);
-      });
-
-      wilayahSelect.addEventListener("change", () => {
-        const selectedWilayah = wilayahSelect.value;
-        lingkunganSelect.innerHTML = '<option value="">-- Pilih Lingkungan --</option>';
-        if (!selectedWilayah || !WILAYAH_DATA[selectedWilayah]) {
-          lingkunganSelect.disabled = true;
-          return;
-        }
-        WILAYAH_DATA[selectedWilayah].forEach((ling) => {
-          const opt = document.createElement("option");
-          opt.value = ling;
-          opt.textContent = ling;
-          lingkunganSelect.appendChild(opt);
-        });
-        lingkunganSelect.disabled = false;
-        if (WILAYAH_DATA[selectedWilayah].length === 1) {
-          lingkunganSelect.value = WILAYAH_DATA[selectedWilayah][0];
-        }
-      });
-
-      // Populate Radio Cards Jadwal Misa
-      JADWAL_LIST.forEach((j) => {
-        const label = document.createElement("label");
-        label.className = "radio-option";
-        label.innerHTML = `
-        <input type="radio" name="jadwal_misa" value="${j.id}" required />
-        <div>
-          <span class="radio-text-main">${j.hari} — Pukul ${j.jam}</span>
-          <span class="radio-text-sub">${j.selebran}</span>
-        </div>
-      `;
-        const radio = label.querySelector("input");
-        radio.addEventListener("change", () => {
-          document.querySelectorAll(".radio-option").forEach((el) => el.classList.remove("selected"));
-          if (radio.checked) label.classList.add("selected");
-        });
-        jadwalOptionsEl.appendChild(label);
-      });
-
-      // Render Live Counter Cards
-      function renderStatsCards() {
-        const values = JADWAL_LIST.map((j) => Number(currentCounts[j.id]?.total_umat || 0));
-        const maxUmat = Math.max(...values, 0);
-        const minUmat = Math.min(...values);
-        const hasAnyData = maxUmat > 0;
-
-        scheduleStatsEl.innerHTML = "";
-
-        JADWAL_LIST.forEach((j) => {
-          const row = currentCounts[j.id] || { total_umat: 0, total_rombongan: 0 };
-          const umat = Number(row.total_umat || 0);
-          const kk = Number(row.total_rombongan || 0);
-          const pct = maxUmat > 0 ? Math.round((umat / maxUmat) * 100) : 0;
-          const isPeak = hasAnyData && umat === maxUmat && maxUmat !== minUmat;
-          const isLengang = hasAnyData && umat === minUmat && maxUmat !== minUmat;
-
-          let badgeHtml = "";
-          if (isPeak) {
-            badgeHtml = '<span class="peak-badge">Peminat Tertinggi</span>';
-          } else if (isLengang) {
-            badgeHtml = '<span class="lengang-badge">Lebih Lengang</span>';
-          }
-
-          const card = document.createElement("div");
-          card.className = `stat-card${isPeak ? " is-peak" : ""}`;
-          card.innerHTML = `
-          <div class="stat-top">
-            <span class="stat-day">${j.hari.split("•")[0].trim()}</span>
-            ${badgeHtml}
-          </div>
-          <div class="stat-time">${j.jam}</div>
-          <div class="stat-priest">${j.selebran}</div>
-          <div class="stat-number-row">
-            <div class="stat-count">${umat.toLocaleString("id-ID")} <span>umat</span></div>
-            <div class="stat-kk">${kk.toLocaleString("id-ID")} keluarga</div>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width: ${pct}%"></div>
-          </div>
-        `;
-          scheduleStatsEl.appendChild(card);
-        });
-      }
-
-      renderStatsCards();
-
-      // =========================================================
-      // REALTIME & POLLING DATA REKAP PER JADWAL
-      // =========================================================
-      async function fetchRekapPerJadwal() {
         try {
-          const { data, error } = await sb.rpc("get_rekap_per_jadwal");
-          if (error) throw error;
-          if (Array.isArray(data)) {
-            data.forEach((item) => {
-              currentCounts[item.jadwal_misa] = {
-                total_umat: Number(item.total_umat || 0),
-                total_rombongan: Number(item.total_rombongan || 0)
-              };
-            });
-            renderStatsCards();
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-            document.getElementById("last-updated-text").textContent = `Diperbarui pukul ${timeStr} WIB`;
-          }
-        } catch (err) {
-          console.warn("Gagal memuat rekap terbaru:", err.message);
-          document.getElementById("last-updated-text").textContent = "Menunggu sinkronisasi jaringan...";
-        }
-      }
-
-      // Muat awal
-      fetchRekapPerJadwal();
-
-      // Subscribe Supabase Realtime (trigger refresh agregat saat ada insert)
-      sb.channel("rekap-misa-natal-live")
-        .on("postgres_changes", { event: "INSERT", schema: "public", table: "kehadiran_misa_natal" }, () => {
-          fetchRekapPerJadwal();
-        })
-        .subscribe();
-
-      // Fallback polling ringan tiap 20 detik + saat tab kembali dibuka
-      setInterval(() => {
-        if (!document.hidden) fetchRekapPerJadwal();
-      }, 20000);
-
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) fetchRekapPerJadwal();
-      });
-
-      // =========================================================
-      // INTERAKSI FORM (JUMLAH ORANG, TRANSPORTASI, PENGINGAT)
-      // =========================================================
-      const jumlahOrangInput = document.getElementById("jumlah_orang");
-      const quickButtons = document.querySelectorAll(".num-pill");
-
-      quickButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const val = btn.getAttribute("data-val");
-          jumlahOrangInput.value = val;
-          quickButtons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-        });
-      });
-
-      jumlahOrangInput.addEventListener("input", () => {
-        const val = jumlahOrangInput.value;
-        quickButtons.forEach((b) => {
-          b.classList.toggle("active", b.getAttribute("data-val") === val);
-        });
-      });
-
-      // Transportasi checkbox & stepper
-      document.querySelectorAll(".transport-item").forEach((item) => {
-        const checkbox = item.querySelector(".transport-check");
-        const qtyInput = item.querySelector(".transport-qty");
-        const btns = item.querySelectorAll(".stepper-btn");
-
-        checkbox.addEventListener("change", () => {
-          item.classList.toggle("checked", checkbox.checked);
-        });
-
-        btns.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const dir = Number(btn.getAttribute("data-dir"));
-            const current = Number(qtyInput.value || 1);
-            const next = Math.max(1, current + dir);
-            qtyInput.value = next;
-          });
-        });
-      });
-
-      // Cek pengingat ringan di perangkat yang sama
-      function checkPreviousSubmission() {
-        try {
-          const saved = JSON.parse(localStorage.getItem("natal_babadan_2026_last") || "null");
-          const banner = document.getElementById("repeat-device-banner");
-          if (saved && saved.nama) {
-            banner.style.display = "block";
-            banner.innerHTML = `<strong>Pengingat:</strong> Perangkat ini sebelumnya sudah mencatat rencana kehadiran atas nama <strong>${escapeHtml(saved.nama)}</strong> (${escapeHtml(saved.jadwalLabel)}). Cukup kirim ulang apabila Anda mengisi untuk rombongan atau jadwal yang berbeda.`;
-          }
+          localStorage.setItem('natal_babadan_2026_last', JSON.stringify({
+            nama,
+            timestamp: Date.now()
+          }));
         } catch (_) {}
-      }
 
-      function escapeHtml(str) {
-        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
-
-      checkPreviousSubmission();
-
-      // =========================================================
-      // SUBMIT FORM KE SUPABASE
-      // =========================================================
-      const form = document.getElementById("natal-form");
-      const submitBtn = document.getElementById("submit-btn");
-      const errorBanner = document.getElementById("error-banner");
-      const successBox = document.getElementById("success-box");
-
-      function showError(msg) {
-        errorBanner.textContent = msg;
-        errorBanner.style.display = "block";
-        errorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-
-      function generateUUID() {
-        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-          const r = (Math.random() * 16) | 0;
-          const v = c === "x" ? r : (r & 0x3) | 0x8;
-          return v.toString(16);
-        });
-      }
-
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        errorBanner.style.display = "none";
-
-        const nama = document.getElementById("nama_perwakilan").value.trim();
-        const wilayah = wilayahSelect.value;
-        const lingkungan = lingkunganSelect.value;
-        const jadwalRadio = document.querySelector('input[name="jadwal_misa"]:checked');
-        const jumlahOrang = parseInt(jumlahOrangInput.value, 10);
-
-        if (nama.length < 2) {
-          return showError("Mohon isi Nama KK atau Perwakilan Keluarga (minimal 2 huruf).");
-        }
-        if (!wilayah || !lingkungan) {
-          return showError("Mohon pilih Asal Wilayah dan Lingkungan Anda.");
-        }
-        if (!jadwalRadio) {
-          return showError("Mohon pilih salah satu Jadwal Misa yang akan diikuti.");
-        }
-        if (!jumlahOrang || jumlahOrang < 1 || jumlahOrang > 100) {
-          return showError("Mohon isi perkiraan jumlah orang yang hadir (antara 1 sampai 100).");
-        }
-
-        // Ambil data transportasi
-        const transportUnits = {
-          jalan_kaki: 0,
-          motor: 0,
-          mobil_kecil: 0,
-          mobil_besar: 0,
-          angkot_online: 0,
-          lain: 0
-        };
-        const transportSummary = [];
-
-        document.querySelectorAll(".transport-item").forEach((item) => {
-          const key = item.getAttribute("data-key");
-          const checked = item.querySelector(".transport-check").checked;
-          if (checked) {
-            const qty = Math.max(1, parseInt(item.querySelector(".transport-qty").value || "1", 10));
-            transportUnits[key] = qty;
-            const labelName = item.querySelector(".check-label span").textContent.split("(")[0].trim();
-            transportSummary.push(`${qty} ${labelName}`);
+        semuaJadwal.forEach(sesiId => {
+          if (currentCounts[sesiId]) {
+            currentCounts[sesiId].total_umat += jumlahOrang;
+            currentCounts[sesiId].total_rombongan += 1;
           }
         });
+        renderCompactStats();
+        fetchRekapPerJadwal();
 
-        const totalTransportChosen = Object.values(transportUnits).reduce((a, b) => a + b, 0);
-        if (totalTransportChosen === 0) {
-          return showError("Mohon pilih minimal satu jenis transportasi yang digunakan.");
-        }
+        const labelSesiTerpilih = semuaJadwal
+          .map(id => SESI_ORDER.find(s => s.id === id)?.label || id)
+          .join('; ');
 
-        const transportLainJenis = transportUnits.lain > 0 ? document.getElementById("transportasi_lain_jenis").value.trim() || "Lainnya" : null;
+        const kebutuhanAll = [...kebutuhanKhusus];
+        if (kebutuhanKhususLain) kebutuhanAll.push(kebutuhanKhususLain);
 
-        // Kebutuhan khusus
-        const kebutuhanKhusus = Array.from(document.querySelectorAll('input[name="kebutuhan"]:checked')).map((el) => el.value);
-        const kebutuhanKhususLain = document.getElementById("kebutuhan_khusus_lain").value.trim() || null;
-
-        const payload = {
-          request_id: generateUUID(),
-          nama_perwakilan: nama,
-          wilayah,
-          lingkungan,
-          jadwal_misa: jadwalRadio.value,
-          jumlah_orang: jumlahOrang,
-          jalan_kaki_unit: transportUnits.jalan_kaki,
-          motor_unit: transportUnits.motor,
-          mobil_kecil_unit: transportUnits.mobil_kecil,
-          mobil_besar_unit: transportUnits.mobil_besar,
-          angkot_online_unit: transportUnits.angkot_online,
-          transportasi_lain_jenis: transportLainJenis,
-          transportasi_lain_unit: transportUnits.lain,
-          kebutuhan_khusus: kebutuhanKhusus,
-          kebutuhan_khusus_lain: kebutuhanKhususLain
-        };
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sedang Mengirim...";
-
-        try {
-          const { error } = await sb.from("kehadiran_misa_natal").insert([payload]);
-          if (error) throw error;
-
-          const jadwalObj = JADWAL_LIST.find((j) => j.id === payload.jadwal_misa);
-          const jadwalLabel = jadwalObj ? `${jadwalObj.hari} (${jadwalObj.jam})` : payload.jadwal_misa;
-
-          // Simpan pengingat lokal ringan
-          try {
-            localStorage.setItem(
-              "natal_babadan_2026_last",
-              JSON.stringify({
-                nama,
-                jadwalLabel,
-                timestamp: Date.now()
-              })
-            );
-          } catch (_) {}
-
-          // Optimistic + fetch live counter terbaru
-          if (currentCounts[payload.jadwal_misa]) {
-            currentCounts[payload.jadwal_misa].total_umat += jumlahOrang;
-            currentCounts[payload.jadwal_misa].total_rombongan += 1;
-            renderStatsCards();
-          }
-          fetchRekapPerJadwal();
-
-          // Tampilkan ringkasan konfirmasi
-          const kebutuhanAll = [...kebutuhanKhusus];
-          if (kebutuhanKhususLain) kebutuhanAll.push(kebutuhanKhususLain);
-
-          document.getElementById("summary-table").innerHTML = `
+        document.getElementById('summary-table').innerHTML = `
           <tr><td>Nama Perwakilan</td><td>${escapeHtml(nama)}</td></tr>
           <tr><td>Wilayah / Lingkungan</td><td>${escapeHtml(wilayah)} — ${escapeHtml(lingkungan)}</td></tr>
-          <tr><td>Jadwal Misa</td><td>${escapeHtml(jadwalLabel)}</td></tr>
+          <tr><td>Jadwal Misa</td><td>${escapeHtml(labelSesiTerpilih)}</td></tr>
           <tr><td>Perkiraan Hadir</td><td>${jumlahOrang} orang</td></tr>
-          <tr><td>Transportasi</td><td>${escapeHtml(transportSummary.join(", "))}</td></tr>
-          <tr><td>Kebutuhan Khusus</td><td>${kebutuhanAll.length ? escapeHtml(kebutuhanAll.join(", ")) : "Tidak ada"}</td></tr>
+          <tr><td>Transportasi</td><td>${escapeHtml(transportSummary.join(', '))}</td></tr>
+          <tr><td>Kebutuhan Khusus</td><td>${kebutuhanAll.length ? escapeHtml(kebutuhanAll.join(', ')) : 'Tidak ada'}</td></tr>
         `;
 
-          const accessTip = document.getElementById("access-tip");
-          if (kebutuhanAll.length > 0) {
-            accessTip.style.display = "block";
-            accessTip.innerHTML =
-              "<strong>Info Akses Ramah Umat:</strong> Karena Anda mencentang kebutuhan khusus, disarankan hadir sekitar <strong>30 menit sebelum misa dimulai</strong> agar petugas tata tertib dapat membantu mengarahkan ke jalur dan tempat duduk yang paling nyaman.";
-          } else {
-            accessTip.style.display = "none";
-          }
-
-          form.style.display = "none";
-          document.getElementById("repeat-device-banner").style.display = "none";
-          successBox.style.display = "block";
-          successBox.scrollIntoView({ behavior: "smooth", block: "start" });
-        } catch (err) {
-          console.error(err);
-          showError("Maaf, terjadi gangguan saat mengirim data. Silakan periksa koneksi internet dan coba tekan tombol Kirim sekali lagi.");
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Kirim Rencana Kehadiran";
+        const accessTip = document.getElementById('access-tip');
+        if (kebutuhanAll.length > 0) {
+          accessTip.style.display = 'block';
+          accessTip.innerHTML = '<strong>Info Akses:</strong> Disarankan hadir sekitar <strong>30 menit lebih awal</strong> agar petugas dapat membantu mengarahkan ke jalur dan tempat duduk yang sesuai.';
+        } else {
+          accessTip.style.display = 'none';
         }
-      });
 
-      document.getElementById("reset-form-btn").addEventListener("click", () => {
-        form.reset();
-        lingkunganSelect.disabled = true;
-        document.querySelectorAll(".radio-option").forEach((el) => el.classList.remove("selected"));
-        document.querySelectorAll(".transport-item").forEach((el) => el.classList.remove("checked"));
-        quickButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-val") === "4"));
-        jumlahOrangInput.value = 4;
-        successBox.style.display = "none";
-        form.style.display = "block";
-        checkPreviousSubmission();
-      });
-    </script>
-  </body>
+        form.style.display = 'none';
+        document.getElementById('repeat-device-banner').style.display = 'none';
+        successBox.style.display = 'block';
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        console.error(err);
+        showError('Maaf, pengiriman gagal. Silakan periksa koneksi internet lalu coba kirim ulang.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim Rencana Kehadiran';
+      }
+    });
+
+    document.getElementById('reset-form-btn').addEventListener('click', () => {
+      form.reset();
+      lingkunganSelect.disabled = true;
+      document.querySelectorAll('.mass-check-card').forEach(el => el.classList.remove('selected'));
+      document.querySelectorAll('.transport-item').forEach(el => el.classList.remove('checked'));
+      quickButtons.forEach(b => b.classList.toggle('active', b.getAttribute('data-val') === '4'));
+      jumlahOrangInput.value = 4;
+      successBox.style.display = 'none';
+      form.style.display = 'block';
+      checkPreviousSubmission();
+    });
+  </script>
+</body>
 </html>
