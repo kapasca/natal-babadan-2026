@@ -29,9 +29,7 @@
       --shadow: 0 4px 18px rgba(30, 36, 33, 0.05);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -44,7 +42,7 @@
     }
 
     .wrap {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 16px 14px;
     }
@@ -70,28 +68,11 @@
       margin-bottom: 10px;
     }
 
-    .login-shell h1 {
-      margin: 0 0 6px 0;
-      font-size: 21px;
-      font-weight: 800;
-    }
+    .login-shell h1 { margin: 0 0 6px 0; font-size: 21px; font-weight: 800; }
+    .login-shell p { margin: 0 0 18px 0; font-size: 14px; color: var(--text-muted); }
 
-    .login-shell p {
-      margin: 0 0 18px 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
 
     input[type="email"],
     input[type="password"],
@@ -101,15 +82,14 @@
       min-height: 42px;
       padding: 9px 12px;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text);
       background: var(--surface);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-md);
     }
 
-    input:focus,
-    select:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(31, 92, 71, 0.14);
@@ -130,34 +110,11 @@
       cursor: pointer;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #FFFFFF;
-      width: 100%;
-    }
-
-    .btn-light {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .btn-export {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: #BDD8CE;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #FFFFFF;
-    }
-
-    .btn-danger:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
+    .btn-primary { background: var(--primary); color: #FFFFFF; width: 100%; }
+    .btn-light { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-export { background: var(--primary-soft); color: var(--primary); border-color: #BDD8CE; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-danger-sm {
       background: var(--danger-soft);
       color: var(--danger);
@@ -179,9 +136,7 @@
       display: none;
     }
 
-    #dashboard-view {
-      display: none;
-    }
+    #dashboard-view { display: none; }
 
     .topbar {
       background: var(--surface);
@@ -197,24 +152,9 @@
       gap: 12px;
     }
 
-    .topbar h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .topbar-sub {
-      margin: 3px 0 0 0;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .topbar h1 { margin: 0; font-size: 19px; font-weight: 800; }
+    .topbar-sub { margin: 3px 0 0 0; font-size: 13px; color: var(--text-muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .live-badge {
       display: inline-flex;
@@ -228,12 +168,7 @@
       border-radius: 999px;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #1D8F63;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #1D8F63; }
 
     .kpi-grid {
       display: grid;
@@ -242,13 +177,8 @@
       margin-bottom: 16px;
     }
 
-    @media (max-width: 1040px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 520px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1040px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
 
     .kpi-card {
       background: var(--surface);
@@ -258,23 +188,9 @@
       box-shadow: var(--shadow);
     }
 
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .kpi-val {
-      font-size: 24px;
-      font-weight: 800;
-      margin: 5px 0 2px 0;
-    }
-
-    .kpi-note {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 5px 0 2px 0; }
+    .kpi-note { font-size: 12px; color: var(--text-muted); }
 
     .panel {
       background: var(--surface);
@@ -285,17 +201,8 @@
       box-shadow: var(--shadow);
     }
 
-    .panel-title {
-      margin: 0 0 3px 0;
-      font-size: 16.5px;
-      font-weight: 800;
-    }
-
-    .panel-desc {
-      margin: 0 0 12px 0;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .panel-title { margin: 0 0 3px 0; font-size: 16.5px; font-weight: 800; }
+    .panel-desc { margin: 0 0 12px 0; font-size: 13px; color: var(--text-muted); }
 
     .table-wrap {
       width: 100%;
@@ -323,15 +230,23 @@
       font-weight: 700;
     }
 
-    .num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
+    th.sortable {
+      cursor: pointer;
+      user-select: none;
     }
 
-    .total-row td {
-      font-weight: 800;
-      background: #F4F0E8;
+    th.sortable:hover {
+      background: #EFE9DF;
     }
+
+    .sort-ind {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .total-row td { font-weight: 800; background: #F4F0E8; }
 
     .wilayah-grid {
       display: grid;
@@ -339,9 +254,7 @@
       gap: 12px;
     }
 
-    @media (max-width: 820px) {
-      .wilayah-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 820px) { .wilayah-grid { grid-template-columns: 1fr; } }
 
     .wilayah-box {
       border: 1px solid var(--border);
@@ -360,12 +273,7 @@
       font-weight: 800;
     }
 
-    .ling-list {
-      display: grid;
-      gap: 5px;
-      font-size: 13px;
-    }
-
+    .ling-list { display: grid; gap: 5px; font-size: 13px; }
     .ling-row {
       display: flex;
       justify-content: space-between;
@@ -377,18 +285,13 @@
 
     .filter-bar {
       display: grid;
-      grid-template-columns: 2fr 1.2fr 1.2fr 1.2fr;
+      grid-template-columns: 1.8fr 1.1fr 1.1fr 1.1fr 1.1fr;
       gap: 10px;
       margin-bottom: 12px;
     }
 
-    @media (max-width: 860px) {
-      .filter-bar { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 520px) {
-      .filter-bar { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1020px) { .filter-bar { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .filter-bar { grid-template-columns: 1fr; } }
 
     .badge-dup {
       display: inline-block;
@@ -411,7 +314,17 @@
       border-radius: 999px;
     }
 
-    /* Zona Reset Ketat */
+    .badge-situasional {
+      display: inline-block;
+      background: #EEF2F7;
+      color: #364961;
+      border: 1px solid #CBD5E1;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
     .danger-zone {
       border: 1.5px solid #E3B2A9;
       background: #FFF9F8;
@@ -420,18 +333,8 @@
       margin-top: 18px;
     }
 
-    .danger-zone h2 {
-      margin: 0 0 4px 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--danger);
-    }
-
-    .danger-zone p {
-      margin: 0 0 12px 0;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .danger-zone h2 { margin: 0 0 4px 0; font-size: 16px; font-weight: 800; color: var(--danger); }
+    .danger-zone p { margin: 0 0 12px 0; font-size: 13px; color: var(--text-muted); }
 
     .reset-controls {
       display: grid;
@@ -440,9 +343,7 @@
       align-items: center;
     }
 
-    @media (max-width: 780px) {
-      .reset-controls { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 780px) { .reset-controls { grid-template-columns: 1fr; } }
 
     .confirm-check {
       display: flex;
@@ -456,7 +357,6 @@
   </style>
 </head>
 <body>
-  <!-- LOGIN PANITIA -->
   <div class="login-shell" id="login-view">
     <div class="login-tag">Gereja St. Petrus &amp; Paulus Babadan</div>
     <h1>Login Dashboard Panitia</h1>
@@ -477,7 +377,6 @@
     </form>
   </div>
 
-  <!-- DASHBOARD UTAMA -->
   <div class="wrap" id="dashboard-view">
     <header class="topbar">
       <div>
@@ -574,7 +473,7 @@
 
     <section class="panel">
       <h2 class="panel-title">4. Data Rinci Entri Umat</h2>
-      <p class="panel-desc">Filter data berdasarkan nama, jadwal misa, wilayah, atau status.</p>
+      <p class="panel-desc">Filter berdasarkan nama, jadwal misa, wilayah, lingkungan, atau status. Klik judul kolom untuk mengurutkan.</p>
 
       <div class="filter-bar">
         <input type="text" id="search-input" placeholder="Cari nama perwakilan atau lingkungan..." />
@@ -584,8 +483,13 @@
         <select id="filter-wilayah">
           <option value="">Semua Wilayah</option>
         </select>
+        <select id="filter-lingkungan">
+          <option value="">Semua Lingkungan</option>
+        </select>
         <select id="filter-status">
           <option value="all">Semua Status Data</option>
+          <option value="pasti">Sudah Pasti</option>
+          <option value="situasional">Belum Yakin / Situasional</option>
           <option value="needs">Ada Kebutuhan Khusus</option>
           <option value="dup">Suspect Duplikat Saja</option>
         </select>
@@ -595,14 +499,14 @@
         <table>
           <thead>
             <tr>
-              <th>Waktu Input</th>
-              <th>Nama Perwakilan</th>
-              <th>Wilayah &amp; Lingkungan</th>
-              <th>Jadwal Misa Dipilih</th>
-              <th class="num">Jumlah Orang</th>
-              <th>Transportasi</th>
-              <th>Kebutuhan Khusus</th>
-              <th>Status</th>
+              <th class="sortable" data-sort="created_at">Waktu Input <span class="sort-ind" id="sort-ind-created_at">▼</span></th>
+              <th class="sortable" data-sort="nama_perwakilan">Nama Perwakilan <span class="sort-ind" id="sort-ind-nama_perwakilan"></span></th>
+              <th class="sortable" data-sort="wilayah_lingkungan">Wilayah &amp; Lingkungan <span class="sort-ind" id="sort-ind-wilayah_lingkungan"></span></th>
+              <th class="sortable" data-sort="sessionsText">Jadwal Misa Dipilih <span class="sort-ind" id="sort-ind-sessionsText"></span></th>
+              <th class="sortable num" data-sort="jumlah_orang">Jumlah Orang <span class="sort-ind" id="sort-ind-jumlah_orang"></span></th>
+              <th class="sortable" data-sort="transportText">Transportasi <span class="sort-ind" id="sort-ind-transportText"></span></th>
+              <th class="sortable" data-sort="kebutuhanText">Kebutuhan Khusus <span class="sort-ind" id="sort-ind-kebutuhanText"></span></th>
+              <th class="sortable" data-sort="statusSort">Status <span class="sort-ind" id="sort-ind-statusSort"></span></th>
               <th>Aksi</th>
             </tr>
           </thead>
@@ -611,7 +515,6 @@
       </div>
     </section>
 
-    <!-- SKEMA RESET DATA KETAT -->
     <section class="danger-zone">
       <h2>Zona Reset Data Ketat (Pembersihan Data Uji Coba / Reset Total)</h2>
       <p>Tindakan ini menghapus data secara permanen dari database Supabase. Untuk mencegah salah klik, centang konfirmasi lalu ketik persis <strong>RESET BABADAN</strong>.</p>
@@ -621,7 +524,7 @@
           <option value="filtered">Hapus Data Sesuai Filter Saat Ini</option>
           <option value="all">Hapus SELURUH Data Tabel</option>
         </select>
-        <input type="text" id="reset-phrase" placeholder='Ketik: RESET BABADAN' autocomplete="off" />
+        <input type="text" id="reset-phrase" placeholder="Ketik: RESET BABADAN" autocomplete="off" />
         <button type="button" class="btn btn-danger" id="execute-reset-btn" disabled>Eksekusi Reset</button>
       </div>
 
@@ -670,9 +573,11 @@
     let rawRows = [];
     let enrichedRows = [];
     let realtimeChannel = null;
+    let sortState = { key: 'created_at', dir: 'desc' };
 
     const filterJadwalEl = document.getElementById('filter-jadwal');
     const filterWilayahEl = document.getElementById('filter-wilayah');
+    const filterLingkunganEl = document.getElementById('filter-lingkungan');
 
     Object.entries(JADWAL_META).forEach(([id, meta]) => {
       const opt = document.createElement('option');
@@ -686,6 +591,27 @@
       opt.value = w;
       opt.textContent = w;
       filterWilayahEl.appendChild(opt);
+    });
+
+    function populateLingkunganFilter(selectedWilayah) {
+      filterLingkunganEl.innerHTML = '<option value="">Semua Lingkungan</option>';
+      const list = selectedWilayah && WILAYAH_MASTER[selectedWilayah]
+        ? WILAYAH_MASTER[selectedWilayah]
+        : Array.from(new Set(Object.values(WILAYAH_MASTER).flat()));
+
+      list.forEach(ling => {
+        const opt = document.createElement('option');
+        opt.value = ling;
+        opt.textContent = ling;
+        filterLingkunganEl.appendChild(opt);
+      });
+    }
+
+    populateLingkunganFilter('');
+
+    filterWilayahEl.addEventListener('change', () => {
+      populateLingkunganFilter(filterWilayahEl.value);
+      renderDetailTable();
     });
 
     const loginView = document.getElementById('login-view');
@@ -803,11 +729,20 @@
       enrichedRows = rawRows.map(r => {
         const sessions = getSelectedSessions(r);
         const kebList = formatKebutuhanText(r);
+        const isSituasional = r.status_jadwal === 'situasional';
+        const isSuspectDup = freq[normalizeKey(r)] > 1;
+        const statusParts = [];
+        if (isSuspectDup) statusParts.push('Suspect Duplikat');
+        statusParts.push(isSituasional ? 'Belum Yakin / Situasional' : 'Sudah Pasti');
+
         return {
           ...r,
           sessions,
           sessionsText: sessions.map(id => JADWAL_META[id]?.shortLabel || id).join(', ') || '-',
-          isSuspectDup: freq[normalizeKey(r)] > 1,
+          wilayah_lingkungan: `${r.wilayah || ''} — ${r.lingkungan || ''}`,
+          isSituasional,
+          isSuspectDup,
+          statusSort: statusParts.join(' | '),
           transportText: formatTransportText(r),
           kebutuhanList: kebList,
           kebutuhanText: kebList.length ? kebList.join(', ') : '-'
@@ -817,6 +752,7 @@
       renderKPIs();
       renderJadwalAndParkirTables();
       renderWilayahGrid();
+      updateSortIndicators();
       renderDetailTable();
     }
 
@@ -861,21 +797,9 @@
       const stats = {};
       Object.keys(JADWAL_META).forEach(id => {
         stats[id] = {
-          rombongan: 0,
-          umat: 0,
-          kursiRoda: 0,
-          alatBantu: 0,
-          stroller: 0,
-          lansia: 0,
-          pendengaran: 0,
-          hamil: 0,
-          kebLain: 0,
-          motor: 0,
-          mobilKecil: 0,
-          mobilBesar: 0,
-          angkotOnline: 0,
-          jalanKaki: 0,
-          transLain: 0
+          rombongan: 0, umat: 0, kursiRoda: 0, alatBantu: 0, stroller: 0,
+          lansia: 0, pendengaran: 0, hamil: 0, kebLain: 0,
+          motor: 0, mobilKecil: 0, mobilBesar: 0, angkotOnline: 0, jalanKaki: 0, transLain: 0
         };
       });
 
@@ -1035,20 +959,65 @@
       const q = document.getElementById('search-input').value.trim().toLowerCase();
       const fJadwal = filterJadwalEl.value;
       const fWilayah = filterWilayahEl.value;
+      const fLingkungan = filterLingkunganEl.value;
       const fStatus = document.getElementById('filter-status').value;
 
-      return enrichedRows.filter(r => {
+      const filtered = enrichedRows.filter(r => {
         if (fJadwal && !r.sessions.includes(fJadwal)) return false;
         if (fWilayah && r.wilayah !== fWilayah) return false;
+        if (fLingkungan && r.lingkungan !== fLingkungan) return false;
+        if (fStatus === 'pasti' && r.isSituasional) return false;
+        if (fStatus === 'situasional' && !r.isSituasional) return false;
         if (fStatus === 'needs' && r.kebutuhanList.length === 0) return false;
         if (fStatus === 'dup' && !r.isSuspectDup) return false;
         if (q) {
-          const hay = `${r.nama_perwakilan} ${r.wilayah} ${r.lingkungan} ${r.sessionsText} ${r.transportText} ${r.kebutuhanText}`.toLowerCase();
+          const hay = `${r.nama_perwakilan} ${r.wilayah} ${r.lingkungan} ${r.sessionsText} ${r.statusSort} ${r.transportText} ${r.kebutuhanText}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
+
+      return [...filtered].sort((a, b) => {
+        const k = sortState.key;
+        let va = a[k];
+        let vb = b[k];
+
+        if (k === 'created_at') {
+          va = new Date(va || 0).getTime();
+          vb = new Date(vb || 0).getTime();
+        } else if (k === 'jumlah_orang') {
+          va = Number(va || 0);
+          vb = Number(vb || 0);
+        } else {
+          va = String(va ?? '').toLowerCase();
+          vb = String(vb ?? '').toLowerCase();
+        }
+
+        if (va < vb) return sortState.dir === 'asc' ? -1 : 1;
+        if (va > vb) return sortState.dir === 'asc' ? 1 : -1;
+        return 0;
+      });
     }
+
+    function updateSortIndicators() {
+      document.querySelectorAll('.sort-ind').forEach(el => { el.textContent = ''; });
+      const activeEl = document.getElementById(`sort-ind-${sortState.key}`);
+      if (activeEl) activeEl.textContent = sortState.dir === 'asc' ? '▲' : '▼';
+    }
+
+    document.querySelectorAll('th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        if (sortState.key === key) {
+          sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+        } else {
+          sortState.key = key;
+          sortState.dir = key === 'jumlah_orang' || key === 'created_at' ? 'desc' : 'asc';
+        }
+        updateSortIndicators();
+        renderDetailTable();
+      });
+    });
 
     function renderDetailTable() {
       const rows = getFilteredRows();
@@ -1062,9 +1031,10 @@
       tbody.innerHTML = rows.map(r => {
         const dt = new Date(r.created_at);
         const timeStr = isNaN(dt.getTime()) ? '-' : dt.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-        const statusBadge = r.isSuspectDup
-          ? '<span class="badge-dup">Suspect Duplikat</span>'
-          : '<span class="badge-ok">Normal</span>';
+        const certaintyBadge = r.isSituasional
+          ? '<span class="badge-situasional">Belum Yakin / Situasional</span>'
+          : '<span class="badge-ok">Sudah Pasti</span>';
+        const dupBadge = r.isSuspectDup ? ' <span class="badge-dup">Suspect Duplikat</span>' : '';
 
         return `
           <tr>
@@ -1075,7 +1045,7 @@
             <td class="num"><strong>${r.jumlah_orang}</strong></td>
             <td>${escapeHtml(r.transportText)}</td>
             <td>${escapeHtml(r.kebutuhanText)}</td>
-            <td>${statusBadge}</td>
+            <td>${certaintyBadge}${dupBadge}</td>
             <td>
               <button type="button" class="btn btn-danger-sm" onclick="deleteSingleRow('${r.id}')">Hapus</button>
             </td>
@@ -1094,7 +1064,6 @@
       await loadAllData();
     };
 
-    // Skema Reset Ketat
     const resetScopeEl = document.getElementById('reset-scope');
     const resetPhraseEl = document.getElementById('reset-phrase');
     const resetAckEl = document.getElementById('reset-ack');
@@ -1157,7 +1126,7 @@
     document.getElementById('refresh-btn').addEventListener('click', loadAllData);
     document.getElementById('search-input').addEventListener('input', renderDetailTable);
     filterJadwalEl.addEventListener('change', renderDetailTable);
-    filterWilayahEl.addEventListener('change', renderDetailTable);
+    filterLingkunganEl.addEventListener('change', renderDetailTable);
     document.getElementById('filter-status').addEventListener('change', renderDetailTable);
 
     document.getElementById('export-csv-btn').addEventListener('click', () => {
@@ -1168,6 +1137,7 @@
         'Wilayah',
         'Lingkungan',
         'Jadwal Misa Dipilih',
+        'Kepastian Jadwal',
         'Jumlah Orang',
         'Motor',
         'Mobil Kecil',
@@ -1189,6 +1159,7 @@
           r.wilayah,
           r.lingkungan,
           r.sessionsText,
+          r.isSituasional ? 'Belum Yakin / Situasional' : 'Sudah Pasti',
           r.jumlah_orang,
           r.motor_unit,
           r.mobil_kecil_unit,

@@ -56,7 +56,6 @@
       padding: 14px 14px;
     }
 
-    /* Header / Kop */
     .hero {
       background: linear-gradient(145deg, #1F5C47 0%, #154032 100%);
       color: #FFFFFF;
@@ -76,15 +75,6 @@
       font-weight: 700;
       letter-spacing: 1px;
       margin-bottom: 10px;
-    }
-
-    .hero-kicker {
-      display: block;
-      font-size: clamp(14.5px, 3.6vw, 17px);
-      font-weight: 600;
-      line-height: 1.35;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 2px;
     }
 
     .hero h1 {
@@ -120,9 +110,9 @@
       background: rgba(255, 255, 255, 0.12);
       border-left: 4px solid #F3C96B;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 10.5px;
       color: #FFFDF8;
-      letter-spacing: 1px;
+      letter-spacing: 0.7px;
     }
 
     .hero-note strong {
@@ -133,10 +123,9 @@
       color: var(--text-muted);
       font-weight: 400;
       font-size: 13px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
-    /* Card Umum */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -147,18 +136,11 @@
     }
 
     @media (min-width: 600px) {
-      .container {
-        padding: 20px 16px;
-      }
-      .hero {
-        padding: 24px 22px;
-      }
-      .card {
-        padding: 22px 20px;
-      }
+      .container { padding: 20px 16px; }
+      .hero { padding: 24px 22px; }
+      .card { padding: 22px 20px; }
     }
 
-    /* Form Controls */
     .form-group {
       margin-bottom: 20px;
     }
@@ -171,20 +153,13 @@
       display: block;
       font-size: 16px;
       font-weight: 700;
-      margin-bottom: 15px;
+      margin-bottom: 14px;
       color: var(--text);
     }
 
     .req {
       color: var(--accent);
       margin-left: 2px;
-    }
-
-    .form-hint {
-      display: block;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin-bottom: 9px;
     }
 
     input[type="text"],
@@ -222,12 +197,9 @@
     }
 
     @media (max-width: 560px) {
-      .two-col {
-        grid-template-columns: 1fr;
-      }
+      .two-col { grid-template-columns: 1fr; }
     }
 
-    /* Kelompok Jadwal Malam Natal & Hari Raya Natal */
     .mass-groups {
       display: grid;
       gap: 12px;
@@ -255,13 +227,14 @@
     .mass-check-card {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 11px 13px;
       border: 1.5px solid var(--border-strong);
       border-radius: 10px;
       background: #FFFFFF;
       cursor: pointer;
       min-height: 48px;
+      flex-wrap: wrap;
       transition: all 0.15s ease;
     }
 
@@ -284,7 +257,52 @@
       color: var(--text);
     }
 
-    /* Pemilih Jumlah Orang */
+    .certainty-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .certainty-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .certainty-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .certainty-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .certainty-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .certainty-card input[type="radio"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
     .quick-numbers {
       display: grid;
       grid-template-columns: repeat(9, 1fr);
@@ -293,9 +311,7 @@
     }
 
     @media (max-width: 420px) {
-      .quick-numbers {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .quick-numbers { grid-template-columns: repeat(3, 1fr); }
     }
 
     .num-pill {
@@ -317,7 +333,6 @@
       border-color: var(--primary);
     }
 
-    /* Transportasi List */
     .transport-list {
       display: grid;
       gap: 9px;
@@ -401,7 +416,6 @@
       display: block;
     }
 
-    /* Kebutuhan Khusus */
     .needs-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -409,9 +423,7 @@
     }
 
     @media (max-width: 540px) {
-      .needs-grid {
-        grid-template-columns: 1fr;
-      }
+      .needs-grid { grid-template-columns: 1fr; }
     }
 
     .need-card {
@@ -435,7 +447,6 @@
       flex-shrink: 0;
     }
 
-    /* Alert & Banner */
     .banner-info {
       background: var(--gold-soft);
       border: 1px solid #EBD39D;
@@ -459,7 +470,6 @@
       display: none;
     }
 
-    /* Submit Button */
     .btn-submit {
       width: 100%;
       min-height: 54px;
@@ -483,7 +493,6 @@
       cursor: not-allowed;
     }
 
-    /* Success View */
     .success-box {
       display: none;
       text-align: left;
@@ -557,14 +566,13 @@
       cursor: pointer;
     }
 
-    /* Card Live Compact di Paling Bawah */
     .live-strip-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 25px;
+      margin-bottom: 20px;
     }
 
     .live-pill {
@@ -620,7 +628,7 @@
     .compact-sesi {
       font-weight: 700;
       color: var(--text);
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     .compact-val {
@@ -641,25 +649,22 @@
 </head>
 <body>
   <div class="container">
-    <!-- KOP / HEADER -->
     <header class="hero">
       <div class="hero-badge">Pemetaan Rencana Kehadiran</div>
       <h1>MISA NATAL 2026</h1>
       <h3>Gereja St. Petrus &amp; Paulus Babadan Yogyakarta</h3>
       <p class="hero-greeting">Berkah Dalem, <br>Bapak, Ibu, dan Saudara/i terkasih.</p>
-      <p class="hero-intro">Mohon kesediaannya mengisi survei singkat ini untuk membantu panitia menyiapkan tempat duduk, akses ramah lansia/difabel, dan lahan parkir. Mohon untuk saling mengingatkan sesama warga lingkungan terdekat untuk mengisi formulir ini.</p>
+      <p class="hero-intro">Mohon kesediaannya mengisi survei singkat ini untuk membantu panitia <strong>menyediakan tempat duduk</strong>, area sirkulasi, akses ramah lansia/difabel, dan lahan parkir. Mohon saling mengingatkan sesama warga lingkungan terdekat untuk mengisi formulir ini.</p>
       <div class="hero-note">
-        Formulir ini <strong>bukan pendaftaran tiket/kursi</strong>, melainkan akan digunakan sebagai perkiraan awal kehadiran umat. Satu keluarga atau rombongan cukup <strong>mengisi 1 kali</strong>.
+        Formulir ini <strong>bukan pendaftaran kursi</strong>, melainkan akan digunakan sebagai perkiraan awal kehadiran umat. Satu keluarga/rombongan cukup <strong>mengisi 1 kali</strong>.
       </div>
     </header>
 
-    <!-- FORMULIR PENGISIAN UMAT -->
     <main id="form-card">
       <div class="banner-info" id="repeat-device-banner"></div>
       <div class="banner-error" id="error-banner" role="alert"></div>
 
       <form id="natal-form" novalidate>
-        <!-- 1. Nama KK / Perwakilan -->
         <div class="card form-group">
           <label class="form-label" for="nama_perwakilan">
             1. Kepala atau Perwakilan Keluarga <span class="req">*</span>
@@ -667,7 +672,6 @@
           <input type="text" id="nama_perwakilan" name="nama_perwakilan" placeholder="Contoh: Budi Santoso / Ibu Maria R." required autocomplete="name" />
         </div>
 
-        <!-- 2. Asal Wilayah & Lingkungan -->
         <div class="card form-group">
           <label class="form-label">
             2. Asal Wilayah &amp; Lingkungan <span class="req">*</span>
@@ -675,18 +679,17 @@
           <div class="two-col">
             <div>
               <select id="wilayah" name="wilayah" aria-label="Pilih Wilayah" required>
-                <option value="">--&nbsp;&nbsp;Daftar Wilayah&nbsp;&nbsp;--</option>
+                <option value="">-- Daftar Wilayah --</option>
               </select>
             </div>
             <div>
               <select id="lingkungan" name="lingkungan" aria-label="Pilih Lingkungan" required disabled>
-                <option value="">--&nbsp;&nbsp;Daftar Lingkungan&nbsp;&nbsp;--</option>
+                <option value="">-- Daftar Lingkungan --</option>
               </select>
             </div>
           </div>
         </div>
 
-        <!-- 3. Pilihan Jadwal Misa (Dipisah Malam Natal & Hari Raya Natal) -->
         <div class="card form-group">
           <label class="form-label">
             3. Rencana Misa yang Akan Diikuti <span class="req">*</span>
@@ -694,44 +697,57 @@
 
           <div class="mass-groups">
             <div class="mass-group-box">
-              <div class="mass-group-title">Misa Malam Natal &nbsp;<span class="text-muted">(Kamis, 24 Des 2026)</span></div>
+              <div class="mass-group-title">Misa Malam Natal <span class="text-muted">(Kamis, 24 Des 2026)</span></div>
               <div class="mass-options">
                 <label class="mass-check-card">
                   <input type="radio" class="mass-option" name="jadwal_malam_natal" value="2026-12-24_17:00" />
                   <span class="mass-time-label">17:00</span>
-                  &nbsp;&nbsp;•&nbsp;&nbsp;
                   <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
                 </label>
                 <label class="mass-check-card">
                   <input type="radio" class="mass-option" name="jadwal_malam_natal" value="2026-12-24_20:00" />
                   <span class="mass-time-label">20:00</span>
-                  &nbsp;&nbsp;•&nbsp;&nbsp;
                   <span class="text-muted">Rm. Jacobus Aditya Christie M., SJ</span>
                 </label>
               </div>
             </div>
 
             <div class="mass-group-box">
-              <div class="mass-group-title">Misa Hari Raya Natal &nbsp;<span class="text-muted">(Jumat, 25 Des 2026)</span></div>
+              <div class="mass-group-title">Misa Hari Raya Natal <span class="text-muted">(Jumat, 25 Des 2026)</span></div>
               <div class="mass-options">
                 <label class="mass-check-card">
                   <input type="radio" class="mass-option" name="jadwal_hari_raya" value="2026-12-25_07:00" />
                   <span class="mass-time-label">07:00</span>
-                  &nbsp;&nbsp;•&nbsp;&nbsp;
                   <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
                 </label>
                 <label class="mass-check-card">
                   <input type="radio" class="mass-option" name="jadwal_hari_raya" value="2026-12-25_09:00" />
                   <span class="mass-time-label">09:00</span>
-                  &nbsp;&nbsp;•&nbsp;&nbsp;
                   <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
                 </label>
               </div>
             </div>
           </div>
+
+          <div class="certainty-box">
+            <span class="certainty-title">Tingkat kepastian rencana jadwal ini:</span>
+            <div class="certainty-options">
+              <label class="certainty-card selected">
+                <input type="radio" name="status_jadwal" value="pasti" checked />
+                <div>
+                  <strong>Sudah pasti memilih jadwal ini</strong>
+                </div>
+              </label>
+              <label class="certainty-card">
+                <input type="radio" name="status_jadwal" value="situasional" />
+                <div>
+                  <strong>Belum yakin / tergantung cuaca &amp; situasi kondisi saat itu</strong>
+                </div>
+              </label>
+            </div>
+          </div>
         </div>
 
-        <!-- 4. Perkiraan Jumlah Orang -->
         <div class="card form-group">
           <label class="form-label" for="jumlah_orang">
             4. Perkiraan Jumlah Orang yang Hadir <span class="req">*</span>
@@ -747,10 +763,9 @@
             <button type="button" class="num-pill" data-val="8">8</button>
             <button type="button" class="num-pill" data-val="9">9</button>
           </div>
-          <input type="number" id="jumlah_orang" name="jumlah_orang" min="1" max="100" value="1" required />
+          <input type="number" id="jumlah_orang" name="jumlah_orang" min="1" max="50" value="1" required />
         </div>
 
-        <!-- 5. Transportasi & Jumlah Unit -->
         <div class="card form-group">
           <label class="form-label">
             5. Transportasi yang Digunakan <span class="req">*</span>
@@ -845,7 +860,6 @@
           </div>
         </div>
 
-        <!-- 6. Kebutuhan Khusus -->
         <div class="card form-group">
           <label class="form-label">
             6. Kebutuhan Khusus (Opsional)
@@ -888,7 +902,6 @@
         </div>
       </form>
 
-      <!-- KARTU KONFIRMASI SETELAH SUBMIT -->
       <div class="card success-box" id="success-box">
         <div class="success-header">
           <div class="success-icon">&#10003;</div>
@@ -908,7 +921,6 @@
       </div>
     </main>
 
-    <!-- CARD LIVE COMPACT DI PALING BAWAH -->
     <section class="card" aria-label="Pantauan pencatatan jumlah umat terkini">
       <div class="live-strip-header">
         <span class="live-strip-caption">Pencatatan Jumlah Terbaru</span>
@@ -928,10 +940,10 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const SESI_ORDER = [
-      { id: '2026-12-24_17:00', label: 'Malam Natal (24 Des) &nbsp;&nbsp;•&nbsp;&nbsp; 17:00' },
-      { id: '2026-12-24_20:00', label: 'Malam Natal (24 Des) &nbsp;&nbsp;•&nbsp;&nbsp; 20:00' },
-      { id: '2026-12-25_07:00', label: 'Hari Raya Natal (25 Des) &nbsp;&nbsp;•&nbsp;&nbsp; 07:00' },
-      { id: '2026-12-25_09:00', label: 'Hari Raya Natal (25 Des) &nbsp;&nbsp;•&nbsp;&nbsp; 09:00' }
+      { id: '2026-12-24_17:00', label: 'Malam Natal (24 Des) • 17:00' },
+      { id: '2026-12-24_20:00', label: 'Malam Natal (24 Des) • 20:00' },
+      { id: '2026-12-25_07:00', label: 'Hari Raya Natal (25 Des) • 07:00' },
+      { id: '2026-12-25_09:00', label: 'Hari Raya Natal (25 Des) • 09:00' }
     ];
 
     const WILAYAH_DATA = {
@@ -1001,7 +1013,7 @@
 
     wilayahSelect.addEventListener('change', () => {
       const selectedWilayah = wilayahSelect.value;
-      lingkunganSelect.innerHTML = '<option value="">--&nbsp;&nbsp;Daftar Lingkungan&nbsp;&nbsp;--</option>';
+      lingkunganSelect.innerHTML = '<option value="">-- Daftar Lingkungan --</option>';
       if (!selectedWilayah || !WILAYAH_DATA[selectedWilayah]) {
         lingkunganSelect.disabled = true;
         return;
@@ -1026,13 +1038,21 @@
       });
     });
 
+    document.querySelectorAll('input[name="status_jadwal"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('.certainty-card').forEach(card => {
+          card.classList.toggle('selected', card.querySelector('input').checked);
+        });
+      });
+    });
+
     function renderCompactStats() {
       compactStatsEl.innerHTML = SESI_ORDER.map(s => {
         const row = currentCounts[s.id] || { total_umat: 0, total_rombongan: 0 };
         const umat = Number(row.total_umat || 0);
         return `
           <div class="compact-stat-row">
-            <span class="compact-sesi">${s.label}</span>
+            <span class="compact-sesi">${escapeHtml(s.label)}</span>
             <span class="compact-val">${umat.toLocaleString('id-ID')} umat</span>
           </div>
         `;
@@ -1163,6 +1183,7 @@
       const wilayah = wilayahSelect.value;
       const lingkungan = lingkunganSelect.value;
       const jumlahOrang = parseInt(jumlahOrangInput.value, 10);
+      const statusJadwal = document.querySelector('input[name="status_jadwal"]:checked')?.value || 'pasti';
 
       const jadwalMalam = Array.from(document.querySelectorAll('input[name="jadwal_malam_natal"]:checked')).map(el => el.value);
       const jadwalRaya = Array.from(document.querySelectorAll('input[name="jadwal_hari_raya"]:checked')).map(el => el.value);
@@ -1177,8 +1198,8 @@
       if (semuaJadwal.length === 0) {
         return showError('Mohon pilih minimal satu jadwal Misa Malam Natal atau Hari Raya Natal.');
       }
-      if (!jumlahOrang || jumlahOrang < 1 || jumlahOrang > 12) {
-        return showError('Mohon isi perkiraan jumlah orang yang hadir (1–12).');
+      if (!jumlahOrang || jumlahOrang < 1 || jumlahOrang > 50) {
+        return showError('Mohon isi perkiraan jumlah orang yang hadir (1–50).');
       }
 
       const transportUnits = {
@@ -1223,6 +1244,7 @@
         jadwal_misa: semuaJadwal[0],
         jadwal_malam_natal: jadwalMalam,
         jadwal_hari_raya: jadwalRaya,
+        status_jadwal: statusJadwal,
         jumlah_orang: jumlahOrang,
         jalan_kaki_unit: transportUnits.jalan_kaki,
         motor_unit: transportUnits.motor,
@@ -1262,6 +1284,10 @@
           .map(id => SESI_ORDER.find(s => s.id === id)?.label || id)
           .join('; ');
 
+        const kepastianLabel = statusJadwal === 'situasional'
+          ? 'Belum yakin / tergantung cuaca & situasi kondisi'
+          : 'Sudah pasti memilih jadwal ini';
+
         const kebutuhanAll = [...kebutuhanKhusus];
         if (kebutuhanKhususLain) kebutuhanAll.push(kebutuhanKhususLain);
 
@@ -1269,6 +1295,7 @@
           <tr><td>Nama Perwakilan</td><td>${escapeHtml(nama)}</td></tr>
           <tr><td>Wilayah / Lingkungan</td><td>${escapeHtml(wilayah)} — ${escapeHtml(lingkungan)}</td></tr>
           <tr><td>Jadwal Misa</td><td>${escapeHtml(labelSesiTerpilih)}</td></tr>
+          <tr><td>Kepastian Jadwal</td><td>${escapeHtml(kepastianLabel)}</td></tr>
           <tr><td>Perkiraan Hadir</td><td>${jumlahOrang} orang</td></tr>
           <tr><td>Transportasi</td><td>${escapeHtml(transportSummary.join(', '))}</td></tr>
           <tr><td>Kebutuhan Khusus</td><td>${kebutuhanAll.length ? escapeHtml(kebutuhanAll.join(', ')) : 'Tidak ada'}</td></tr>
@@ -1299,9 +1326,12 @@
       form.reset();
       lingkunganSelect.disabled = true;
       document.querySelectorAll('.mass-check-card').forEach(el => el.classList.remove('selected'));
+      document.querySelectorAll('.certainty-card').forEach((card, idx) => {
+        card.classList.toggle('selected', idx === 0);
+      });
       document.querySelectorAll('.transport-item').forEach(el => el.classList.remove('checked'));
-      quickButtons.forEach(b => b.classList.toggle('active', b.getAttribute('data-val') === '4'));
-      jumlahOrangInput.value = 4;
+      quickButtons.forEach(b => b.classList.toggle('active', b.getAttribute('data-val') === '1'));
+      jumlahOrangInput.value = 1;
       successBox.style.display = 'none';
       form.style.display = 'block';
       checkPreviousSubmission();
