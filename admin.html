@@ -290,6 +290,35 @@
       margin-bottom: 12px;
     }
 
+    .filter-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid #C3DFD5;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .filter-summary-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-summary-stats strong {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
     @media (max-width: 1020px) { .filter-bar { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 540px) { .filter-bar { grid-template-columns: 1fr; } }
 
@@ -493,6 +522,15 @@
           <option value="needs">Ada Kebutuhan Khusus</option>
           <option value="dup">Suspect Duplikat Saja</option>
         </select>
+      </div>
+
+      <div class="filter-summary-bar" id="filter-summary-bar">
+        <span><strong>Total Data Terfilter</strong></span>
+        <div class="filter-summary-stats" id="filter-summary-stats">
+          <span><strong>0</strong> Entri / KK</span>
+          <span><strong>0</strong> Umat</span>
+          <span><strong>0</strong> Unit Transportasi</span>
+        </div>
       </div>
 
       <div class="table-wrap">
@@ -1022,6 +1060,27 @@
     function renderDetailTable() {
       const rows = getFilteredRows();
       const tbody = document.getElementById('detail-table-body');
+      const summaryStatsEl = document.getElementById('filter-summary-stats');
+
+      const totalKk = rows.length;
+      const totalUmat = rows.reduce((sum, r) => sum + Number(r.jumlah_orang || 0), 0);
+      const totalUnit = rows.reduce((sum, r) => (
+        sum +
+        Number(r.motor_unit || 0) +
+        Number(r.mobil_kecil_unit || 0) +
+        Number(r.mobil_besar_unit || 0) +
+        Number(r.angkot_online_unit || 0) +
+        Number(r.jalan_kaki_unit || 0) +
+        Number(r.transportasi_lain_unit || 0)
+      ), 0);
+
+      if (summaryStatsEl) {
+        summaryStatsEl.innerHTML = `
+          <span><strong>${totalKk.toLocaleString('id-ID')}</strong> Entri / KK</span>
+          <span><strong>${totalUmat.toLocaleString('id-ID')}</strong> Umat</span>
+          <span><strong>${totalUnit.toLocaleString('id-ID')}</strong> Unit Transportasi</span>
+        `;
+      }
 
       if (!rows.length) {
         tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:20px; color:#5A645F;">Tidak ada data yang cocok dengan filter.</td></tr>';

@@ -1050,10 +1050,11 @@
       compactStatsEl.innerHTML = SESI_ORDER.map(s => {
         const row = currentCounts[s.id] || { total_umat: 0, total_rombongan: 0 };
         const umat = Number(row.total_umat || 0);
+        const kk = Number(row.total_rombongan || 0);
         return `
           <div class="compact-stat-row">
             <span class="compact-sesi">${escapeHtml(s.label)}</span>
-            <span class="compact-val">${umat.toLocaleString('id-ID')} umat</span>
+            <span class="compact-val">${umat.toLocaleString('id-ID')} umat (${kk.toLocaleString('id-ID')} KK)</span>
           </div>
         `;
       }).join('');
