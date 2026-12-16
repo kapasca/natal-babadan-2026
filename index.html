@@ -693,6 +693,33 @@
       border-color: #164435;
     }
 
+    body.focus-mode {
+      overflow: hidden;
+    }
+
+    body.focus-mode::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #373737;
+    }
+
+    .live-strip-card.is-focused {
+      position: fixed;
+      z-index: 1001;
+      top: 50%;
+      left: 50%;
+      width: calc(100% - 32px);
+      max-width: 900px;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      margin: 0;
+      overflow-y: auto;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
     .live-strip-header {
       display: flex;
       align-items: center;
@@ -700,6 +727,51 @@
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 20px;
+    }
+
+    .live-strip-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .live-focus-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .live-focus-toggle:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .live-focus-toggle:focus-visible {
+      outline: 3px solid #eec66b;
+      outline-offset: 2px;
+    }
+
+    .live-focus-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .live-focus-icon-close,
+    .live-strip-card.is-focused .live-focus-icon-expand {
+      display: none;
+    }
+
+    .live-strip-card.is-focused .live-focus-icon-close {
+      display: block;
     }
 
     .live-pill {
@@ -711,9 +783,13 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 700;
       flex-shrink: 0;
+    }
+
+    .live-clock {
+      font-variant-numeric: tabular-nums;
     }
 
     .live-dot {
@@ -731,7 +807,7 @@
     }
 
     .live-strip-caption {
-      font-size: 14.5px;
+      font-size: 17px;
       font-weight: 800;
       color: #FFFFFF;
     }
@@ -781,9 +857,18 @@
     .compact-val {
       font-weight: 800;
       color: var(--primary);
-      font-size: 13.5px;
+      font-size: 17px;
       font-variant-numeric: tabular-nums;
       word-break: break-word;
+    }
+
+    @media (max-width: 560px) {
+      .compact-kk {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        font-weight: 500;
+      }
     }
 
     footer {
@@ -861,12 +946,12 @@
                 <div class="mass-options">
                   <label class="mass-check-card">
                     <input type="radio" class="mass-option" name="jadwal_malam_natal" value="2026-12-24_17:00" />
-                    <span class="mass-time-label">17:00</span>
+                    <span class="mass-time-label">17:00 WIB</span>
                     <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
                   </label>
                   <label class="mass-check-card">
                     <input type="radio" class="mass-option" name="jadwal_malam_natal" value="2026-12-24_20:00" />
-                    <span class="mass-time-label">20:00</span>
+                    <span class="mass-time-label">20:00 WIB</span>
                     <span class="text-muted">Rm. Jacobus Aditya Christie M., SJ</span>
                   </label>
                 </div>
@@ -877,12 +962,12 @@
                 <div class="mass-options">
                   <label class="mass-check-card">
                     <input type="radio" class="mass-option" name="jadwal_hari_raya" value="2026-12-25_07:00" />
-                    <span class="mass-time-label">07:00</span>
+                    <span class="mass-time-label">07:00 WIB</span>
                     <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
                   </label>
                   <label class="mass-check-card">
                     <input type="radio" class="mass-option" name="jadwal_hari_raya" value="2026-12-25_09:00" />
-                    <span class="mass-time-label">09:00</span>
+                    <span class="mass-time-label">09:00 WIB</span>
                     <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
                   </label>
                 </div>
@@ -1148,10 +1233,31 @@
 
     <hr class="section-divider" aria-hidden="true" />
 
-    <section class="card live-strip-card" aria-label="Pantauan pencatatan jumlah umat terkini">
+    <section class="card live-strip-card" id="live-strip-section" aria-label="Pantauan pencatatan jumlah umat terkini">
       <div class="live-strip-header">
-        <span class="live-strip-caption">Pencatatan Jumlah</span>
-        <span class="live-pill"><span class="live-dot"></span> Live Update</span>
+        <div class="live-strip-heading">
+          <button
+            type="button"
+            class="live-focus-toggle"
+            id="live-focus-toggle"
+            aria-label="Masuk ke mode fokus"
+            aria-controls="live-strip-section"
+            aria-expanded="false"
+            title="Masuk ke mode fokus"
+          >
+            <svg class="live-focus-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+            <svg class="live-focus-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+          <span class="live-strip-caption">Pencatatan Jumlah</span>
+        </div>
+        <span class="live-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <time class="live-clock" id="live-clock" aria-label="Jam saat ini">--:--:--</time>
+        </span>
       </div>
       <div class="live-groups">
         <div class="live-group-box">
@@ -1176,10 +1282,10 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const SESI_ORDER = [
-      { id: '2026-12-24_17:00', group: 'malam', timeLabel: 'Pukul 17:00' },
-      { id: '2026-12-24_20:00', group: 'malam', timeLabel: 'Pukul 20:00' },
-      { id: '2026-12-25_07:00', group: 'raya',  timeLabel: 'Pukul 07:00' },
-      { id: '2026-12-25_09:00', group: 'raya',  timeLabel: 'Pukul 09:00' }
+      { id: '2026-12-24_17:00', group: 'malam', timeLabel: 'Misa I - 17:00 WIB' },
+      { id: '2026-12-24_20:00', group: 'malam', timeLabel: 'Misa II - 20:00 WIB' },
+      { id: '2026-12-25_07:00', group: 'raya',  timeLabel: 'Misa I - 07:00 WIB' },
+      { id: '2026-12-25_09:00', group: 'raya',  timeLabel: 'Misa II - 09:00 WIB' }
     ];
 
     const WILAYAH_DATA = {
@@ -1324,6 +1430,38 @@
 
     const statsMalamEl = document.getElementById('stats-malam-natal');
     const statsRayaEl = document.getElementById('stats-hari-raya');
+    const liveStripSection = document.getElementById('live-strip-section');
+    const liveFocusToggle = document.getElementById('live-focus-toggle');
+    const liveClock = document.getElementById('live-clock');
+
+    function updateLiveClock() {
+      const now = new Date();
+      const pad = value => String(value).padStart(2, '0');
+      liveClock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+
+    function setLiveFocusMode(isFocused) {
+      document.body.classList.toggle('focus-mode', isFocused);
+      liveStripSection.classList.toggle('is-focused', isFocused);
+      liveFocusToggle.setAttribute('aria-expanded', String(isFocused));
+      const label = isFocused ? 'Keluar dari mode fokus' : 'Masuk ke mode fokus';
+      liveFocusToggle.setAttribute('aria-label', label);
+      liveFocusToggle.title = label;
+      if (!isFocused) liveFocusToggle.focus();
+    }
+
+    liveFocusToggle.addEventListener('click', () => {
+      setLiveFocusMode(!liveStripSection.classList.contains('is-focused'));
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && liveStripSection.classList.contains('is-focused')) {
+        setLiveFocusMode(false);
+      }
+    });
 
     function renderCompactStats() {
       const buildCards = (groupName) => SESI_ORDER
@@ -1335,7 +1473,7 @@
           return `
             <div class="compact-stat-row">
               <span class="compact-sesi">${escapeHtml(s.timeLabel)}</span>
-              <span class="compact-val">${umat.toLocaleString('id-ID')} umat (${kk.toLocaleString('id-ID')} KK)</span>
+              <span class="compact-val">${umat.toLocaleString('id-ID')} umat <span class="compact-kk">(${kk.toLocaleString('id-ID')} KK)</span></span>
             </div>
           `;
         }).join('');
@@ -1382,7 +1520,10 @@
     }, 20000);
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) fetchRekapPerJadwal();
+      if (!document.hidden) {
+        updateLiveClock();
+        fetchRekapPerJadwal();
+      }
     });
 
     const jumlahOrangInput = document.getElementById('jumlah_orang');
