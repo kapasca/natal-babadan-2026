@@ -63,7 +63,7 @@ function setAttendanceMode(mode) {
     sectionHadirWrapper.classList.add("hidden-section");
     sectionTidakHadirWrapper.classList.remove("hidden-section");
     submitCardWrapper.classList.remove("hidden-section");
-    submitBtn.textContent = "Kirim Konfirmasi Berhalangan Hadir";
+    submitBtn.textContent = "Konfirmasi Tidak Hadir";
   } else {
     sectionHadirWrapper.classList.add("hidden-section");
     sectionTidakHadirWrapper.classList.add("hidden-section");
@@ -637,7 +637,7 @@ form.addEventListener("submit", async (e) => {
       showError("Maaf, pengiriman gagal. Silakan periksa koneksi internet lalu coba kirim ulang.");
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Kirim Konfirmasi Berhalangan Hadir";
+      submitBtn.textContent = "Konfirmasi Tidak Hadir";
     }
   }
 });
