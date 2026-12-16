@@ -127,7 +127,7 @@ body {
   box-shadow: var(--shadow);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 620px) {
   .container {
     padding: 20px 16px;
   }
@@ -206,18 +206,6 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(31, 92, 71, 0.15);
 }
 
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-@media (max-width: 560px) {
-  .two-col {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Tombol percabangan AKAN HADIR vs TIDAK BISA IKUT */
 .attendance-choice-grid {
   display: grid;
@@ -225,7 +213,7 @@ select:focus {
   gap: 10px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 500px) {
   .attendance-choice-grid {
     grid-template-columns: 1fr;
   }
@@ -302,6 +290,16 @@ select:focus {
   font-weight: 800;
   color: var(--primary);
   margin-bottom: 8px;
+  display: flex;
+  flex-direction: row;
+  gap: 7px;
+}
+
+@media (max-width: 500px) {
+  .mass-group-title {
+    flex-direction: column;
+    gap: 0;
+  }
 }
 
 .mass-options {
@@ -321,6 +319,20 @@ select:focus {
   min-height: 48px;
   flex-wrap: wrap;
   transition: all 0.15s ease;
+}
+
+@media (max-width: 500px) {
+  .mass-check-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+.mass-check-card-option {
+  display: flex;
+  gap: 5px;
 }
 
 .mass-check-card.selected {
@@ -395,7 +407,7 @@ select:focus {
   margin-bottom: 9px;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 500px) {
   .quick-numbers {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -509,7 +521,7 @@ select:focus {
   gap: 9px;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 620px) {
   .needs-grid {
     grid-template-columns: 1fr;
   }
@@ -880,6 +892,12 @@ body.focus-mode::before {
   color: #ffffff;
 }
 
+@media (max-width: 340px) {
+  .live-strip-caption {
+    display: none;
+  }
+}
+
 .live-groups {
   display: grid;
   gap: 10px;
@@ -951,7 +969,7 @@ body.focus-mode::before {
   font-weight: 500;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 620px) {
   .compact-stat-row {
     grid-template-columns: 1fr;
     gap: 6px;
