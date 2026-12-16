@@ -711,6 +711,7 @@ select:focus {
   background: linear-gradient(145deg, #1f5c47 0%, #154032 100%);
   color: #ffffff;
   border-color: #164435;
+  padding: 20px 20px 15px 20px;
 }
 
 body.focus-mode {
@@ -892,7 +893,7 @@ body.focus-mode::before {
   color: #ffffff;
 }
 
-@media (max-width: 340px) {
+@media (max-width: 350px) {
   .live-strip-caption {
     display: none;
   }
@@ -901,6 +902,20 @@ body.focus-mode::before {
 .live-groups {
   display: grid;
   gap: 10px;
+}
+
+.survey-summary {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.survey-summary strong {
+  color: #eec66b;
+  font-weight: 800;
+  padding: 0 2px;
 }
 
 .live-group-box {

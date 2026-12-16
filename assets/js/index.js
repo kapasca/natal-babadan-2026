@@ -2,12 +2,17 @@ const APP_CONFIG = window.NATAL_BABADAN_CONFIG;
 const sb = window.supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseKey);
 const SESI_ORDER = APP_CONFIG.sessions;
 const WILAYAH_DATA = APP_CONFIG.wilayah;
+const TOTAL_PARISH_ENVIRONMENTS = Object.entries(WILAYAH_DATA)
+  .filter(([wilayah]) => wilayah !== "Tamu / Luar Paroki")
+  .reduce((total, [, lingkunganList]) => total + lingkunganList.length, 0);
 
 let currentCounts = {};
 SESI_ORDER.forEach((s) => {
   currentCounts[s.id] = { total_umat: 0, total_rombongan: 0 };
 });
 let hasLoadedRekap = false;
+let currentSurveySummary = null;
+let surveySummaryFetchInProgress = false;
 
 let selectedAttendanceMode = null; // 'akan_hadir' | 'tidak_bisa_ikut'
 
@@ -97,6 +102,7 @@ document.querySelectorAll('input[name="status_jadwal"]').forEach((radio) => {
 
 const statsMalamEl = document.getElementById("stats-malam-natal");
 const statsRayaEl = document.getElementById("stats-hari-raya");
+const surveySummaryEl = document.getElementById("survey-summary");
 const liveStripSection = document.getElementById("live-strip-section");
 const liveFocusToggle = document.getElementById("live-focus-toggle");
 const liveClock = document.getElementById("live-clock");
@@ -159,9 +165,51 @@ function renderCompactStats() {
   statsRayaEl.innerHTML = buildCards("raya");
 }
 
+function renderSurveySummary() {
+  if (!currentSurveySummary) return;
+
+  surveySummaryEl.innerHTML = `<strong>${currentSurveySummary.totalEntries.toLocaleString("id-ID")}</strong> entri tersimpan dari <strong>${currentSurveySummary.environmentsRepresented.toLocaleString("id-ID")}</strong> lingkungan.`;
+  surveySummaryEl.removeAttribute("title");
+}
+
+async function fetchSurveySummary() {
+  if (surveySummaryFetchInProgress) return;
+  surveySummaryFetchInProgress = true;
+
+  try {
+    const { data, error } = await sb.rpc("get_ringkasan_pengisian");
+    if (error) throw error;
+
+    const totalEntries = Number(data?.total_entri);
+    const environmentsRepresented = Number(data?.lingkungan_terwakili);
+    if (
+      !Number.isSafeInteger(totalEntries) ||
+      totalEntries < 0 ||
+      !Number.isSafeInteger(environmentsRepresented) ||
+      environmentsRepresented < 0
+    ) {
+      throw new Error("Format ringkasan pengisian tidak valid.");
+    }
+
+    currentSurveySummary = { totalEntries, environmentsRepresented };
+    renderSurveySummary();
+  } catch (err) {
+    console.warn("Gagal memuat jumlah pengisian:", err.message);
+    if (currentSurveySummary) {
+      surveySummaryEl.title = "Pembaruan jumlah pengisian belum berhasil; angka terakhir yang dimuat tetap ditampilkan.";
+    } else {
+      surveySummaryEl.textContent = "Jumlah pengisian belum tersedia.";
+      surveySummaryEl.title = "Ringkasan survei belum berhasil dimuat.";
+    }
+  } finally {
+    surveySummaryFetchInProgress = false;
+  }
+}
+
 renderCompactStats();
 
 async function fetchRekapPerJadwal() {
+  fetchSurveySummary();
   if (rekapFetchInProgress) return;
   rekapFetchInProgress = true;
   const syncStartedAt = Date.now();
