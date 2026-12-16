@@ -848,9 +848,9 @@
           if (!s) return;
           s.rombongan += 1;
           s.umat += Number(r.jumlah_orang || 0);
-          if (kebs.includes('Kursi roda')) s.kursiRoda += 1;
-          if (kebs.includes('Alat bantu jalan')) s.alatBantu += 1;
-          if (kebs.includes('Stroller / Bayi')) s.stroller += 1;
+          if (kebs.includes('Membawa kursi roda') || kebs.includes('Kursi roda')) s.kursiRoda += 1;
+          if (kebs.includes('Membawa alat bantu jalan') || kebs.includes('Alat bantu jalan')) s.alatBantu += 1;
+          if (kebs.includes('Membawa stroller / bayi') || kebs.includes('Stroller / Bayi')) s.stroller += 1;
           if (kebs.includes('Lansia butuh akses dekat pintu')) s.lansia += 1;
           if (kebs.includes('Gangguan pendengaran')) s.pendengaran += 1;
           if (kebs.includes('Ibu hamil / menyusui')) s.hamil += 1;

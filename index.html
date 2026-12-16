@@ -608,34 +608,54 @@
       font-weight: 800;
     }
 
+    .live-groups {
+      display: grid;
+      gap: 10px;
+    }
+
+    .live-group-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .live-group-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
     .compact-stats-list {
       display: grid;
-      gap: 7px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
 
     .compact-stat-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
+      flex-direction: column;
+      gap: 3px;
+      padding: 9px 10px;
       border-radius: 10px;
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 14px;
+      min-width: 0;
     }
 
     .compact-sesi {
       font-weight: 700;
-      color: var(--text);
-      font-size: 12.5px;
+      color: var(--text-muted);
+      font-size: 12px;
     }
 
     .compact-val {
       font-weight: 800;
       color: var(--primary);
-      white-space: nowrap;
+      font-size: 13.5px;
       font-variant-numeric: tabular-nums;
+      word-break: break-word;
     }
 
     footer {
@@ -866,16 +886,16 @@
           </label>
           <div class="needs-grid">
             <label class="need-card">
-              <input type="checkbox" name="kebutuhan" value="Kursi roda" />
-              <span>Kursi roda</span>
+              <input type="checkbox" name="kebutuhan" value="Membawa kursi roda" />
+              <span>Membawa kursi roda</span>
             </label>
             <label class="need-card">
-              <input type="checkbox" name="kebutuhan" value="Alat bantu jalan" />
-              <span>Alat bantu jalan</span>
+              <input type="checkbox" name="kebutuhan" value="Membawa alat bantu jalan" />
+              <span>Membawa alat bantu jalan</span>
             </label>
             <label class="need-card">
-              <input type="checkbox" name="kebutuhan" value="Stroller / Bayi" />
-              <span>Stroller / Bayi</span>
+              <input type="checkbox" name="kebutuhan" value="Membawa stroller / bayi" />
+              <span>Membawa stroller / bayi</span>
             </label>
             <label class="need-card">
               <input type="checkbox" name="kebutuhan" value="Lansia butuh akses dekat pintu" />
@@ -926,7 +946,16 @@
         <span class="live-strip-caption">Pencatatan Jumlah Terbaru</span>
         <span class="live-pill"><span class="live-dot"></span> Live Update</span>
       </div>
-      <div class="compact-stats-list" id="compact-stats-list"></div>
+      <div class="live-groups">
+        <div class="live-group-box">
+          <div class="live-group-title">Malam Natal (Kamis, 24 Des 2026)</div>
+          <div class="compact-stats-list" id="stats-malam-natal"></div>
+        </div>
+        <div class="live-group-box">
+          <div class="live-group-title">Hari Raya Natal (Jumat, 25 Des 2026)</div>
+          <div class="compact-stats-list" id="stats-hari-raya"></div>
+        </div>
+      </div>
     </section>
 
     <footer>
@@ -940,10 +969,10 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const SESI_ORDER = [
-      { id: '2026-12-24_17:00', label: 'Malam Natal (24 Des) • 17:00' },
-      { id: '2026-12-24_20:00', label: 'Malam Natal (24 Des) • 20:00' },
-      { id: '2026-12-25_07:00', label: 'Hari Raya Natal (25 Des) • 07:00' },
-      { id: '2026-12-25_09:00', label: 'Hari Raya Natal (25 Des) • 09:00' }
+      { id: '2026-12-24_17:00', group: 'malam', timeLabel: 'Pukul 17:00' },
+      { id: '2026-12-24_20:00', group: 'malam', timeLabel: 'Pukul 20:00' },
+      { id: '2026-12-25_07:00', group: 'raya',  timeLabel: 'Pukul 07:00' },
+      { id: '2026-12-25_09:00', group: 'raya',  timeLabel: 'Pukul 09:00' }
     ];
 
     const WILAYAH_DATA = {
@@ -1002,7 +1031,6 @@
 
     const wilayahSelect = document.getElementById('wilayah');
     const lingkunganSelect = document.getElementById('lingkungan');
-    const compactStatsEl = document.getElementById('compact-stats-list');
 
     Object.keys(WILAYAH_DATA).forEach(w => {
       const opt = document.createElement('option');
@@ -1046,18 +1074,26 @@
       });
     });
 
+    const statsMalamEl = document.getElementById('stats-malam-natal');
+    const statsRayaEl = document.getElementById('stats-hari-raya');
+
     function renderCompactStats() {
-      compactStatsEl.innerHTML = SESI_ORDER.map(s => {
-        const row = currentCounts[s.id] || { total_umat: 0, total_rombongan: 0 };
-        const umat = Number(row.total_umat || 0);
-        const kk = Number(row.total_rombongan || 0);
-        return `
-          <div class="compact-stat-row">
-            <span class="compact-sesi">${escapeHtml(s.label)}</span>
-            <span class="compact-val">${umat.toLocaleString('id-ID')} umat (${kk.toLocaleString('id-ID')} KK)</span>
-          </div>
-        `;
-      }).join('');
+      const buildCards = (groupName) => SESI_ORDER
+        .filter(s => s.group === groupName)
+        .map(s => {
+          const row = currentCounts[s.id] || { total_umat: 0, total_rombongan: 0 };
+          const umat = Number(row.total_umat || 0);
+          const kk = Number(row.total_rombongan || 0);
+          return `
+            <div class="compact-stat-row">
+              <span class="compact-sesi">${escapeHtml(s.timeLabel)}</span>
+              <span class="compact-val">${umat.toLocaleString('id-ID')} umat (${kk.toLocaleString('id-ID')} KK)</span>
+            </div>
+          `;
+        }).join('');
+
+      statsMalamEl.innerHTML = buildCards('malam');
+      statsRayaEl.innerHTML = buildCards('raya');
     }
 
     renderCompactStats();
@@ -1282,7 +1318,14 @@
         fetchRekapPerJadwal();
 
         const labelSesiTerpilih = semuaJadwal
-          .map(id => SESI_ORDER.find(s => s.id === id)?.label || id)
+          .map(id => {
+            const s = SESI_ORDER.find(item => item.id === id);
+            if (!s) return id;
+            const prefix = s.group === 'malam'
+              ? 'Malam Natal (24 Des)'
+              : 'Hari Raya Natal (25 Des)';
+            return `${prefix} • ${s.timeLabel}`;
+          })
           .join('; ');
 
         const kepastianLabel = statusJadwal === 'situasional'
