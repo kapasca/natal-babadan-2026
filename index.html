@@ -185,6 +185,15 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    #lingkungan {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 40px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
     input[type="number"] {
       text-align: center;
     }
@@ -795,32 +804,24 @@
           <label class="form-label" for="nama_perwakilan">
             1. Nama Perwakilan <span class="req">*</span>
           </label>
-          <span class="form-hint">Tuliskan nama kepala keluarga atau salah satu anggota rombongan</span>
+          <span class="form-hint">Silakan dituliskan nama kepala keluarga atau salah satu anggota grup/rombongan.</span>
           <input type="text" id="nama_perwakilan" name="nama_perwakilan" placeholder="Contoh: Budi Santoso / Ibu Maria R. / nama perwakilan rombongan" required autocomplete="name" />
         </div>
 
         <div class="card form-group">
-          <label class="form-label">
+          <label class="form-label" for="lingkungan">
             2. Asal Wilayah &amp; Lingkungan <span class="req">*</span>
           </label>
-          <div class="two-col">
-            <div>
-              <select id="wilayah" name="wilayah" aria-label="Pilih Wilayah" required>
-                <option value="">-- Daftar Wilayah --</option>
-              </select>
-            </div>
-            <div>
-              <select id="lingkungan" name="lingkungan" aria-label="Pilih Lingkungan" required disabled>
-                <option value="">-- Daftar Lingkungan --</option>
-              </select>
-            </div>
-          </div>
+          <input type="hidden" id="wilayah" name="wilayah" />
+          <select id="lingkungan" name="lingkungan" aria-label="Pilih Wilayah dan Lingkungan" required>
+            <option value="">Daftar Wilayah &amp; Lingkungan</option>
+          </select>
         </div>
 
         <!-- Percabangan Status Kehadiran -->
         <div class="card form-group">
           <label class="form-label">
-            Konfirmasi Rencana Kehadiran Misa Natal <span class="req">*</span>
+            Rencana Kehadiran Misa Natal <span class="req">*</span>
           </label>
           <div class="attendance-choice-grid">
             <button type="button" class="choice-btn" id="btn-akan-hadir" data-choice="akan_hadir">
@@ -1134,7 +1135,7 @@
 
     <section class="card" aria-label="Pantauan pencatatan jumlah umat terkini">
       <div class="live-strip-header">
-        <span class="live-strip-caption">Pencatatan Jumlah Terbaru</span>
+        <span class="live-strip-caption">Pencatatan Jumlah</span>
         <span class="live-pill"><span class="live-dot"></span> Live Update</span>
       </div>
       <div class="live-groups">
@@ -1167,52 +1168,52 @@
     ];
 
     const WILAYAH_DATA = {
-      'Wilayah Monika': [
-        'Lingkungan Maria',
-        'Lingkungan Fransiskus Asisi',
-        'Lingkungan Benediktus',
-        'Lingkungan Skolastika',
-        'Lingkungan Ignasius'
-      ],
-      'Wilayah Thomas Aquinas': [
-        'Lingkungan Mikael',
-        'Lingkungan Agustinus Hippo',
-        'Lingkungan Gabriel',
-        'Lingkungan Maria Ratu Kenyo'
-      ],
-      'Wilayah Theresia': [
-        'Lingkungan Yustinus',
-        'Lingkungan Elisabeth',
-        'Lingkungan Pius',
-        'Lingkungan Petrus',
-        'Lingkungan Paulus'
-      ],
-      'Wilayah Yakobus': [
-        'Lingkungan Stefanus Martir',
-        'Lingkungan Yohanes',
-        'Lingkungan Vinsensius',
-        'Lingkungan Carolus'
+      'Tamu / Luar Paroki': [
+        'Tamu / Luar Paroki Babadan'
       ],
       'Wilayah Agatha': [
         'Lingkungan Antonius',
         'Lingkungan Emmanuel',
         'Lingkungan Helena'
       ],
+      'Wilayah Fransiskus Xaverius': [
+        'Lingkungan Agustinus',
+        'Lingkungan Martinus',
+        'Lingkungan Sebastianus',
+        'Lingkungan Stefanus',
+        'Lingkungan Yusuf'
+      ],
+      'Wilayah Monika': [
+        'Lingkungan Benediktus',
+        'Lingkungan Fransiskus Asisi',
+        'Lingkungan Ignasius',
+        'Lingkungan Maria',
+        'Lingkungan Skolastika'
+      ],
       'Wilayah St. Clara': [
         'Lingkungan Maria Ratu Rosari',
-        'Lingkungan Sisilia',
-        'Lingkungan Robertus'
+        'Lingkungan Robertus',
+        'Lingkungan Sisilia'
       ],
-      'Wilayah Fransiskus Xaverius': [
-        'Lingkungan Sebastianus',
-        'Lingkungan Yusuf',
-        'Lingkungan Agustinus',
-        'Lingkungan Stefanus',
-        'Lingkungan Martinus'
+      'Wilayah Theresia': [
+        'Lingkungan Elisabeth',
+        'Lingkungan Paulus',
+        'Lingkungan Petrus',
+        'Lingkungan Pius',
+        'Lingkungan Yustinus'
       ],
-      'Tamu / Luar Paroki': [
-        'Tamu / Luar Paroki Babadan'
-      ]
+      'Wilayah Thomas Aquinas': [
+        'Lingkungan Agustinus Hippo',
+        'Lingkungan Gabriel',
+        'Lingkungan Maria Ratu Kenyo',
+        'Lingkungan Mikael'
+      ],
+      'Wilayah Yakobus': [
+        'Lingkungan Carolus',
+        'Lingkungan Stefanus Martir',
+        'Lingkungan Vinsensius',
+        'Lingkungan Yohanes'
+      ],
     };
 
     let currentCounts = {};
@@ -1222,33 +1223,27 @@
 
     let selectedAttendanceMode = null; // 'akan_hadir' | 'tidak_bisa_ikut'
 
-    const wilayahSelect = document.getElementById('wilayah');
+    const wilayahInput = document.getElementById('wilayah');
     const lingkunganSelect = document.getElementById('lingkungan');
 
-    Object.keys(WILAYAH_DATA).forEach(w => {
-      const opt = document.createElement('option');
-      opt.value = w;
-      opt.textContent = w;
-      wilayahSelect.appendChild(opt);
+    Object.entries(WILAYAH_DATA).forEach(([wilayah, lingkunganList]) => {
+      const group = document.createElement('optgroup');
+      group.label = wilayah;
+
+      lingkunganList.forEach(lingkungan => {
+        const option = document.createElement('option');
+        option.value = lingkungan;
+        option.textContent = lingkungan;
+        option.dataset.wilayah = wilayah;
+        group.appendChild(option);
+      });
+
+      lingkunganSelect.appendChild(group);
     });
 
-    wilayahSelect.addEventListener('change', () => {
-      const selectedWilayah = wilayahSelect.value;
-      lingkunganSelect.innerHTML = '<option value="">-- Daftar Lingkungan --</option>';
-      if (!selectedWilayah || !WILAYAH_DATA[selectedWilayah]) {
-        lingkunganSelect.disabled = true;
-        return;
-      }
-      WILAYAH_DATA[selectedWilayah].forEach(ling => {
-        const opt = document.createElement('option');
-        opt.value = ling;
-        opt.textContent = ling;
-        lingkunganSelect.appendChild(opt);
-      });
-      lingkunganSelect.disabled = false;
-      if (WILAYAH_DATA[selectedWilayah].length === 1) {
-        lingkunganSelect.value = WILAYAH_DATA[selectedWilayah][0];
-      }
+    lingkunganSelect.addEventListener('change', () => {
+      const selectedOption = lingkunganSelect.selectedOptions[0];
+      wilayahInput.value = selectedOption.dataset.wilayah || '';
     });
 
     // Percabangan AKAN HADIR vs TIDAK BISA IKUT
@@ -1457,7 +1452,7 @@
       errorBanner.style.display = 'none';
 
       const nama = document.getElementById('nama_perwakilan').value.trim();
-      const wilayah = wilayahSelect.value;
+      const wilayah = wilayahInput.value;
       const lingkungan = lingkunganSelect.value;
 
       if (nama.length < 2) {
@@ -1710,7 +1705,7 @@
 
     document.getElementById('reset-form-btn').addEventListener('click', () => {
       form.reset();
-      lingkunganSelect.disabled = true;
+      wilayahInput.value = '';
       setAttendanceMode(null);
       alasanLainWrap.style.display = 'none';
       document.querySelectorAll('.mass-check-card').forEach(el => el.classList.remove('selected'));
