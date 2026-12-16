@@ -681,6 +681,12 @@
       cursor: pointer;
     }
 
+    .live-strip-card {
+      background: linear-gradient(145deg, #1F5C47 0%, #154032 100%);
+      color: #FFFFFF;
+      border-color: #164435;
+    }
+
     .live-strip-header {
       display: flex;
       align-items: center;
@@ -694,9 +700,9 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid #C3DFD5;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12.5px;
@@ -708,19 +714,20 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #1D8F63;
+      background: #5EEAD4;
       animation: pulse 1.8s infinite;
     }
 
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(29, 143, 99, 0.55); }
-      70% { box-shadow: 0 0 0 7px rgba(29, 143, 99, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(29, 143, 99, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(94, 234, 212, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0); }
     }
 
     .live-strip-caption {
       font-size: 14.5px;
       font-weight: 800;
+      color: #FFFFFF;
     }
 
     .live-groups {
@@ -729,8 +736,8 @@
     }
 
     .live-group-box {
-      border: 1px solid var(--border);
-      background: var(--bg);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-md);
       padding: 10px 12px;
     }
@@ -738,7 +745,7 @@
     .live-group-title {
       font-size: 13px;
       font-weight: 800;
-      color: var(--primary);
+      color: #eec66b;
       margin-bottom: 8px;
     }
 
@@ -978,12 +985,12 @@
                 <div class="transport-row">
                   <label class="check-label">
                     <input type="checkbox" class="transport-check" value="angkot_online" />
-                    <span>Angkutan online / Diantar</span>
+                    <span>Drop Off</span>
                   </label>
                   <div class="stepper">
-                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi angkutan online">&minus;</button>
-                    <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah angkutan online" />
-                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah angkutan online">+</button>
+                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi kendaraan">&minus;</button>
+                    <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah kendaraan" />
+                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah kendaraan">+</button>
                   </div>
                 </div>
               </div>
@@ -1133,7 +1140,7 @@
       </div>
     </main>
 
-    <section class="card" aria-label="Pantauan pencatatan jumlah umat terkini">
+    <section class="card live-strip-card" aria-label="Pantauan pencatatan jumlah umat terkini">
       <div class="live-strip-header">
         <span class="live-strip-caption">Pencatatan Jumlah</span>
         <span class="live-pill"><span class="live-dot"></span> Live Update</span>

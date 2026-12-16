@@ -777,7 +777,7 @@
     }
 
     function normalizeKey(row) {
-      const cleanName = (row.nama_perwakilan || '').toLowerCase().replace(/\\s+/g, ' ').trim();
+      const cleanName = (row.nama_perwakilan || '').toLowerCase().replace(/\s+/g, ' ').trim();
       const mode = isAbsentRow(row) ? 'tidak_bisa_ikut' : 'akan_hadir';
       const sesiKey = getSelectedSessions(row).sort().join(',');
       return `${cleanName}|${mode}|${sesiKey}|${row.jumlah_orang}`;
@@ -1337,7 +1337,7 @@
         ].map(csvCell).join(','));
       });
 
-      const blob = new Blob(['\\uFEFF' + csvLines.join('\\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
