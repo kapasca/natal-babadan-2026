@@ -17,7 +17,7 @@
       --border: #E2DBD0;
       --border-strong: #C9BFA9;
       --text: #1E2421;
-      --text-muted: #56605B;
+      --text-muted: #999999;
       --primary: #1F5C47;
       --primary-hover: #174736;
       --primary-soft: #E7F2EE;
@@ -155,6 +155,13 @@
       font-weight: 700;
       margin-bottom: 14px;
       color: var(--text);
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
 
     .req {
@@ -775,7 +782,7 @@
       <p class="hero-greeting">Berkah Dalem, <br>Bapak, Ibu, dan Saudara/i terkasih.</p>
       <p class="hero-intro">Mohon kesediaannya mengisi survei singkat ini untuk membantu panitia <strong>menyediakan tempat duduk</strong>, area sirkulasi, akses ramah lansia/difabel, lahan parkir, hingga pendataan umat yang berhalangan hadir. Mohon saling mengingatkan sesama warga lingkungan terdekat untuk mengisi formulir ini.</p>
       <div class="hero-note">
-        Formulir ini <strong>bukan pendaftaran kursi</strong>, melainkan akan digunakan sebagai perkiraan awal kehadiran umat. Satu keluarga/rombongan cukup <strong>mengisi 1 kali</strong>.
+        Formulir ini <strong>bukan pendaftaran kursi</strong>, melainkan akan digunakan sebagai perkiraan awal kehadiran umat. Satu keluarga atau rombongan cukup <strong>mengisi 1 kali</strong>.
       </div>
     </header>
 
@@ -786,9 +793,10 @@
       <form id="natal-form" novalidate>
         <div class="card form-group">
           <label class="form-label" for="nama_perwakilan">
-            1. Kepala atau Perwakilan Keluarga <span class="req">*</span>
+            1. Nama Perwakilan <span class="req">*</span>
           </label>
-          <input type="text" id="nama_perwakilan" name="nama_perwakilan" placeholder="Contoh: Budi Santoso / Ibu Maria R." required autocomplete="name" />
+          <span class="form-hint">Tuliskan nama kepala keluarga atau salah satu anggota rombongan</span>
+          <input type="text" id="nama_perwakilan" name="nama_perwakilan" placeholder="Contoh: Budi Santoso / Ibu Maria R. / nama perwakilan rombongan" required autocomplete="name" />
         </div>
 
         <div class="card form-group">
