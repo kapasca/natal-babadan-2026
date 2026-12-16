@@ -102,6 +102,7 @@ const liveFocusToggle = document.getElementById("live-focus-toggle");
 const liveClock = document.getElementById("live-clock");
 const liveStatus = document.getElementById("live-status");
 let rekapFetchInProgress = false;
+const SYNC_STATUS_MIN_VISIBLE_MS = 650;
 
 function updateLiveClock() {
   const now = new Date();
@@ -157,7 +158,12 @@ renderCompactStats();
 async function fetchRekapPerJadwal() {
   if (rekapFetchInProgress) return;
   rekapFetchInProgress = true;
-  liveStatus.textContent = hasLoadedRekap ? "Memperbarui..." : "Memuat...";
+  const syncStartedAt = Date.now();
+  let finalStatus = "LIVE";
+  let finalTitle = "";
+  let hasStatusError = false;
+  liveStatus.textContent = "synchronizing...";
+  liveStatus.title = "Mengambil rekap terbaru...";
   liveStatus.classList.remove("live-status-error");
 
   try {
@@ -184,14 +190,23 @@ async function fetchRekapPerJadwal() {
 
     currentCounts = nextCounts;
     hasLoadedRekap = true;
-    liveStatus.textContent = "(Live Update)";
-    liveStatus.title = `Pembaruan otomatis tiap 20–25 detik; rekap terakhir berhasil dimuat pukul ${liveClock.textContent}`;
+    finalTitle = `Pembaruan otomatis tiap 20–25 detik; rekap terakhir berhasil dimuat pukul ${liveClock.textContent}`;
     renderCompactStats();
   } catch (err) {
     console.warn("Gagal memuat rekap terbaru:", err.message);
-    liveStatus.textContent = hasLoadedRekap ? "Data belum terbarui" : "Rekap tidak tersedia";
-    liveStatus.classList.add("live-status-error");
+    finalStatus = hasLoadedRekap ? "Data belum terbarui" : "Rekap tidak tersedia";
+    finalTitle = hasLoadedRekap
+      ? `Rekap terakhir berhasil dimuat pukul ${liveClock.textContent}`
+      : "Rekap belum berhasil dimuat.";
+    hasStatusError = true;
   } finally {
+    const remainingVisibleTime = SYNC_STATUS_MIN_VISIBLE_MS - (Date.now() - syncStartedAt);
+    if (remainingVisibleTime > 0) {
+      await new Promise((resolve) => setTimeout(resolve, remainingVisibleTime));
+    }
+    liveStatus.textContent = finalStatus;
+    liveStatus.title = finalTitle;
+    liveStatus.classList.toggle("live-status-error", hasStatusError);
     rekapFetchInProgress = false;
   }
 }
