@@ -740,7 +740,7 @@ body.focus-mode::before {
 .live-strip-heading {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 5px;
   min-width: 0;
 }
 
@@ -875,7 +875,7 @@ body.focus-mode::before {
 }
 
 .live-strip-caption {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 800;
   color: #ffffff;
 }
