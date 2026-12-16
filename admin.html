@@ -152,7 +152,7 @@
       gap: 12px;
     }
 
-    .topbar h1 { margin: 0; font-size: 19px; font-weight: 800; }
+    .topbar h1 { margin: 6px 0 0 0; font-size: 19px; font-weight: 800; }
     .topbar-sub { margin: 3px 0 0 0; font-size: 13px; color: var(--text-muted); }
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -164,7 +164,7 @@
       color: var(--primary);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
@@ -195,7 +195,7 @@
     }
 
     .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-    .kpi-val { font-size: 23px; font-weight: 800; margin: 5px 0 2px 0; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin: 5px 0 2px 0; }
     .kpi-note { font-size: 12px; color: var(--text-muted); }
 
     .panel {
@@ -438,11 +438,11 @@
   <div class="wrap" id="dashboard-view">
     <header class="topbar">
       <div>
+        <span class="live-badge"><span class="dot"></span> Realtime</span>
         <h1>Dashboard Misa Natal 2026 — Gereja St. Petrus &amp; Paulus Babadan Yogyakarta</h1>
         <p class="topbar-sub" id="admin-user-info">Memuat sesi panitia...</p>
       </div>
       <div class="topbar-actions">
-        <span class="live-badge"><span class="dot"></span> Realtime</span>
         <button type="button" class="btn btn-light" id="refresh-btn">Refresh</button>
         <button type="button" class="btn btn-export" id="export-csv-btn">Export CSV</button>
         <button type="button" class="btn btn-light" id="logout-btn">Keluar</button>
@@ -471,14 +471,14 @@
         <div class="kpi-note" id="kpi-raya-0900-kk">atau sekitar 0 keluarga</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Semua Misa Natal</div>
-        <div class="kpi-val" id="kpi-semua-misa-umat">0 umat</div>
-        <div class="kpi-note" id="kpi-semua-misa-kk">atau sekitar 0 keluarga</div>
+        <div class="kpi-label">Total Malam Natal</div>
+        <div class="kpi-val" id="kpi-total-malam-umat">0 umat</div>
+        <div class="kpi-note" id="kpi-total-malam-kk">atau sekitar 0 keluarga</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Tidak Bisa Ikut</div>
-        <div class="kpi-val" id="kpi-tidak-ikut-umat">0 umat</div>
-        <div class="kpi-note" id="kpi-tidak-ikut-kk">atau sekitar 0 keluarga</div>
+        <div class="kpi-label">Total HR Natal</div>
+        <div class="kpi-val" id="kpi-total-raya-umat">0 umat</div>
+        <div class="kpi-note" id="kpi-total-raya-kk">atau sekitar 0 keluarga</div>
       </div>
     </section>
 
@@ -517,7 +517,7 @@
               <th class="num">Motor</th>
               <th class="num">Mobil Kecil</th>
               <th class="num">Mobil Besar</th>
-              <th class="num">Angkutan Online</th>
+              <th class="num">Drop Off</th>
               <th class="num">Jalan Kaki</th>
               <th class="num">Lain-lain</th>
               <th class="num">Total Unit</th>
@@ -777,7 +777,7 @@
     }
 
     function normalizeKey(row) {
-      const cleanName = (row.nama_perwakilan || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      const cleanName = (row.nama_perwakilan || '').toLowerCase().replace(/\\s+/g, ' ').trim();
       const mode = isAbsentRow(row) ? 'tidak_bisa_ikut' : 'akan_hadir';
       const sesiKey = getSelectedSessions(row).sort().join(',');
       return `${cleanName}|${mode}|${sesiKey}|${row.jumlah_orang}`;
@@ -789,7 +789,7 @@
       if (row.motor_unit > 0) parts.push(`${row.motor_unit} Motor`);
       if (row.mobil_kecil_unit > 0) parts.push(`${row.mobil_kecil_unit} Mobil kecil`);
       if (row.mobil_besar_unit > 0) parts.push(`${row.mobil_besar_unit} Mobil besar`);
-      if (row.angkot_online_unit > 0) parts.push(`${row.angkot_online_unit} Angkutan online`);
+      if (row.angkot_online_unit > 0) parts.push(`${row.angkot_online_unit} Drop Off`);
       if (row.jalan_kaki_unit > 0) parts.push(`${row.jalan_kaki_unit} Jalan kaki`);
       if (row.transportasi_lain_unit > 0) {
         parts.push(`${row.transportasi_lain_unit} ${row.transportasi_lain_jenis || 'Lain-lain'}`);
@@ -868,7 +868,6 @@
 
     function renderKPIs() {
       const hadirRows = enrichedRows.filter(r => !r.isAbsent);
-      const absentRows = enrichedRows.filter(r => r.isAbsent);
 
       const perSesi = {
         '2026-12-24_17:00': { umat: 0, kk: 0 },
@@ -895,13 +894,13 @@
       setCard('kpi-raya-0700', perSesi['2026-12-25_07:00'].umat, perSesi['2026-12-25_07:00'].kk);
       setCard('kpi-raya-0900', perSesi['2026-12-25_09:00'].umat, perSesi['2026-12-25_09:00'].kk);
 
-      const semuaUmat = Object.values(perSesi).reduce((sum, s) => sum + s.umat, 0);
-      const semuaKk = Object.values(perSesi).reduce((sum, s) => sum + s.kk, 0);
-      setCard('kpi-semua-misa', semuaUmat, semuaKk);
+      const totalMalamUmat = perSesi['2026-12-24_17:00'].umat + perSesi['2026-12-24_20:00'].umat;
+      const totalMalamKk = perSesi['2026-12-24_17:00'].kk + perSesi['2026-12-24_20:00'].kk;
+      setCard('kpi-total-malam', totalMalamUmat, totalMalamKk);
 
-      const absentUmat = absentRows.reduce((sum, r) => sum + Number(r.jumlah_orang || 0), 0);
-      const absentKk = absentRows.length;
-      setCard('kpi-tidak-ikut', absentUmat, absentKk);
+      const totalRayaUmat = perSesi['2026-12-25_07:00'].umat + perSesi['2026-12-25_09:00'].umat;
+      const totalRayaKk = perSesi['2026-12-25_07:00'].kk + perSesi['2026-12-25_09:00'].kk;
+      setCard('kpi-total-raya', totalRayaUmat, totalRayaKk);
     }
 
     function renderJadwalAndParkirTables() {
@@ -1303,7 +1302,7 @@
         'Motor',
         'Mobil Kecil',
         'Mobil Besar',
-        'Angkutan Online',
+        'Drop Off',
         'Jalan Kaki',
         'Transportasi Lain Jenis',
         'Transportasi Lain Unit',
@@ -1338,7 +1337,7 @@
         ].map(csvCell).join(','));
       });
 
-      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\\uFEFF' + csvLines.join('\\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
