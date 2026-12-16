@@ -322,7 +322,7 @@ function renderKPIs() {
 
   const setCard = (prefix, umat, entries) => {
     document.getElementById(`${prefix}-umat`).textContent = `${Number(umat || 0).toLocaleString("id-ID")} umat`;
-    document.getElementById(`${prefix}-entries`).textContent = `${Number(entries || 0).toLocaleString("id-ID")} entri/rombongan`;
+    document.getElementById(`${prefix}-entries`).textContent = `(${Number(entries || 0).toLocaleString("id-ID")} entri)`;
   };
 
   setCard("kpi-malam-1700", perSesi["2026-12-24_17:00"].umat, perSesi["2026-12-24_17:00"].entries);

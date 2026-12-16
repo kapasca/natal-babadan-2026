@@ -142,8 +142,14 @@ function renderCompactStats() {
         const entries = hasLoadedRekap ? Number(row.total_rombongan || 0).toLocaleString("id-ID") : "—";
         return `
       <div class="compact-stat-row">
-        <span class="compact-sesi">${escapeHtml(s.timeLabel)}</span>
-        <span class="compact-val">${umat} umat <span class="compact-count">(${entries} entri)</span></span>
+          <div class="compact-sesi">
+            <span>${escapeHtml(s.massLabel)}</span>
+            <span>${escapeHtml(s.timeText)}</span>
+          </div>
+          <div class="compact-stat-values">
+            <span class="compact-val">${umat} umat</span>
+            <span class="compact-count">(${entries} entri)</span>
+          </div>
       </div>
     `;
       })
@@ -162,7 +168,9 @@ async function fetchRekapPerJadwal() {
   let finalStatus = "LIVE";
   let finalTitle = "";
   let hasStatusError = false;
-  liveStatus.textContent = "waiting";
+  liveStatus.textContent = "";
+  liveStatus.classList.add("is-syncing");
+  liveStatus.setAttribute("aria-label", "Memuat rekap");
   liveStatus.title = "Mengambil rekap terbaru...";
   liveStatus.classList.remove("live-status-error");
 
@@ -204,9 +212,16 @@ async function fetchRekapPerJadwal() {
     if (remainingVisibleTime > 0) {
       await new Promise((resolve) => setTimeout(resolve, remainingVisibleTime));
     }
-    liveStatus.textContent = finalStatus;
-    liveStatus.title = finalTitle;
+    liveStatus.classList.remove("is-syncing");
     liveStatus.classList.toggle("live-status-error", hasStatusError);
+    if (hasStatusError) {
+      liveStatus.textContent = "";
+      liveStatus.setAttribute("aria-label", finalStatus);
+    } else {
+      liveStatus.removeAttribute("aria-label");
+      liveStatus.textContent = finalStatus;
+    }
+    liveStatus.title = finalTitle;
     rekapFetchInProgress = false;
   }
 }
