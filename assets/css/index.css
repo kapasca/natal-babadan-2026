@@ -791,7 +791,7 @@ body.focus-mode::before {
   border: 1px solid rgba(255, 255, 255, 0.24);
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
   flex-shrink: 0;
 }

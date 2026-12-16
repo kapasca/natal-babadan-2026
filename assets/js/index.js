@@ -162,7 +162,7 @@ async function fetchRekapPerJadwal() {
   let finalStatus = "LIVE";
   let finalTitle = "";
   let hasStatusError = false;
-  liveStatus.textContent = "synchronizing...";
+  liveStatus.textContent = "waiting";
   liveStatus.title = "Mengambil rekap terbaru...";
   liveStatus.classList.remove("live-status-error");
 
