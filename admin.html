@@ -451,34 +451,34 @@
 
     <section class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Rencana Hadir</div>
-        <div class="kpi-val" id="kpi-umat">0</div>
-        <div class="kpi-note" id="kpi-kk-hadir">0 KK akan hadir</div>
+        <div class="kpi-label">Malam Natal 17:00</div>
+        <div class="kpi-val" id="kpi-malam-1700-umat">0 umat</div>
+        <div class="kpi-note" id="kpi-malam-1700-kk">atau sekitar 0 keluarga</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Malam Natal 20:00</div>
+        <div class="kpi-val" id="kpi-malam-2000-umat">0 umat</div>
+        <div class="kpi-note" id="kpi-malam-2000-kk">atau sekitar 0 keluarga</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hari Raya Natal 07:00</div>
+        <div class="kpi-val" id="kpi-raya-0700-umat">0 umat</div>
+        <div class="kpi-note" id="kpi-raya-0700-kk">atau sekitar 0 keluarga</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hari Raya Natal 09:00</div>
+        <div class="kpi-val" id="kpi-raya-0900-umat">0 umat</div>
+        <div class="kpi-note" id="kpi-raya-0900-kk">atau sekitar 0 keluarga</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Semua Misa Natal</div>
+        <div class="kpi-val" id="kpi-semua-misa-umat">0 umat</div>
+        <div class="kpi-note" id="kpi-semua-misa-kk">atau sekitar 0 keluarga</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Tidak Bisa Ikut</div>
-        <div class="kpi-val" id="kpi-absent-umat">0</div>
-        <div class="kpi-note" id="kpi-absent-kk">0 KK berhalangan</div>
-      </div>
-      <div class="kpi-card kpi-komuni">
-        <div class="kpi-label">Komuni di Rumah</div>
-        <div class="kpi-val" id="kpi-komuni">0</div>
-        <div class="kpi-note" id="kpi-komuni-umat">0 umat butuh pengiriman</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Sesi Terbanyak</div>
-        <div class="kpi-val" id="kpi-peak-jam">-</div>
-        <div class="kpi-note" id="kpi-peak-detail">Belum ada data</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Kebutuhan Khusus</div>
-        <div class="kpi-val" id="kpi-kebutuhan">0</div>
-        <div class="kpi-note">Entri hadir dengan akses</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Suspect Duplikat</div>
-        <div class="kpi-val" id="kpi-dup">0</div>
-        <div class="kpi-note">Nama + status/sesi sama</div>
+        <div class="kpi-val" id="kpi-tidak-ikut-umat">0 umat</div>
+        <div class="kpi-note" id="kpi-tidak-ikut-kk">atau sekitar 0 keluarga</div>
       </div>
     </section>
 
@@ -594,7 +594,7 @@
 
     <section class="danger-zone">
       <h2>Zona Reset Data Ketat (Pembersihan Data Uji Coba / Reset Total)</h2>
-      <p>Tindakan ini menghapus data secara permanen dari database Supabase. Untuk mencegah salah klik, centang konfirmasi lalu ketik persis <strong>RESET BABADAN</strong>.</p>
+      <p>Tindakan ini menghapus data secara permanen dari database. Untuk mencegah salah klik, centang konfirmasi lalu ketik persis <strong>RESET BABADAN</strong>.</p>
 
       <div class="reset-controls">
         <select id="reset-scope">
@@ -869,56 +869,39 @@
     function renderKPIs() {
       const hadirRows = enrichedRows.filter(r => !r.isAbsent);
       const absentRows = enrichedRows.filter(r => r.isAbsent);
-      const komuniRows = absentRows.filter(r => r.komuniRumah);
 
-      const totalUmatHadir = hadirRows.reduce((acc, r) => acc + Number(r.jumlah_orang || 0), 0);
-      const totalKkHadir = hadirRows.length;
+      const perSesi = {
+        '2026-12-24_17:00': { umat: 0, kk: 0 },
+        '2026-12-24_20:00': { umat: 0, kk: 0 },
+        '2026-12-25_07:00': { umat: 0, kk: 0 },
+        '2026-12-25_09:00': { umat: 0, kk: 0 }
+      };
 
-      const totalUmatAbsent = absentRows.reduce((acc, r) => acc + Number(r.jumlah_orang || 0), 0);
-      const totalKkAbsent = absentRows.length;
-
-      const totalKomuniKk = komuniRows.length;
-      const totalKomuniUmat = komuniRows.reduce((acc, r) => acc + Number(r.jumlah_orang || 0), 0);
-
-      const totalKeb = hadirRows.filter(r => r.kebutuhanList.length > 0).length;
-      const totalDup = enrichedRows.filter(r => r.isSuspectDup).length;
-
-      const perJadwal = {};
-      Object.keys(JADWAL_META).forEach(id => { perJadwal[id] = 0; });
       hadirRows.forEach(r => {
         r.sessions.forEach(sesiId => {
-          perJadwal[sesiId] = (perJadwal[sesiId] || 0) + Number(r.jumlah_orang || 0);
+          if (!perSesi[sesiId]) return;
+          perSesi[sesiId].umat += Number(r.jumlah_orang || 0);
+          perSesi[sesiId].kk += 1;
         });
       });
 
-      let peakId = null;
-      let peakVal = 0;
-      Object.entries(perJadwal).forEach(([id, val]) => {
-        if (val > peakVal) {
-          peakVal = val;
-          peakId = id;
-        }
-      });
+      const setCard = (prefix, umat, kk) => {
+        document.getElementById(`${prefix}-umat`).textContent = `${Number(umat || 0).toLocaleString('id-ID')} umat`;
+        document.getElementById(`${prefix}-kk`).textContent = `atau sekitar ${Number(kk || 0).toLocaleString('id-ID')} keluarga`;
+      };
 
-      document.getElementById('kpi-umat').textContent = totalUmatHadir.toLocaleString('id-ID');
-      document.getElementById('kpi-kk-hadir').textContent = `${totalKkHadir.toLocaleString('id-ID')} KK akan hadir`;
+      setCard('kpi-malam-1700', perSesi['2026-12-24_17:00'].umat, perSesi['2026-12-24_17:00'].kk);
+      setCard('kpi-malam-2000', perSesi['2026-12-24_20:00'].umat, perSesi['2026-12-24_20:00'].kk);
+      setCard('kpi-raya-0700', perSesi['2026-12-25_07:00'].umat, perSesi['2026-12-25_07:00'].kk);
+      setCard('kpi-raya-0900', perSesi['2026-12-25_09:00'].umat, perSesi['2026-12-25_09:00'].kk);
 
-      document.getElementById('kpi-absent-umat').textContent = totalUmatAbsent.toLocaleString('id-ID');
-      document.getElementById('kpi-absent-kk').textContent = `${totalKkAbsent.toLocaleString('id-ID')} KK berhalangan`;
+      const semuaUmat = Object.values(perSesi).reduce((sum, s) => sum + s.umat, 0);
+      const semuaKk = Object.values(perSesi).reduce((sum, s) => sum + s.kk, 0);
+      setCard('kpi-semua-misa', semuaUmat, semuaKk);
 
-      document.getElementById('kpi-komuni').textContent = `${totalKomuniKk.toLocaleString('id-ID')} KK`;
-      document.getElementById('kpi-komuni-umat').textContent = `${totalKomuniUmat.toLocaleString('id-ID')} umat butuh pengiriman`;
-
-      document.getElementById('kpi-kebutuhan').textContent = totalKeb.toLocaleString('id-ID');
-      document.getElementById('kpi-dup').textContent = totalDup.toLocaleString('id-ID');
-
-      if (peakId && peakVal > 0) {
-        document.getElementById('kpi-peak-jam').textContent = JADWAL_META[peakId].shortLabel;
-        document.getElementById('kpi-peak-detail').textContent = `${peakVal.toLocaleString('id-ID')} rencana hadir`;
-      } else {
-        document.getElementById('kpi-peak-jam').textContent = '-';
-        document.getElementById('kpi-peak-detail').textContent = 'Belum ada data';
-      }
+      const absentUmat = absentRows.reduce((sum, r) => sum + Number(r.jumlah_orang || 0), 0);
+      const absentKk = absentRows.length;
+      setCard('kpi-tidak-ikut', absentUmat, absentKk);
     }
 
     function renderJadwalAndParkirTables() {
