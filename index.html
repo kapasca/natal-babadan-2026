@@ -200,6 +200,71 @@
       .two-col { grid-template-columns: 1fr; }
     }
 
+    /* Tombol percabangan AKAN HADIR vs TIDAK BISA IKUT */
+    .attendance-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .attendance-choice-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 64px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background: #FFFFFF;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .choice-btn .choice-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+
+    .choice-btn .choice-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .choice-btn.active-hadir {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .choice-btn.active-hadir .choice-title,
+    .choice-btn.active-hadir .choice-sub {
+      color: #FFFFFF;
+    }
+
+    .choice-btn.active-tidak {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .choice-btn.active-tidak .choice-title,
+    .choice-btn.active-tidak .choice-sub {
+      color: #FFFFFF;
+    }
+
+    .hidden-section {
+      display: none;
+    }
+
     .mass-groups {
       display: grid;
       gap: 12px;
@@ -447,6 +512,40 @@
       flex-shrink: 0;
     }
 
+    .komuni-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1.5px solid #E6C78A;
+    }
+
+    .komuni-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      color: #5E3F09;
+    }
+
+    .komuni-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .komuni-hint {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #7A5616;
+      margin-top: 3px;
+    }
+
     .banner-info {
       background: var(--gold-soft);
       border: 1px solid #EBD39D;
@@ -674,7 +773,7 @@
       <h1>MISA NATAL 2026</h1>
       <h3>Gereja St. Petrus &amp; Paulus Babadan Yogyakarta</h3>
       <p class="hero-greeting">Berkah Dalem, <br>Bapak, Ibu, dan Saudara/i terkasih.</p>
-      <p class="hero-intro">Mohon kesediaannya mengisi survei singkat ini untuk membantu panitia <strong>menyediakan tempat duduk</strong>, area sirkulasi, akses ramah lansia/difabel, dan lahan parkir. Mohon saling mengingatkan sesama warga lingkungan terdekat untuk mengisi formulir ini.</p>
+      <p class="hero-intro">Mohon kesediaannya mengisi survei singkat ini untuk membantu panitia <strong>menyediakan tempat duduk</strong>, area sirkulasi, akses ramah lansia/difabel, lahan parkir, serta pendataan pelayanan komuni bagi umat yang berhalangan hadir. Mohon saling mengingatkan sesama warga lingkungan terdekat untuk mengisi formulir ini.</p>
       <div class="hero-note">
         Formulir ini <strong>bukan pendaftaran kursi</strong>, melainkan akan digunakan sebagai perkiraan awal kehadiran umat. Satu keluarga/rombongan cukup <strong>mengisi 1 kali</strong>.
       </div>
@@ -710,214 +809,298 @@
           </div>
         </div>
 
+        <!-- Percabangan Status Kehadiran -->
         <div class="card form-group">
           <label class="form-label">
-            3. Rencana Misa yang Akan Diikuti <span class="req">*</span>
+            Konfirmasi Rencana Kehadiran Misa Natal <span class="req">*</span>
           </label>
+          <div class="attendance-choice-grid">
+            <button type="button" class="choice-btn" id="btn-akan-hadir" data-choice="akan_hadir">
+              <span class="choice-title">AKAN HADIR</span>
+              <span class="choice-sub">Pilih jadwal misa &amp; perkiraan hadir</span>
+            </button>
+            <button type="button" class="choice-btn" id="btn-tidak-bisa-ikut" data-choice="tidak_bisa_ikut">
+              <span class="choice-title">TIDAK BISA IKUT</span>
+              <span class="choice-sub">Berhalangan hadir / butuh komuni di rumah</span>
+            </button>
+          </div>
+        </div>
 
-          <div class="mass-groups">
-            <div class="mass-group-box">
-              <div class="mass-group-title">Misa Malam Natal <span class="text-muted">(Kamis, 24 Des 2026)</span></div>
-              <div class="mass-options">
-                <label class="mass-check-card">
-                  <input type="radio" class="mass-option" name="jadwal_malam_natal" value="2026-12-24_17:00" />
-                  <span class="mass-time-label">17:00</span>
-                  <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
-                </label>
-                <label class="mass-check-card">
-                  <input type="radio" class="mass-option" name="jadwal_malam_natal" value="2026-12-24_20:00" />
-                  <span class="mass-time-label">20:00</span>
-                  <span class="text-muted">Rm. Jacobus Aditya Christie M., SJ</span>
-                </label>
+        <!-- Cabang A: AKAN HADIR (Section 3 - 6) -->
+        <div id="section-hadir-wrapper" class="hidden-section">
+          <div class="card form-group">
+            <label class="form-label">
+              3. Rencana Misa yang Akan Diikuti <span class="req">*</span>
+            </label>
+
+            <div class="mass-groups">
+              <div class="mass-group-box">
+                <div class="mass-group-title">Misa Malam Natal <span class="text-muted">(Kamis, 24 Des 2026)</span></div>
+                <div class="mass-options">
+                  <label class="mass-check-card">
+                    <input type="radio" class="mass-option" name="jadwal_malam_natal" value="2026-12-24_17:00" />
+                    <span class="mass-time-label">17:00</span>
+                    <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
+                  </label>
+                  <label class="mass-check-card">
+                    <input type="radio" class="mass-option" name="jadwal_malam_natal" value="2026-12-24_20:00" />
+                    <span class="mass-time-label">20:00</span>
+                    <span class="text-muted">Rm. Jacobus Aditya Christie M., SJ</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="mass-group-box">
+                <div class="mass-group-title">Misa Hari Raya Natal <span class="text-muted">(Jumat, 25 Des 2026)</span></div>
+                <div class="mass-options">
+                  <label class="mass-check-card">
+                    <input type="radio" class="mass-option" name="jadwal_hari_raya" value="2026-12-25_07:00" />
+                    <span class="mass-time-label">07:00</span>
+                    <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
+                  </label>
+                  <label class="mass-check-card">
+                    <input type="radio" class="mass-option" name="jadwal_hari_raya" value="2026-12-25_09:00" />
+                    <span class="mass-time-label">09:00</span>
+                    <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
+                  </label>
+                </div>
               </div>
             </div>
 
-            <div class="mass-group-box">
-              <div class="mass-group-title">Misa Hari Raya Natal <span class="text-muted">(Jumat, 25 Des 2026)</span></div>
-              <div class="mass-options">
-                <label class="mass-check-card">
-                  <input type="radio" class="mass-option" name="jadwal_hari_raya" value="2026-12-25_07:00" />
-                  <span class="mass-time-label">07:00</span>
-                  <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
+            <div class="certainty-box">
+              <span class="certainty-title">Tingkat kepastian rencana jadwal ini:</span>
+              <div class="certainty-options">
+                <label class="certainty-card selected">
+                  <input type="radio" name="status_jadwal" value="pasti" checked />
+                  <div>
+                    <strong>Sudah pasti memilih jadwal ini</strong>
+                  </div>
                 </label>
-                <label class="mass-check-card">
-                  <input type="radio" class="mass-option" name="jadwal_hari_raya" value="2026-12-25_09:00" />
-                  <span class="mass-time-label">09:00</span>
-                  <span class="text-muted">Rm. Antonius Saptana Hadi, Pr</span>
+                <label class="certainty-card">
+                  <input type="radio" name="status_jadwal" value="situasional" />
+                  <div>
+                    <strong>Belum yakin / tergantung cuaca &amp; situasi kondisi saat itu</strong>
+                  </div>
                 </label>
               </div>
             </div>
           </div>
 
-          <div class="certainty-box">
-            <span class="certainty-title">Tingkat kepastian rencana jadwal ini:</span>
-            <div class="certainty-options">
-              <label class="certainty-card selected">
-                <input type="radio" name="status_jadwal" value="pasti" checked />
+          <div class="card form-group">
+            <label class="form-label" for="jumlah_orang">
+              4. Perkiraan Jumlah Orang yang Hadir <span class="req">*</span>
+            </label>
+            <div class="quick-numbers" id="quick-numbers">
+              <button type="button" class="num-pill active" data-val="1">1</button>
+              <button type="button" class="num-pill" data-val="2">2</button>
+              <button type="button" class="num-pill" data-val="3">3</button>
+              <button type="button" class="num-pill" data-val="4">4</button>
+              <button type="button" class="num-pill" data-val="5">5</button>
+              <button type="button" class="num-pill" data-val="6">6</button>
+              <button type="button" class="num-pill" data-val="7">7</button>
+              <button type="button" class="num-pill" data-val="8">8</button>
+              <button type="button" class="num-pill" data-val="9">9</button>
+            </div>
+            <input type="number" id="jumlah_orang" name="jumlah_orang" min="1" max="50" value="1" required />
+          </div>
+
+          <div class="card form-group">
+            <label class="form-label">
+              5. Transportasi yang Digunakan <span class="req">*</span>
+            </label>
+            <div class="transport-list" id="transport-list">
+              <div class="transport-item" data-key="motor">
+                <div class="transport-row">
+                  <label class="check-label">
+                    <input type="checkbox" class="transport-check" value="motor" />
+                    <span>Motor</span>
+                  </label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi motor">&minus;</button>
+                    <input type="number" class="transport-qty" min="1" max="50" value="1" aria-label="Jumlah unit motor" />
+                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah motor">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="transport-item" data-key="mobil_kecil">
+                <div class="transport-row">
+                  <label class="check-label">
+                    <input type="checkbox" class="transport-check" value="mobil_kecil" />
+                    <span>Mobil kecil</span>
+                  </label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi mobil kecil">&minus;</button>
+                    <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah unit mobil kecil" />
+                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah mobil kecil">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="transport-item" data-key="mobil_besar">
+                <div class="transport-row">
+                  <label class="check-label">
+                    <input type="checkbox" class="transport-check" value="mobil_besar" />
+                    <span>Mobil besar</span>
+                  </label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi mobil besar">&minus;</button>
+                    <input type="number" class="transport-qty" min="1" max="20" value="1" aria-label="Jumlah unit mobil besar" />
+                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah mobil besar">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="transport-item" data-key="jalan_kaki">
+                <div class="transport-row">
+                  <label class="check-label">
+                    <input type="checkbox" class="transport-check" value="jalan_kaki" />
+                    <span>Jalan kaki</span>
+                  </label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi pejalan kaki">&minus;</button>
+                    <input type="number" class="transport-qty" min="1" max="50" value="1" aria-label="Jumlah kelompok jalan kaki" />
+                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah pejalan kaki">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="transport-item" data-key="angkot_online">
+                <div class="transport-row">
+                  <label class="check-label">
+                    <input type="checkbox" class="transport-check" value="angkot_online" />
+                    <span>Angkutan online / Diantar</span>
+                  </label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi angkutan online">&minus;</button>
+                    <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah angkutan online" />
+                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah angkutan online">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="transport-item" data-key="lain">
+                <div class="transport-row">
+                  <label class="check-label">
+                    <input type="checkbox" class="transport-check" value="lain" />
+                    <span>Lain-lain</span>
+                  </label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi transportasi lain">&minus;</button>
+                    <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah transportasi lain" />
+                    <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah transportasi lain">+</button>
+                  </div>
+                </div>
+                <div class="transport-other-input">
+                  <input type="text" id="transportasi_lain_jenis" placeholder="Sebutkan jenis transportasi (misal: Sepeda)" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-group">
+            <label class="form-label">
+              6. Kebutuhan Khusus (Opsional)
+            </label>
+            <div class="needs-grid">
+              <label class="need-card">
+                <input type="checkbox" name="kebutuhan" value="Membawa kursi roda" />
+                <span>Membawa kursi roda</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="kebutuhan" value="Membawa alat bantu jalan" />
+                <span>Membawa alat bantu jalan</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="kebutuhan" value="Membawa stroller / bayi" />
+                <span>Membawa stroller / bayi</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="kebutuhan" value="Lansia butuh akses dekat pintu" />
+                <span>Lansia (akses dekat pintu)</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="kebutuhan" value="Gangguan pendengaran" />
+                <span>Gangguan pendengaran</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="kebutuhan" value="Ibu hamil / menyusui" />
+                <span>Ibu hamil / menyusui</span>
+              </label>
+            </div>
+            <div style="margin-top: 9px;">
+              <input type="text" id="kebutuhan_khusus_lain" placeholder="Kebutuhan khusus lainnya (isian manual)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Cabang B: TIDAK BISA IKUT -->
+        <div id="section-tidak-hadir-wrapper" class="hidden-section">
+          <div class="card form-group">
+            <label class="form-label">
+              3. Alasan Berhalangan Hadir <span class="req">*</span>
+            </label>
+            <div class="needs-grid">
+              <label class="need-card">
+                <input type="checkbox" name="alasan_tidak_hadir" value="Sakit" />
+                <span>Sakit</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="alasan_tidak_hadir" value="Ke luar kota" />
+                <span>Ke luar kota</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="alasan_tidak_hadir" value="Ikut di gereja lainnya" />
+                <span>Ikut di gereja lainnya</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="alasan_tidak_hadir" value="Sedang bekerja" />
+                <span>Sedang bekerja</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="alasan_tidak_hadir" value="Sedang bertugas / pelayanan" />
+                <span>Sedang bertugas / pelayanan</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="alasan_tidak_hadir" value="Mendampingi keluarga" />
+                <span>Mendampingi keluarga</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" name="alasan_tidak_hadir" value="Situasi pribadi / belum memungkinkan" />
+                <span>Situasi pribadi / belum memungkinkan</span>
+              </label>
+              <label class="need-card">
+                <input type="checkbox" id="alasan_lain_check" />
+                <span>Lainnya (tulis manual)</span>
+              </label>
+            </div>
+
+            <div id="alasan_lain_wrap" style="margin-top: 9px; display: none;">
+              <input type="text" id="alasan_tidak_hadir_lain" placeholder="Tuliskan alasan berhalangan hadir..." />
+            </div>
+
+            <div style="margin-top: 14px;">
+              <label class="form-label" for="jumlah_orang_tidak_hadir" style="font-size: 14.5px; margin-bottom: 6px;">
+                Jumlah Anggota Keluarga yang Berhalangan <span class="req">*</span>
+              </label>
+              <input type="number" id="jumlah_orang_tidak_hadir" min="1" max="50" value="1" />
+            </div>
+
+            <div class="komuni-box">
+              <label class="komuni-label">
+                <input type="checkbox" id="komuni_di_rumah" />
                 <div>
-                  <strong>Sudah pasti memilih jadwal ini</strong>
+                  <span>Mengharapkan penerimaan komuni di rumah</span>
+                  <span class="komuni-hint">Centang jika anggota keluarga yang sakit/berhalangan mengharapkan pengiriman Komuni Kudus oleh prodiakon/pastor.</span>
                 </div>
               </label>
-              <label class="certainty-card">
-                <input type="radio" name="status_jadwal" value="situasional" />
-                <div>
-                  <strong>Belum yakin / tergantung cuaca &amp; situasi kondisi saat itu</strong>
-                </div>
-              </label>
             </div>
           </div>
         </div>
 
-        <div class="card form-group">
-          <label class="form-label" for="jumlah_orang">
-            4. Perkiraan Jumlah Orang yang Hadir <span class="req">*</span>
-          </label>
-          <div class="quick-numbers" id="quick-numbers">
-            <button type="button" class="num-pill active" data-val="1">1</button>
-            <button type="button" class="num-pill" data-val="2">2</button>
-            <button type="button" class="num-pill" data-val="3">3</button>
-            <button type="button" class="num-pill" data-val="4">4</button>
-            <button type="button" class="num-pill" data-val="5">5</button>
-            <button type="button" class="num-pill" data-val="6">6</button>
-            <button type="button" class="num-pill" data-val="7">7</button>
-            <button type="button" class="num-pill" data-val="8">8</button>
-            <button type="button" class="num-pill" data-val="9">9</button>
-          </div>
-          <input type="number" id="jumlah_orang" name="jumlah_orang" min="1" max="50" value="1" required />
-        </div>
-
-        <div class="card form-group">
-          <label class="form-label">
-            5. Transportasi yang Digunakan <span class="req">*</span>
-          </label>
-          <div class="transport-list" id="transport-list">
-            <div class="transport-item" data-key="motor">
-              <div class="transport-row">
-                <label class="check-label">
-                  <input type="checkbox" class="transport-check" value="motor" />
-                  <span>Motor</span>
-                </label>
-                <div class="stepper">
-                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi motor">&minus;</button>
-                  <input type="number" class="transport-qty" min="1" max="50" value="1" aria-label="Jumlah unit motor" />
-                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah motor">+</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="transport-item" data-key="mobil_kecil">
-              <div class="transport-row">
-                <label class="check-label">
-                  <input type="checkbox" class="transport-check" value="mobil_kecil" />
-                  <span>Mobil kecil</span>
-                </label>
-                <div class="stepper">
-                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi mobil kecil">&minus;</button>
-                  <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah unit mobil kecil" />
-                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah mobil kecil">+</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="transport-item" data-key="mobil_besar">
-              <div class="transport-row">
-                <label class="check-label">
-                  <input type="checkbox" class="transport-check" value="mobil_besar" />
-                  <span>Mobil besar</span>
-                </label>
-                <div class="stepper">
-                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi mobil besar">&minus;</button>
-                  <input type="number" class="transport-qty" min="1" max="20" value="1" aria-label="Jumlah unit mobil besar" />
-                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah mobil besar">+</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="transport-item" data-key="jalan_kaki">
-              <div class="transport-row">
-                <label class="check-label">
-                  <input type="checkbox" class="transport-check" value="jalan_kaki" />
-                  <span>Jalan kaki</span>
-                </label>
-                <div class="stepper">
-                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi pejalan kaki">&minus;</button>
-                  <input type="number" class="transport-qty" min="1" max="50" value="1" aria-label="Jumlah kelompok jalan kaki" />
-                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah pejalan kaki">+</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="transport-item" data-key="angkot_online">
-              <div class="transport-row">
-                <label class="check-label">
-                  <input type="checkbox" class="transport-check" value="angkot_online" />
-                  <span>Angkutan online / Diantar</span>
-                </label>
-                <div class="stepper">
-                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi angkutan online">&minus;</button>
-                  <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah angkutan online" />
-                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah angkutan online">+</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="transport-item" data-key="lain">
-              <div class="transport-row">
-                <label class="check-label">
-                  <input type="checkbox" class="transport-check" value="lain" />
-                  <span>Lain-lain</span>
-                </label>
-                <div class="stepper">
-                  <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi transportasi lain">&minus;</button>
-                  <input type="number" class="transport-qty" min="1" max="30" value="1" aria-label="Jumlah transportasi lain" />
-                  <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah transportasi lain">+</button>
-                </div>
-              </div>
-              <div class="transport-other-input">
-                <input type="text" id="transportasi_lain_jenis" placeholder="Sebutkan jenis transportasi (misal: Sepeda)" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card form-group">
-          <label class="form-label">
-            6. Kebutuhan Khusus (Opsional)
-          </label>
-          <div class="needs-grid">
-            <label class="need-card">
-              <input type="checkbox" name="kebutuhan" value="Membawa kursi roda" />
-              <span>Membawa kursi roda</span>
-            </label>
-            <label class="need-card">
-              <input type="checkbox" name="kebutuhan" value="Membawa alat bantu jalan" />
-              <span>Membawa alat bantu jalan</span>
-            </label>
-            <label class="need-card">
-              <input type="checkbox" name="kebutuhan" value="Membawa stroller / bayi" />
-              <span>Membawa stroller / bayi</span>
-            </label>
-            <label class="need-card">
-              <input type="checkbox" name="kebutuhan" value="Lansia butuh akses dekat pintu" />
-              <span>Lansia (akses dekat pintu)</span>
-            </label>
-            <label class="need-card">
-              <input type="checkbox" name="kebutuhan" value="Gangguan pendengaran" />
-              <span>Gangguan pendengaran</span>
-            </label>
-            <label class="need-card">
-              <input type="checkbox" name="kebutuhan" value="Ibu hamil / menyusui" />
-              <span>Ibu hamil / menyusui</span>
-            </label>
-          </div>
-          <div style="margin-top: 9px;">
-            <input type="text" id="kebutuhan_khusus_lain" placeholder="Kebutuhan khusus lainnya (isian manual)" />
-          </div>
-        </div>
-
-        <div class="card">
+        <div class="card hidden-section" id="submit-card-wrapper">
           <button type="submit" class="btn-submit" id="submit-btn">
-            Kirim Rencana Kehadiran
+            Kirim Data
           </button>
         </div>
       </form>
@@ -927,7 +1110,7 @@
           <div class="success-icon">&#10003;</div>
           <div>
             <h2 style="margin:0; font-size:18px; font-weight:800;">Data Tercatat</h2>
-            <p style="margin:2px 0 0 0; font-size:14px; color:#56605B;">Berkah Dalem. Perkiraan kehadiran Anda sudah masuk ke rekap.</p>
+            <p style="margin:2px 0 0 0; font-size:14px; color:#56605B;">Berkah Dalem. Konfirmasi Anda sudah masuk ke rekap panitia.</p>
           </div>
         </div>
 
@@ -1029,6 +1212,8 @@
       currentCounts[s.id] = { total_umat: 0, total_rombongan: 0 };
     });
 
+    let selectedAttendanceMode = null; // 'akan_hadir' | 'tidak_bisa_ikut'
+
     const wilayahSelect = document.getElementById('wilayah');
     const lingkunganSelect = document.getElementById('lingkungan');
 
@@ -1056,6 +1241,51 @@
       if (WILAYAH_DATA[selectedWilayah].length === 1) {
         lingkunganSelect.value = WILAYAH_DATA[selectedWilayah][0];
       }
+    });
+
+    // Percabangan AKAN HADIR vs TIDAK BISA IKUT
+    const btnAkanHadir = document.getElementById('btn-akan-hadir');
+    const btnTidakBisaIkut = document.getElementById('btn-tidak-bisa-ikut');
+    const sectionHadirWrapper = document.getElementById('section-hadir-wrapper');
+    const sectionTidakHadirWrapper = document.getElementById('section-tidak-hadir-wrapper');
+    const submitCardWrapper = document.getElementById('submit-card-wrapper');
+    const submitBtn = document.getElementById('submit-btn');
+
+    function setAttendanceMode(mode) {
+      selectedAttendanceMode = mode;
+      errorBanner.style.display = 'none';
+
+      btnAkanHadir.classList.toggle('active-hadir', mode === 'akan_hadir');
+      btnTidakBisaIkut.classList.toggle('active-tidak', mode === 'tidak_bisa_ikut');
+
+      if (mode === 'akan_hadir') {
+        sectionHadirWrapper.classList.remove('hidden-section');
+        sectionTidakHadirWrapper.classList.add('hidden-section');
+        submitCardWrapper.classList.remove('hidden-section');
+        submitBtn.textContent = 'Kirim Rencana Kehadiran';
+      } else if (mode === 'tidak_bisa_ikut') {
+        sectionHadirWrapper.classList.add('hidden-section');
+        sectionTidakHadirWrapper.classList.remove('hidden-section');
+        submitCardWrapper.classList.remove('hidden-section');
+        submitBtn.textContent = 'Kirim Konfirmasi Berhalangan Hadir';
+      } else {
+        sectionHadirWrapper.classList.add('hidden-section');
+        sectionTidakHadirWrapper.classList.add('hidden-section');
+        submitCardWrapper.classList.add('hidden-section');
+      }
+    }
+
+    btnAkanHadir.addEventListener('click', () => setAttendanceMode('akan_hadir'));
+    btnTidakBisaIkut.addEventListener('click', () => setAttendanceMode('tidak_bisa_ikut'));
+
+    // Toggle input alasan manual saat "Lainnya" dicentang
+    const alasanLainCheck = document.getElementById('alasan_lain_check');
+    const alasanLainWrap = document.getElementById('alasan_lain_wrap');
+    const alasanLainInput = document.getElementById('alasan_tidak_hadir_lain');
+
+    alasanLainCheck.addEventListener('change', () => {
+      alasanLainWrap.style.display = alasanLainCheck.checked ? 'block' : 'none';
+      if (alasanLainCheck.checked) alasanLainInput.focus();
     });
 
     document.querySelectorAll('.mass-option').forEach(option => {
@@ -1103,6 +1333,9 @@
         const { data, error } = await sb.rpc('get_rekap_per_jadwal');
         if (error) throw error;
         if (Array.isArray(data)) {
+          SESI_ORDER.forEach(s => {
+            currentCounts[s.id] = { total_umat: 0, total_rombongan: 0 };
+          });
           data.forEach(item => {
             currentCounts[item.jadwal_misa] = {
               total_umat: Number(item.total_umat || 0),
@@ -1193,7 +1426,6 @@
     checkPreviousSubmission();
 
     const form = document.getElementById('natal-form');
-    const submitBtn = document.getElementById('submit-btn');
     const errorBanner = document.getElementById('error-banner');
     const successBox = document.getElementById('success-box');
 
@@ -1219,12 +1451,6 @@
       const nama = document.getElementById('nama_perwakilan').value.trim();
       const wilayah = wilayahSelect.value;
       const lingkungan = lingkunganSelect.value;
-      const jumlahOrang = parseInt(jumlahOrangInput.value, 10);
-      const statusJadwal = document.querySelector('input[name="status_jadwal"]:checked')?.value || 'pasti';
-
-      const jadwalMalam = Array.from(document.querySelectorAll('input[name="jadwal_malam_natal"]:checked')).map(el => el.value);
-      const jadwalRaya = Array.from(document.querySelectorAll('input[name="jadwal_hari_raya"]:checked')).map(el => el.value);
-      const semuaJadwal = [...jadwalMalam, ...jadwalRaya];
 
       if (nama.length < 2) {
         return showError('Mohon isi Nama Kepala Keluarga atau Perwakilan Keluarga.');
@@ -1232,143 +1458,253 @@
       if (!wilayah || !lingkungan) {
         return showError('Mohon pilih Asal Wilayah dan Lingkungan.');
       }
-      if (semuaJadwal.length === 0) {
-        return showError('Mohon pilih minimal satu jadwal Misa Malam Natal atau Hari Raya Natal.');
-      }
-      if (!jumlahOrang || jumlahOrang < 1 || jumlahOrang > 50) {
-        return showError('Mohon isi perkiraan jumlah orang yang hadir (1–50).');
+      if (!selectedAttendanceMode) {
+        return showError('Mohon pilih tombol AKAN HADIR atau TIDAK BISA IKUT terlebih dahulu.');
       }
 
-      const transportUnits = {
-        jalan_kaki: 0,
-        motor: 0,
-        mobil_kecil: 0,
-        mobil_besar: 0,
-        angkot_online: 0,
-        lain: 0
-      };
-      const transportSummary = [];
+      if (selectedAttendanceMode === 'akan_hadir') {
+        const jumlahOrang = parseInt(jumlahOrangInput.value, 10);
+        const statusJadwal = document.querySelector('input[name="status_jadwal"]:checked')?.value || 'pasti';
 
-      document.querySelectorAll('.transport-item').forEach(item => {
-        const key = item.getAttribute('data-key');
-        const checked = item.querySelector('.transport-check').checked;
-        if (checked) {
-          const qty = Math.max(1, parseInt(item.querySelector('.transport-qty').value || '1', 10));
-          transportUnits[key] = qty;
-          const labelName = item.querySelector('.check-label span').textContent.trim();
-          transportSummary.push(`${qty} ${labelName}`);
+        const jadwalMalam = Array.from(document.querySelectorAll('input[name="jadwal_malam_natal"]:checked')).map(el => el.value);
+        const jadwalRaya = Array.from(document.querySelectorAll('input[name="jadwal_hari_raya"]:checked')).map(el => el.value);
+        const semuaJadwal = [...jadwalMalam, ...jadwalRaya];
+
+        if (semuaJadwal.length === 0) {
+          return showError('Mohon pilih minimal satu jadwal Misa Malam Natal atau Hari Raya Natal.');
         }
-      });
+        if (!jumlahOrang || jumlahOrang < 1 || jumlahOrang > 50) {
+          return showError('Mohon isi perkiraan jumlah orang yang hadir (1–50).');
+        }
 
-      const totalTransportChosen = Object.values(transportUnits).reduce((a, b) => a + b, 0);
-      if (totalTransportChosen === 0) {
-        return showError('Mohon pilih minimal satu jenis transportasi.');
-      }
+        const transportUnits = {
+          jalan_kaki: 0,
+          motor: 0,
+          mobil_kecil: 0,
+          mobil_besar: 0,
+          angkot_online: 0,
+          lain: 0
+        };
+        const transportSummary = [];
 
-      const transportLainJenis = transportUnits.lain > 0
-        ? (document.getElementById('transportasi_lain_jenis').value.trim() || 'Lainnya')
-        : null;
-
-      const kebutuhanKhusus = Array.from(document.querySelectorAll('input[name="kebutuhan"]:checked'))
-        .map(el => el.value);
-      const kebutuhanKhususLain = document.getElementById('kebutuhan_khusus_lain').value.trim() || null;
-
-      const payload = {
-        request_id: generateUUID(),
-        nama_perwakilan: nama,
-        wilayah,
-        lingkungan,
-        jadwal_misa: semuaJadwal[0],
-        jadwal_malam_natal: jadwalMalam,
-        jadwal_hari_raya: jadwalRaya,
-        status_jadwal: statusJadwal,
-        jumlah_orang: jumlahOrang,
-        jalan_kaki_unit: transportUnits.jalan_kaki,
-        motor_unit: transportUnits.motor,
-        mobil_kecil_unit: transportUnits.mobil_kecil,
-        mobil_besar_unit: transportUnits.mobil_besar,
-        angkot_online_unit: transportUnits.angkot_online,
-        transportasi_lain_jenis: transportLainJenis,
-        transportasi_lain_unit: transportUnits.lain,
-        kebutuhan_khusus: kebutuhanKhusus,
-        kebutuhan_khusus_lain: kebutuhanKhususLain
-      };
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sedang Mengirim...';
-
-      try {
-        const { error } = await sb.from('kehadiran_misa_natal').insert([payload]);
-        if (error) throw error;
-
-        try {
-          localStorage.setItem('natal_babadan_2026_last', JSON.stringify({
-            nama,
-            timestamp: Date.now()
-          }));
-        } catch (_) {}
-
-        semuaJadwal.forEach(sesiId => {
-          if (currentCounts[sesiId]) {
-            currentCounts[sesiId].total_umat += jumlahOrang;
-            currentCounts[sesiId].total_rombongan += 1;
+        document.querySelectorAll('.transport-item').forEach(item => {
+          const key = item.getAttribute('data-key');
+          const checked = item.querySelector('.transport-check').checked;
+          if (checked) {
+            const qty = Math.max(1, parseInt(item.querySelector('.transport-qty').value || '1', 10));
+            transportUnits[key] = qty;
+            const labelName = item.querySelector('.check-label span').textContent.trim();
+            transportSummary.push(`${qty} ${labelName}`);
           }
         });
-        renderCompactStats();
-        fetchRekapPerJadwal();
 
-        const labelSesiTerpilih = semuaJadwal
-          .map(id => {
-            const s = SESI_ORDER.find(item => item.id === id);
-            if (!s) return id;
-            const prefix = s.group === 'malam'
-              ? 'Malam Natal (24 Des)'
-              : 'Hari Raya Natal (25 Des)';
-            return `${prefix} • ${s.timeLabel}`;
-          })
-          .join('; ');
-
-        const kepastianLabel = statusJadwal === 'situasional'
-          ? 'Belum yakin / tergantung cuaca & situasi kondisi'
-          : 'Sudah pasti memilih jadwal ini';
-
-        const kebutuhanAll = [...kebutuhanKhusus];
-        if (kebutuhanKhususLain) kebutuhanAll.push(kebutuhanKhususLain);
-
-        document.getElementById('summary-table').innerHTML = `
-          <tr><td>Nama Perwakilan</td><td>${escapeHtml(nama)}</td></tr>
-          <tr><td>Wilayah / Lingkungan</td><td>${escapeHtml(wilayah)} — ${escapeHtml(lingkungan)}</td></tr>
-          <tr><td>Jadwal Misa</td><td>${escapeHtml(labelSesiTerpilih)}</td></tr>
-          <tr><td>Kepastian Jadwal</td><td>${escapeHtml(kepastianLabel)}</td></tr>
-          <tr><td>Perkiraan Hadir</td><td>${jumlahOrang} orang</td></tr>
-          <tr><td>Transportasi</td><td>${escapeHtml(transportSummary.join(', '))}</td></tr>
-          <tr><td>Kebutuhan Khusus</td><td>${kebutuhanAll.length ? escapeHtml(kebutuhanAll.join(', ')) : 'Tidak ada'}</td></tr>
-        `;
-
-        const accessTip = document.getElementById('access-tip');
-        if (kebutuhanAll.length > 0) {
-          accessTip.style.display = 'block';
-          accessTip.innerHTML = '<strong>Info Akses:</strong> Disarankan hadir sekitar <strong>30 menit lebih awal</strong> agar petugas dapat membantu mengarahkan ke jalur dan tempat duduk yang sesuai.';
-        } else {
-          accessTip.style.display = 'none';
+        const totalTransportChosen = Object.values(transportUnits).reduce((a, b) => a + b, 0);
+        if (totalTransportChosen === 0) {
+          return showError('Mohon pilih minimal satu jenis transportasi.');
         }
 
-        form.style.display = 'none';
-        document.getElementById('repeat-device-banner').style.display = 'none';
-        successBox.style.display = 'block';
-        successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } catch (err) {
-        console.error(err);
-        showError('Maaf, pengiriman gagal. Silakan periksa koneksi internet lalu coba kirim ulang.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Kirim Rencana Kehadiran';
+        const transportLainJenis = transportUnits.lain > 0
+          ? (document.getElementById('transportasi_lain_jenis').value.trim() || 'Lainnya')
+          : null;
+
+        const kebutuhanKhusus = Array.from(document.querySelectorAll('input[name="kebutuhan"]:checked'))
+          .map(el => el.value);
+        const kebutuhanKhususLain = document.getElementById('kebutuhan_khusus_lain').value.trim() || null;
+
+        const payload = {
+          request_id: generateUUID(),
+          status_kehadiran: 'akan_hadir',
+          nama_perwakilan: nama,
+          wilayah,
+          lingkungan,
+          jadwal_misa: semuaJadwal[0],
+          jadwal_malam_natal: jadwalMalam,
+          jadwal_hari_raya: jadwalRaya,
+          status_jadwal: statusJadwal,
+          jumlah_orang: jumlahOrang,
+          jalan_kaki_unit: transportUnits.jalan_kaki,
+          motor_unit: transportUnits.motor,
+          mobil_kecil_unit: transportUnits.mobil_kecil,
+          mobil_besar_unit: transportUnits.mobil_besar,
+          angkot_online_unit: transportUnits.angkot_online,
+          transportasi_lain_jenis: transportLainJenis,
+          transportasi_lain_unit: transportUnits.lain,
+          kebutuhan_khusus: kebutuhanKhusus,
+          kebutuhan_khusus_lain: kebutuhanKhususLain,
+          alasan_tidak_hadir: [],
+          alasan_tidak_hadir_lain: null,
+          komuni_di_rumah: false
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sedang Mengirim...';
+
+        try {
+          const { error } = await sb.from('kehadiran_misa_natal').insert([payload]);
+          if (error) throw error;
+
+          try {
+            localStorage.setItem('natal_babadan_2026_last', JSON.stringify({
+              nama,
+              timestamp: Date.now()
+            }));
+          } catch (_) {}
+
+          semuaJadwal.forEach(sesiId => {
+            if (currentCounts[sesiId]) {
+              currentCounts[sesiId].total_umat += jumlahOrang;
+              currentCounts[sesiId].total_rombongan += 1;
+            }
+          });
+          renderCompactStats();
+          fetchRekapPerJadwal();
+
+          const labelSesiTerpilih = semuaJadwal
+            .map(id => {
+              const s = SESI_ORDER.find(item => item.id === id);
+              if (!s) return id;
+              const prefix = s.group === 'malam'
+                ? 'Malam Natal (24 Des)'
+                : 'Hari Raya Natal (25 Des)';
+              return `${prefix} • ${s.timeLabel}`;
+            })
+            .join('; ');
+
+          const kepastianLabel = statusJadwal === 'situasional'
+            ? 'Belum yakin / tergantung cuaca & situasi kondisi'
+            : 'Sudah pasti memilih jadwal ini';
+
+          const kebutuhanAll = [...kebutuhanKhusus];
+          if (kebutuhanKhususLain) kebutuhanAll.push(kebutuhanKhususLain);
+
+          document.getElementById('summary-table').innerHTML = `
+            <tr><td>Status</td><td>Akan Hadir</td></tr>
+            <tr><td>Nama Perwakilan</td><td>${escapeHtml(nama)}</td></tr>
+            <tr><td>Wilayah / Lingkungan</td><td>${escapeHtml(wilayah)} — ${escapeHtml(lingkungan)}</td></tr>
+            <tr><td>Jadwal Misa</td><td>${escapeHtml(labelSesiTerpilih)}</td></tr>
+            <tr><td>Kepastian Jadwal</td><td>${escapeHtml(kepastianLabel)}</td></tr>
+            <tr><td>Perkiraan Hadir</td><td>${jumlahOrang} orang</td></tr>
+            <tr><td>Transportasi</td><td>${escapeHtml(transportSummary.join(', '))}</td></tr>
+            <tr><td>Kebutuhan Khusus</td><td>${kebutuhanAll.length ? escapeHtml(kebutuhanAll.join(', ')) : 'Tidak ada'}</td></tr>
+          `;
+
+          const accessTip = document.getElementById('access-tip');
+          if (kebutuhanAll.length > 0) {
+            accessTip.style.display = 'block';
+            accessTip.innerHTML = '<strong>Info Akses:</strong> Disarankan hadir sekitar <strong>30 menit lebih awal</strong> agar petugas dapat membantu mengarahkan ke jalur dan tempat duduk yang sesuai.';
+          } else {
+            accessTip.style.display = 'none';
+          }
+
+          form.style.display = 'none';
+          document.getElementById('repeat-device-banner').style.display = 'none';
+          successBox.style.display = 'block';
+          successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (err) {
+          console.error(err);
+          showError('Maaf, pengiriman gagal. Silakan periksa koneksi internet lalu coba kirim ulang.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Kirim Rencana Kehadiran';
+        }
+      } else {
+        // Cabang TIDAK BISA IKUT
+        const alasanChecked = Array.from(document.querySelectorAll('input[name="alasan_tidak_hadir"]:checked'))
+          .map(el => el.value);
+        const alasanLainText = alasanLainCheck.checked ? alasanLainInput.value.trim() : '';
+
+        if (alasanLainCheck.checked && alasanLainText.length < 2) {
+          return showError('Mohon tuliskan alasan pada kolom "Lainnya".');
+        }
+        if (alasanChecked.length === 0 && !alasanLainText) {
+          return showError('Mohon pilih minimal satu alasan berhalangan hadir.');
+        }
+
+        const jumlahTidakHadir = parseInt(document.getElementById('jumlah_orang_tidak_hadir').value, 10);
+        if (!jumlahTidakHadir || jumlahTidakHadir < 1 || jumlahTidakHadir > 50) {
+          return showError('Mohon isi jumlah anggota keluarga yang berhalangan (1–50).');
+        }
+
+        const komuniDiRumah = document.getElementById('komuni_di_rumah').checked;
+
+        const payload = {
+          request_id: generateUUID(),
+          status_kehadiran: 'tidak_bisa_ikut',
+          nama_perwakilan: nama,
+          wilayah,
+          lingkungan,
+          jadwal_misa: null,
+          jadwal_malam_natal: [],
+          jadwal_hari_raya: [],
+          status_jadwal: 'tidak_hadir',
+          jumlah_orang: jumlahTidakHadir,
+          jalan_kaki_unit: 0,
+          motor_unit: 0,
+          mobil_kecil_unit: 0,
+          mobil_besar_unit: 0,
+          angkot_online_unit: 0,
+          transportasi_lain_jenis: null,
+          transportasi_lain_unit: 0,
+          kebutuhan_khusus: [],
+          kebutuhan_khusus_lain: null,
+          alasan_tidak_hadir: alasanChecked,
+          alasan_tidak_hadir_lain: alasanLainText || null,
+          komuni_di_rumah: komuniDiRumah
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sedang Mengirim...';
+
+        try {
+          const { error } = await sb.from('kehadiran_misa_natal').insert([payload]);
+          if (error) throw error;
+
+          try {
+            localStorage.setItem('natal_babadan_2026_last', JSON.stringify({
+              nama,
+              timestamp: Date.now()
+            }));
+          } catch (_) {}
+
+          const alasanGabung = [...alasanChecked];
+          if (alasanLainText) alasanGabung.push(alasanLainText);
+
+          document.getElementById('summary-table').innerHTML = `
+            <tr><td>Status</td><td>Tidak Bisa Ikut Misa</td></tr>
+            <tr><td>Nama Perwakilan</td><td>${escapeHtml(nama)}</td></tr>
+            <tr><td>Wilayah / Lingkungan</td><td>${escapeHtml(wilayah)} — ${escapeHtml(lingkungan)}</td></tr>
+            <tr><td>Alasan</td><td>${escapeHtml(alasanGabung.join(', '))}</td></tr>
+            <tr><td>Jumlah Anggota</td><td>${jumlahTidakHadir} orang</td></tr>
+            <tr><td>Komuni di Rumah</td><td>${komuniDiRumah ? 'Ya, mengharapkan penerimaan komuni di rumah' : 'Tidak'}</td></tr>
+          `;
+
+          const accessTip = document.getElementById('access-tip');
+          if (komuniDiRumah) {
+            accessTip.style.display = 'block';
+            accessTip.innerHTML = '<strong>Catatan Pelayanan Komuni:</strong> Permohonan penerimaan komuni di rumah telah tercatat dan akan diteruskan kepada pengurus lingkungan / prodiakon terkait.';
+          } else {
+            accessTip.style.display = 'none';
+          }
+
+          form.style.display = 'none';
+          document.getElementById('repeat-device-banner').style.display = 'none';
+          successBox.style.display = 'block';
+          successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (err) {
+          console.error(err);
+          showError('Maaf, pengiriman gagal. Silakan periksa koneksi internet lalu coba kirim ulang.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Kirim Konfirmasi Berhalangan Hadir';
+        }
       }
     });
 
     document.getElementById('reset-form-btn').addEventListener('click', () => {
       form.reset();
       lingkunganSelect.disabled = true;
+      setAttendanceMode(null);
+      alasanLainWrap.style.display = 'none';
       document.querySelectorAll('.mass-check-card').forEach(el => el.classList.remove('selected'));
       document.querySelectorAll('.certainty-card').forEach((card, idx) => {
         card.classList.toggle('selected', idx === 0);
@@ -1376,6 +1712,7 @@
       document.querySelectorAll('.transport-item').forEach(el => el.classList.remove('checked'));
       quickButtons.forEach(b => b.classList.toggle('active', b.getAttribute('data-val') === '1'));
       jumlahOrangInput.value = 1;
+      document.getElementById('jumlah_orang_tidak_hadir').value = 1;
       successBox.style.display = 'none';
       form.style.display = 'block';
       checkPreviousSubmission();

@@ -172,13 +172,14 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 12px;
       margin-bottom: 16px;
     }
 
-    @media (max-width: 1040px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 440px) { .kpi-grid { grid-template-columns: 1fr; } }
 
     .kpi-card {
       background: var(--surface);
@@ -188,8 +189,13 @@
       box-shadow: var(--shadow);
     }
 
-    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-    .kpi-val { font-size: 24px; font-weight: 800; margin: 5px 0 2px 0; }
+    .kpi-card.kpi-komuni {
+      background: var(--warn-soft);
+      border-color: #E8CE98;
+    }
+
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-val { font-size: 23px; font-weight: 800; margin: 5px 0 2px 0; }
     .kpi-note { font-size: 12px; color: var(--text-muted); }
 
     .panel {
@@ -281,11 +287,12 @@
       border-radius: 6px;
       background: var(--surface);
       border: 1px solid #ECE6DC;
+      gap: 8px;
     }
 
     .filter-bar {
       display: grid;
-      grid-template-columns: 1.8fr 1.1fr 1.1fr 1.1fr 1.1fr;
+      grid-template-columns: 1.6fr 1.1fr 1.1fr 1.1fr 1.2fr;
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -350,6 +357,28 @@
       border: 1px solid #CBD5E1;
       font-size: 11.5px;
       font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-absent {
+      display: inline-block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #E5B4AC;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-komuni {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      font-size: 11.5px;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
     }
@@ -422,14 +451,19 @@
 
     <section class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Total Rencana Hadir (Unik KK)</div>
+        <div class="kpi-label">Rencana Hadir</div>
         <div class="kpi-val" id="kpi-umat">0</div>
-        <div class="kpi-note">Akumulasi per keluarga/rombongan</div>
+        <div class="kpi-note" id="kpi-kk-hadir">0 KK akan hadir</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Total Entri / KK</div>
-        <div class="kpi-val" id="kpi-kk">0</div>
-        <div class="kpi-note">Jumlah formulir masuk</div>
+        <div class="kpi-label">Tidak Bisa Ikut</div>
+        <div class="kpi-val" id="kpi-absent-umat">0</div>
+        <div class="kpi-note" id="kpi-absent-kk">0 KK berhalangan</div>
+      </div>
+      <div class="kpi-card kpi-komuni">
+        <div class="kpi-label">Komuni di Rumah</div>
+        <div class="kpi-val" id="kpi-komuni">0</div>
+        <div class="kpi-note" id="kpi-komuni-umat">0 umat butuh pengiriman</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Sesi Terbanyak</div>
@@ -439,18 +473,18 @@
       <div class="kpi-card">
         <div class="kpi-label">Kebutuhan Khusus</div>
         <div class="kpi-val" id="kpi-kebutuhan">0</div>
-        <div class="kpi-note">Entri dengan catatan akses</div>
+        <div class="kpi-note">Entri hadir dengan akses</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Suspect Duplikat</div>
         <div class="kpi-val" id="kpi-dup">0</div>
-        <div class="kpi-note">Nama + sesi + jumlah sama</div>
+        <div class="kpi-note">Nama + status/sesi sama</div>
       </div>
     </section>
 
     <section class="panel">
-      <h2 class="panel-title">1. Rekap Per Jadwal Misa &amp; Kebutuhan Khusus</h2>
-      <p class="panel-desc">Menghitung umat yang merencanakan hadir pada masing-masing sesi Malam Natal (24 Des) dan Hari Raya Natal (25 Des).</p>
+      <h2 class="panel-title">1. Rekap Per Jadwal Misa &amp; Kebutuhan Khusus (Umat Hadir)</h2>
+      <p class="panel-desc">Hanya menghitung umat yang memilih <strong>Akan Hadir</strong> pada sesi Malam Natal (24 Des) dan Hari Raya Natal (25 Des).</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -473,8 +507,8 @@
     </section>
 
     <section class="panel">
-      <h2 class="panel-title">2. Estimasi Transportasi &amp; Parkir Per Sesi</h2>
-      <p class="panel-desc">Rekap unit kendaraan/moda yang diisikan pada entri yang memilih sesi terkait.</p>
+      <h2 class="panel-title">2. Estimasi Transportasi &amp; Parkir Per Sesi (Umat Hadir)</h2>
+      <p class="panel-desc">Rekap unit kendaraan/moda pada entri yang merencanakan hadir.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -496,16 +530,16 @@
 
     <section class="panel">
       <h2 class="panel-title">3. Sebaran Partisipasi Wilayah &amp; Lingkungan</h2>
-      <p class="panel-desc">Pantauan jumlah entri/KK dan estimasi orang per lingkungan.</p>
+      <p class="panel-desc">Pantauan rencana hadir dan berhalangan hadir per lingkungan.</p>
       <div class="wilayah-grid" id="wilayah-grid"></div>
     </section>
 
     <section class="panel">
-      <h2 class="panel-title">4. Data Rinci Entri Umat</h2>
-      <p class="panel-desc">Filter berdasarkan nama, jadwal misa, wilayah, lingkungan, atau status. Klik judul kolom untuk mengurutkan.</p>
+      <h2 class="panel-title">4. Data Rinci Entri Umat (Hadir &amp; Tidak Bisa Ikut)</h2>
+      <p class="panel-desc">Filter berdasarkan nama, jadwal misa, wilayah, lingkungan, atau status (termasuk filter penerima komuni di rumah). Klik judul kolom untuk mengurutkan.</p>
 
       <div class="filter-bar">
-        <input type="text" id="search-input" placeholder="Cari nama perwakilan atau lingkungan..." />
+        <input type="text" id="search-input" placeholder="Cari nama, lingkungan, atau alasan..." />
         <select id="filter-jadwal">
           <option value="">Semua Jadwal Misa</option>
         </select>
@@ -517,8 +551,11 @@
         </select>
         <select id="filter-status">
           <option value="all">Semua Status Data</option>
-          <option value="pasti">Sudah Pasti</option>
-          <option value="situasional">Belum Yakin / Situasional</option>
+          <option value="hadir">Akan Hadir (Semua)</option>
+          <option value="pasti">Akan Hadir — Sudah Pasti</option>
+          <option value="situasional">Akan Hadir — Situasional</option>
+          <option value="tidak_hadir">Tidak Bisa Ikut Misa</option>
+          <option value="komuni_rumah">Butuh Komuni di Rumah</option>
           <option value="needs">Ada Kebutuhan Khusus</option>
           <option value="dup">Suspect Duplikat Saja</option>
         </select>
@@ -528,7 +565,9 @@
         <span><strong>Total Data Terfilter</strong></span>
         <div class="filter-summary-stats" id="filter-summary-stats">
           <span><strong>0</strong> Entri / KK</span>
-          <span><strong>0</strong> Umat</span>
+          <span><strong>0</strong> Umat Hadir</span>
+          <span><strong>0</strong> Tidak Hadir</span>
+          <span><strong>0</strong> Komuni Rumah</span>
           <span><strong>0</strong> Unit Transportasi</span>
         </div>
       </div>
@@ -540,10 +579,10 @@
               <th class="sortable" data-sort="created_at">Waktu Input <span class="sort-ind" id="sort-ind-created_at">▼</span></th>
               <th class="sortable" data-sort="nama_perwakilan">Nama Perwakilan <span class="sort-ind" id="sort-ind-nama_perwakilan"></span></th>
               <th class="sortable" data-sort="wilayah_lingkungan">Wilayah &amp; Lingkungan <span class="sort-ind" id="sort-ind-wilayah_lingkungan"></span></th>
-              <th class="sortable" data-sort="sessionsText">Jadwal Misa Dipilih <span class="sort-ind" id="sort-ind-sessionsText"></span></th>
+              <th class="sortable" data-sort="sessionsText">Jadwal / Alasan Tidak Hadir <span class="sort-ind" id="sort-ind-sessionsText"></span></th>
               <th class="sortable num" data-sort="jumlah_orang">Jumlah Orang <span class="sort-ind" id="sort-ind-jumlah_orang"></span></th>
               <th class="sortable" data-sort="transportText">Transportasi <span class="sort-ind" id="sort-ind-transportText"></span></th>
-              <th class="sortable" data-sort="kebutuhanText">Kebutuhan Khusus <span class="sort-ind" id="sort-ind-kebutuhanText"></span></th>
+              <th class="sortable" data-sort="kebutuhanText">Kebutuhan / Komuni <span class="sort-ind" id="sort-ind-kebutuhanText"></span></th>
               <th class="sortable" data-sort="statusSort">Status <span class="sort-ind" id="sort-ind-statusSort"></span></th>
               <th>Aksi</th>
             </tr>
@@ -724,7 +763,12 @@
         .subscribe();
     }
 
+    function isAbsentRow(row) {
+      return row.status_kehadiran === 'tidak_bisa_ikut';
+    }
+
     function getSelectedSessions(row) {
+      if (isAbsentRow(row)) return [];
       const malam = Array.isArray(row.jadwal_malam_natal) ? row.jadwal_malam_natal : [];
       const raya = Array.isArray(row.jadwal_hari_raya) ? row.jadwal_hari_raya : [];
       const merged = [...malam, ...raya].filter(s => JADWAL_META[s]);
@@ -734,11 +778,13 @@
 
     function normalizeKey(row) {
       const cleanName = (row.nama_perwakilan || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      const mode = isAbsentRow(row) ? 'tidak_bisa_ikut' : 'akan_hadir';
       const sesiKey = getSelectedSessions(row).sort().join(',');
-      return `${cleanName}|${sesiKey}|${row.jumlah_orang}`;
+      return `${cleanName}|${mode}|${sesiKey}|${row.jumlah_orang}`;
     }
 
     function formatTransportText(row) {
+      if (isAbsentRow(row)) return '-';
       const parts = [];
       if (row.motor_unit > 0) parts.push(`${row.motor_unit} Motor`);
       if (row.mobil_kecil_unit > 0) parts.push(`${row.mobil_kecil_unit} Mobil kecil`);
@@ -757,6 +803,12 @@
       return list;
     }
 
+    function formatAlasanTidakHadir(row) {
+      const list = Array.isArray(row.alasan_tidak_hadir) ? [...row.alasan_tidak_hadir] : [];
+      if (row.alasan_tidak_hadir_lain) list.push(row.alasan_tidak_hadir_lain);
+      return list;
+    }
+
     function enrichAndRender() {
       const freq = {};
       rawRows.forEach(r => {
@@ -765,25 +817,45 @@
       });
 
       enrichedRows = rawRows.map(r => {
+        const absent = isAbsentRow(r);
         const sessions = getSelectedSessions(r);
         const kebList = formatKebutuhanText(r);
-        const isSituasional = r.status_jadwal === 'situasional';
+        const alasanList = formatAlasanTidakHadir(r);
+        const komuniRumah = Boolean(r.komuni_di_rumah);
+        const isSituasional = !absent && r.status_jadwal === 'situasional';
         const isSuspectDup = freq[normalizeKey(r)] > 1;
+
+        const sessionsOrAlasanText = absent
+          ? (alasanList.length ? `Tidak ikut: ${alasanList.join(', ')}` : 'Tidak bisa ikut')
+          : (sessions.map(id => JADWAL_META[id]?.shortLabel || id).join(', ') || '-');
+
+        const kebOrKomuniText = absent
+          ? (komuniRumah ? 'Mengharapkan komuni di rumah' : '-')
+          : (kebList.length ? kebList.join(', ') : '-');
+
         const statusParts = [];
         if (isSuspectDup) statusParts.push('Suspect Duplikat');
-        statusParts.push(isSituasional ? 'Belum Yakin / Situasional' : 'Sudah Pasti');
+        if (absent) {
+          statusParts.push('Tidak Bisa Ikut');
+          if (komuniRumah) statusParts.push('Komuni di Rumah');
+        } else {
+          statusParts.push(isSituasional ? 'Belum Yakin / Situasional' : 'Sudah Pasti');
+        }
 
         return {
           ...r,
+          isAbsent: absent,
+          komuniRumah,
+          alasanList,
           sessions,
-          sessionsText: sessions.map(id => JADWAL_META[id]?.shortLabel || id).join(', ') || '-',
+          sessionsText: sessionsOrAlasanText,
           wilayah_lingkungan: `${r.wilayah || ''} — ${r.lingkungan || ''}`,
           isSituasional,
           isSuspectDup,
           statusSort: statusParts.join(' | '),
           transportText: formatTransportText(r),
           kebutuhanList: kebList,
-          kebutuhanText: kebList.length ? kebList.join(', ') : '-'
+          kebutuhanText: kebOrKomuniText
         };
       });
 
@@ -795,14 +867,25 @@
     }
 
     function renderKPIs() {
-      const totalUmat = enrichedRows.reduce((acc, r) => acc + Number(r.jumlah_orang || 0), 0);
-      const totalKK = enrichedRows.length;
-      const totalKeb = enrichedRows.filter(r => r.kebutuhanList.length > 0).length;
+      const hadirRows = enrichedRows.filter(r => !r.isAbsent);
+      const absentRows = enrichedRows.filter(r => r.isAbsent);
+      const komuniRows = absentRows.filter(r => r.komuniRumah);
+
+      const totalUmatHadir = hadirRows.reduce((acc, r) => acc + Number(r.jumlah_orang || 0), 0);
+      const totalKkHadir = hadirRows.length;
+
+      const totalUmatAbsent = absentRows.reduce((acc, r) => acc + Number(r.jumlah_orang || 0), 0);
+      const totalKkAbsent = absentRows.length;
+
+      const totalKomuniKk = komuniRows.length;
+      const totalKomuniUmat = komuniRows.reduce((acc, r) => acc + Number(r.jumlah_orang || 0), 0);
+
+      const totalKeb = hadirRows.filter(r => r.kebutuhanList.length > 0).length;
       const totalDup = enrichedRows.filter(r => r.isSuspectDup).length;
 
       const perJadwal = {};
       Object.keys(JADWAL_META).forEach(id => { perJadwal[id] = 0; });
-      enrichedRows.forEach(r => {
+      hadirRows.forEach(r => {
         r.sessions.forEach(sesiId => {
           perJadwal[sesiId] = (perJadwal[sesiId] || 0) + Number(r.jumlah_orang || 0);
         });
@@ -817,8 +900,15 @@
         }
       });
 
-      document.getElementById('kpi-umat').textContent = totalUmat.toLocaleString('id-ID');
-      document.getElementById('kpi-kk').textContent = totalKK.toLocaleString('id-ID');
+      document.getElementById('kpi-umat').textContent = totalUmatHadir.toLocaleString('id-ID');
+      document.getElementById('kpi-kk-hadir').textContent = `${totalKkHadir.toLocaleString('id-ID')} KK akan hadir`;
+
+      document.getElementById('kpi-absent-umat').textContent = totalUmatAbsent.toLocaleString('id-ID');
+      document.getElementById('kpi-absent-kk').textContent = `${totalKkAbsent.toLocaleString('id-ID')} KK berhalangan`;
+
+      document.getElementById('kpi-komuni').textContent = `${totalKomuniKk.toLocaleString('id-ID')} KK`;
+      document.getElementById('kpi-komuni-umat').textContent = `${totalKomuniUmat.toLocaleString('id-ID')} umat butuh pengiriman`;
+
       document.getElementById('kpi-kebutuhan').textContent = totalKeb.toLocaleString('id-ID');
       document.getElementById('kpi-dup').textContent = totalDup.toLocaleString('id-ID');
 
@@ -841,7 +931,7 @@
         };
       });
 
-      enrichedRows.forEach(r => {
+      enrichedRows.filter(r => !r.isAbsent).forEach(r => {
         const kebs = Array.isArray(r.kebutuhan_khusus) ? r.kebutuhan_khusus : [];
         r.sessions.forEach(sesiId => {
           const s = stats[sesiId];
@@ -958,34 +1048,44 @@
     function renderWilayahGrid() {
       const wMap = {};
       Object.entries(WILAYAH_MASTER).forEach(([w, lings]) => {
-        wMap[w] = { umat: 0, kk: 0, lings: {} };
-        lings.forEach(l => { wMap[w].lings[l] = { umat: 0, kk: 0 }; });
+        wMap[w] = { umat: 0, kk: 0, absentUmat: 0, lings: {} };
+        lings.forEach(l => { wMap[w].lings[l] = { umat: 0, kk: 0, absentUmat: 0 }; });
       });
 
       enrichedRows.forEach(r => {
         const w = r.wilayah || 'Lainnya';
         const l = r.lingkungan || 'Lainnya';
-        if (!wMap[w]) wMap[w] = { umat: 0, kk: 0, lings: {} };
-        if (!wMap[w].lings[l]) wMap[w].lings[l] = { umat: 0, kk: 0 };
-        wMap[w].umat += Number(r.jumlah_orang || 0);
-        wMap[w].kk += 1;
-        wMap[w].lings[l].umat += Number(r.jumlah_orang || 0);
-        wMap[w].lings[l].kk += 1;
+        if (!wMap[w]) wMap[w] = { umat: 0, kk: 0, absentUmat: 0, lings: {} };
+        if (!wMap[w].lings[l]) wMap[w].lings[l] = { umat: 0, kk: 0, absentUmat: 0 };
+
+        if (r.isAbsent) {
+          wMap[w].absentUmat += Number(r.jumlah_orang || 0);
+          wMap[w].lings[l].absentUmat += Number(r.jumlah_orang || 0);
+        } else {
+          wMap[w].umat += Number(r.jumlah_orang || 0);
+          wMap[w].kk += 1;
+          wMap[w].lings[l].umat += Number(r.jumlah_orang || 0);
+          wMap[w].lings[l].kk += 1;
+        }
       });
 
       document.getElementById('wilayah-grid').innerHTML = Object.entries(wMap).map(([wName, wData]) => {
-        const lingRows = Object.entries(wData.lings).map(([lName, lData]) => `
-          <div class="ling-row">
-            <span>${escapeHtml(lName)}</span>
-            <strong>${lData.umat} orang (${lData.kk} KK)</strong>
-          </div>
-        `).join('');
+        const lingRows = Object.entries(wData.lings).map(([lName, lData]) => {
+          const absentNote = lData.absentUmat > 0 ? ` • Tdk hadir: ${lData.absentUmat}` : '';
+          return `
+            <div class="ling-row">
+              <span>${escapeHtml(lName)}</span>
+              <strong>${lData.umat} hadir (${lData.kk} KK)${absentNote}</strong>
+            </div>
+          `;
+        }).join('');
 
+        const wAbsentNote = wData.absentUmat > 0 ? ` • Tdk hadir: ${wData.absentUmat}` : '';
         return `
           <div class="wilayah-box">
             <div class="wilayah-top">
               <span>${escapeHtml(wName)}</span>
-              <span>${wData.umat.toLocaleString('id-ID')} orang &bull; ${wData.kk.toLocaleString('id-ID')} KK</span>
+              <span>${wData.umat.toLocaleString('id-ID')} hadir (${wData.kk.toLocaleString('id-ID')} KK)${wAbsentNote}</span>
             </div>
             <div class="ling-list">${lingRows}</div>
           </div>
@@ -1001,12 +1101,15 @@
       const fStatus = document.getElementById('filter-status').value;
 
       const filtered = enrichedRows.filter(r => {
-        if (fJadwal && !r.sessions.includes(fJadwal)) return false;
+        if (fJadwal && (r.isAbsent || !r.sessions.includes(fJadwal))) return false;
         if (fWilayah && r.wilayah !== fWilayah) return false;
         if (fLingkungan && r.lingkungan !== fLingkungan) return false;
-        if (fStatus === 'pasti' && r.isSituasional) return false;
-        if (fStatus === 'situasional' && !r.isSituasional) return false;
-        if (fStatus === 'needs' && r.kebutuhanList.length === 0) return false;
+        if (fStatus === 'hadir' && r.isAbsent) return false;
+        if (fStatus === 'pasti' && (r.isAbsent || r.isSituasional)) return false;
+        if (fStatus === 'situasional' && (r.isAbsent || !r.isSituasional)) return false;
+        if (fStatus === 'tidak_hadir' && !r.isAbsent) return false;
+        if (fStatus === 'komuni_rumah' && !r.komuniRumah) return false;
+        if (fStatus === 'needs' && (r.isAbsent || r.kebutuhanList.length === 0)) return false;
         if (fStatus === 'dup' && !r.isSuspectDup) return false;
         if (q) {
           const hay = `${r.nama_perwakilan} ${r.wilayah} ${r.lingkungan} ${r.sessionsText} ${r.statusSort} ${r.transportText} ${r.kebutuhanText}`.toLowerCase();
@@ -1063,8 +1166,10 @@
       const summaryStatsEl = document.getElementById('filter-summary-stats');
 
       const totalKk = rows.length;
-      const totalUmat = rows.reduce((sum, r) => sum + Number(r.jumlah_orang || 0), 0);
-      const totalUnit = rows.reduce((sum, r) => (
+      const totalUmatHadir = rows.filter(r => !r.isAbsent).reduce((sum, r) => sum + Number(r.jumlah_orang || 0), 0);
+      const totalUmatAbsent = rows.filter(r => r.isAbsent).reduce((sum, r) => sum + Number(r.jumlah_orang || 0), 0);
+      const totalKomuniKk = rows.filter(r => r.komuniRumah).length;
+      const totalUnit = rows.filter(r => !r.isAbsent).reduce((sum, r) => (
         sum +
         Number(r.motor_unit || 0) +
         Number(r.mobil_kecil_unit || 0) +
@@ -1077,7 +1182,9 @@
       if (summaryStatsEl) {
         summaryStatsEl.innerHTML = `
           <span><strong>${totalKk.toLocaleString('id-ID')}</strong> Entri / KK</span>
-          <span><strong>${totalUmat.toLocaleString('id-ID')}</strong> Umat</span>
+          <span><strong>${totalUmatHadir.toLocaleString('id-ID')}</strong> Umat Hadir</span>
+          <span><strong>${totalUmatAbsent.toLocaleString('id-ID')}</strong> Tidak Hadir</span>
+          <span><strong>${totalKomuniKk.toLocaleString('id-ID')}</strong> Komuni Rumah</span>
           <span><strong>${totalUnit.toLocaleString('id-ID')}</strong> Unit Transportasi</span>
         `;
       }
@@ -1090,9 +1197,18 @@
       tbody.innerHTML = rows.map(r => {
         const dt = new Date(r.created_at);
         const timeStr = isNaN(dt.getTime()) ? '-' : dt.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-        const certaintyBadge = r.isSituasional
-          ? '<span class="badge-situasional">Belum Yakin / Situasional</span>'
-          : '<span class="badge-ok">Sudah Pasti</span>';
+
+        let statusBadge = '';
+        if (r.isAbsent) {
+          statusBadge = '<span class="badge-absent">Tidak Bisa Ikut</span>';
+          if (r.komuniRumah) {
+            statusBadge += ' <span class="badge-komuni">Komuni di Rumah</span>';
+          }
+        } else {
+          statusBadge = r.isSituasional
+            ? '<span class="badge-situasional">Belum Yakin / Situasional</span>'
+            : '<span class="badge-ok">Sudah Pasti</span>';
+        }
         const dupBadge = r.isSuspectDup ? ' <span class="badge-dup">Suspect Duplikat</span>' : '';
 
         return `
@@ -1104,7 +1220,7 @@
             <td class="num"><strong>${r.jumlah_orang}</strong></td>
             <td>${escapeHtml(r.transportText)}</td>
             <td>${escapeHtml(r.kebutuhanText)}</td>
-            <td>${certaintyBadge}${dupBadge}</td>
+            <td>${statusBadge}${dupBadge}</td>
             <td>
               <button type="button" class="btn btn-danger-sm" onclick="deleteSingleRow('${r.id}')">Hapus</button>
             </td>
@@ -1192,11 +1308,14 @@
       const rows = getFilteredRows();
       const headers = [
         'Waktu Input',
+        'Status Kehadiran',
         'Nama Perwakilan',
         'Wilayah',
         'Lingkungan',
         'Jadwal Misa Dipilih',
         'Kepastian Jadwal',
+        'Alasan Tidak Hadir',
+        'Komuni di Rumah',
         'Jumlah Orang',
         'Motor',
         'Mobil Kecil',
@@ -1214,11 +1333,14 @@
       rows.forEach(r => {
         csvLines.push([
           r.created_at,
+          r.isAbsent ? 'Tidak Bisa Ikut' : 'Akan Hadir',
           r.nama_perwakilan,
           r.wilayah,
           r.lingkungan,
-          r.sessionsText,
-          r.isSituasional ? 'Belum Yakin / Situasional' : 'Sudah Pasti',
+          r.isAbsent ? '' : r.sessionsText,
+          r.isAbsent ? '' : (r.isSituasional ? 'Belum Yakin / Situasional' : 'Sudah Pasti'),
+          r.isAbsent ? r.alasanList.join('; ') : '',
+          r.komuniRumah ? 'YA' : 'TIDAK',
           r.jumlah_orang,
           r.motor_unit,
           r.mobil_kecil_unit,
