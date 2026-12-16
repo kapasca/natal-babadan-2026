@@ -602,6 +602,12 @@ document.querySelectorAll("th.sortable").forEach((th) => {
   });
 });
 
+function truncateTableText(value, maxLength = 25) {
+  const text = String(value ?? "");
+  const characters = Array.from(text);
+  return characters.length > maxLength ? `${characters.slice(0, maxLength).join("")}...` : text;
+}
+
 function renderDetailTable() {
   const rows = getFilteredRows();
   const tbody = document.getElementById("detail-table-body");
@@ -631,7 +637,7 @@ function renderDetailTable() {
   }
 
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:20px; color:#5A645F;">Tidak ada data yang cocok dengan filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" title="Tidak ada data yang cocok dengan filter." style="text-align:center; padding:20px; color:#5A645F;">Tidak ada data yang cocok dengan filter.</td></tr>';
     return;
   }
 
@@ -639,6 +645,19 @@ function renderDetailTable() {
     .map((r) => {
       const dt = new Date(r.created_at);
       const timeStr = isNaN(dt.getTime()) ? "-" : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+      const timeTooltip = isNaN(dt.getTime()) ? "-" : dt.toLocaleString("id-ID");
+      const fullName = String(r.nama_perwakilan ?? "");
+      const fullWilayah = String(r.wilayah ?? "");
+      const fullLingkungan = String(r.lingkungan ?? "");
+      const fullLocation = `${fullWilayah} — ${fullLingkungan}`;
+      const wilayahDisplay = fullWilayah.replace(/\bWilayah\b/g, "Wil.");
+      const lingkunganDisplay = fullLingkungan.replace(/\bLingkungan\b/g, "Lgk.");
+      const scheduleTooltip = r.isAbsent
+        ? r.sessionsText
+        : r.sessions.map((id) => JADWAL_META[id]?.fullLabel || id).join("; ") || "-";
+      const numberText = String(r.jumlah_orang ?? "-");
+      const transportText = String(r.transportText ?? "");
+      const fullNeedsText = String(r.kebutuhanText ?? "");
 
       let statusBadge = "";
       if (r.isAbsent) {
@@ -650,19 +669,30 @@ function renderDetailTable() {
         statusBadge = r.isSituasional ? '<span class="badge-situasional">Belum Yakin / Situasional</span>' : '<span class="badge-ok">Sudah Pasti</span>';
       }
       const dupBadge = r.isSuspectDup ? ' <span class="badge-dup">Dugaan Duplikat</span>' : "";
+      const scheduleText = r.isAbsent
+        ? r.sessionsText
+        : r.sessions
+            .map((id) => (JADWAL_META[id]?.shortLabel || id).replace(/\s•\s/g, ", "))
+            .join("\u00a0\u00a0•\u00a0\u00a0") || "-";
+      const statusTooltipParts = [
+        r.isAbsent ? "Tidak Bisa Ikut" : r.isSituasional ? "Belum Yakin / Situasional" : "Sudah Pasti"
+      ];
+      if (r.komuniRumah) statusTooltipParts.push("Komuni di Rumah");
+      if (r.isSuspectDup) statusTooltipParts.push("Dugaan Duplikat");
+      const statusTooltip = statusTooltipParts.join("; ");
 
       return `
     <tr>
-      <td>${escapeHtml(timeStr)}</td>
-      <td><strong>${escapeHtml(r.nama_perwakilan)}</strong></td>
-      <td>${escapeHtml(r.wilayah)} — ${escapeHtml(r.lingkungan)}</td>
-      <td>${escapeHtml(r.sessionsText)}</td>
-      <td class="num"><strong>${r.jumlah_orang}</strong></td>
-      <td>${escapeHtml(r.transportText)}</td>
-      <td>${escapeHtml(r.kebutuhanText)}</td>
-      <td>${statusBadge}${dupBadge}</td>
-      <td>
-        <button type="button" class="btn btn-danger-sm" onclick="deleteSingleRow('${r.id}')">Hapus</button>
+      <td title="${escapeHtml(timeTooltip)}">${escapeHtml(timeStr)}</td>
+      <td title="${escapeHtml(fullName)}"><strong>${escapeHtml(truncateTableText(fullName))}</strong></td>
+      <td title="${escapeHtml(fullLocation)}">${escapeHtml(wilayahDisplay)} — ${escapeHtml(lingkunganDisplay)}</td>
+      <td title="${escapeHtml(scheduleTooltip)}">${escapeHtml(scheduleText)}</td>
+      <td class="num num-center" title="${escapeHtml(numberText)}"><strong>${escapeHtml(numberText)}</strong></td>
+      <td title="${escapeHtml(transportText)}">${escapeHtml(transportText)}</td>
+      <td title="${escapeHtml(statusTooltip)}">${statusBadge}${dupBadge}</td>
+      <td title="${escapeHtml(fullNeedsText)}">${escapeHtml(truncateTableText(fullNeedsText))}</td>
+      <td title="Hapus">
+        <button type="button" class="btn btn-danger-sm" title="Hapus" onclick="deleteSingleRow('${r.id}')">Hapus</button>
       </td>
     </tr>
   `;

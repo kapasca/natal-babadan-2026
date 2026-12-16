@@ -341,9 +341,14 @@ th.sortable:hover {
 }
 
 .num {
-  text-align: right;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
+
+.num-center {
+  text-align: center;
+}
+
 .total-row td {
   font-weight: 800;
   background: #f4f0e8;
