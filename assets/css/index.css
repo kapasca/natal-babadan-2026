@@ -752,7 +752,7 @@ body.focus-mode::before {
 .live-strip-heading {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -832,7 +832,7 @@ body.focus-mode::before {
   border-right-color: transparent;
   border-radius: 50%;
   content: "";
-  animation: live-spinner-rotate 0.8s linear infinite;
+  animation: live-spinner-rotate 1.5s linear infinite;
 }
 
 @keyframes live-spinner-rotate {

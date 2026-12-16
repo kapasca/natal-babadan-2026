@@ -102,7 +102,7 @@ const liveFocusToggle = document.getElementById("live-focus-toggle");
 const liveClock = document.getElementById("live-clock");
 const liveStatus = document.getElementById("live-status");
 let rekapFetchInProgress = false;
-const SYNC_STATUS_MIN_VISIBLE_MS = 650;
+const SYNC_STATUS_MIN_VISIBLE_MS = 1500;
 
 function updateLiveClock() {
   const now = new Date();
