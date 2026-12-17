@@ -145,6 +145,34 @@
             <div class="card form-group">
               <label class="form-label"> 5. Transportasi yang Digunakan <span class="req">*</span> </label>
               <div class="transport-list" id="transport-list">
+                <div class="transport-item" data-key="jalan_kaki">
+                  <div class="transport-row">
+                    <label class="check-label">
+                      <input type="checkbox" class="transport-check" value="jalan_kaki" />
+                      <span>Jalan kaki</span>
+                    </label>
+                    <div class="stepper">
+                      <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi pejalan kaki">&minus;</button>
+                      <input type="number" class="transport-qty" min="1" max="50" step="1" value="1" aria-label="Jumlah kelompok jalan kaki" />
+                      <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah pejalan kaki">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="transport-item" data-key="angkot_online">
+                  <div class="transport-row">
+                    <label class="check-label">
+                      <input type="checkbox" class="transport-check" value="angkot_online" />
+                      <span>Drop Off</span>
+                    </label>
+                    <div class="stepper">
+                      <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi kendaraan">&minus;</button>
+                      <input type="number" class="transport-qty" min="1" max="30" step="1" value="1" aria-label="Jumlah kendaraan" />
+                      <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah kendaraan">+</button>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="transport-item" data-key="motor">
                   <div class="transport-row">
                     <label class="check-label">
@@ -183,34 +211,6 @@
                       <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi mobil besar">&minus;</button>
                       <input type="number" class="transport-qty" min="1" max="20" step="1" value="1" aria-label="Jumlah unit mobil besar" />
                       <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah mobil besar">+</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="transport-item" data-key="jalan_kaki">
-                  <div class="transport-row">
-                    <label class="check-label">
-                      <input type="checkbox" class="transport-check" value="jalan_kaki" />
-                      <span>Jalan kaki</span>
-                    </label>
-                    <div class="stepper">
-                      <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi pejalan kaki">&minus;</button>
-                      <input type="number" class="transport-qty" min="1" max="50" step="1" value="1" aria-label="Jumlah kelompok jalan kaki" />
-                      <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah pejalan kaki">+</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="transport-item" data-key="angkot_online">
-                  <div class="transport-row">
-                    <label class="check-label">
-                      <input type="checkbox" class="transport-check" value="angkot_online" />
-                      <span>Drop Off</span>
-                    </label>
-                    <div class="stepper">
-                      <button type="button" class="stepper-btn" data-dir="-1" aria-label="Kurangi kendaraan">&minus;</button>
-                      <input type="number" class="transport-qty" min="1" max="30" step="1" value="1" aria-label="Jumlah kendaraan" />
-                      <button type="button" class="stepper-btn" data-dir="1" aria-label="Tambah kendaraan">+</button>
                     </div>
                   </div>
                 </div>

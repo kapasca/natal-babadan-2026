@@ -39,7 +39,7 @@ body {
 .wrap {
   max-width: 1260px;
   margin: 0 auto;
-  padding: 16px 14px;
+  padding: 0 15px 15px 15px;
 }
 
 .login-shell {
@@ -131,11 +131,6 @@ select:focus {
   color: var(--text);
   border-color: var(--border-strong);
 }
-.btn-export {
-  background: var(--primary-soft);
-  color: var(--primary);
-  border-color: #bdd8ce;
-}
 .btn-danger {
   background: var(--danger);
   color: #ffffff;
@@ -169,54 +164,209 @@ select:focus {
   display: none;
 }
 
-.topbar {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 16px 18px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
-  display: flex;
-  justify-content: space-between;
+.admin-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  flex-wrap: wrap;
   gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: linear-gradient(145deg, #1f5c47 0%, #154032 100%);
+  border: 1px solid #164435;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow);
+  color: #ffffff;
+}
+
+.admin-navbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.admin-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-live-badge {
+  gap: 7px;
+}
+
+.admin-live-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: #5eead4;
+  animation: admin-live-pulse 1.8s infinite;
+}
+
+#admin-live-clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+
+#admin-live-status {
+  display: inline-flex;
+  font-size: 15px;
+  width: 40px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+#admin-live-status.is-syncing {
+  font-size: 0;
+}
+
+#admin-live-status.is-syncing::after {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  content: "";
+  animation: admin-spinner-rotate 2.7s linear infinite;
+}
+
+#admin-live-status.live-status-error {
+  color: #ffd0c8;
+  font-size: 0;
+}
+
+#admin-live-status.live-status-error::after {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  content: "!";
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.topbar {
+  margin-top: 30px;
+  margin-bottom: 35px;
 }
 
 .topbar h1 {
-  margin: 6px 0 0 0;
-  font-size: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  margin: 0;
+  font-size: 27px;
   font-weight: 800;
+  line-height: 1.12;
+  text-align: center;
 }
-.topbar-sub {
-  margin: 3px 0 0 0;
-  font-size: 13px;
+
+.topbar h1 small {
   color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
 }
+
 .topbar-actions {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
-.live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
+.topbar-actions .btn {
+  min-height: 35px;
+  padding: 7px 15px;
 }
 
-.dot {
-  width: 8px;
-  height: 8px;
+#refresh-btn {
+  min-width: 120px;
+}
+
+.sync-btn-spinner {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
   border-radius: 50%;
-  background: #1d8f63;
+}
+
+#refresh-btn.is-syncing {
+  cursor: progress;
+}
+
+#refresh-btn.is-syncing .sync-btn-spinner {
+  display: inline-block;
+  animation: sync-button-spin 2s linear infinite;
+}
+
+#refresh-btn.is-syncing .sync-btn-label {
+  display: none;
+}
+
+#detail-section {
+  scroll-margin-top: 72px;
+}
+
+.admin-menu-toggle {
+  display: none;
+}
+
+@keyframes admin-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sync-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes admin-live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(94, 234, 212, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-live-dot,
+  #admin-live-status.is-syncing::after,
+  #refresh-btn.is-syncing .sync-btn-spinner {
+    animation: none;
+  }
 }
 
 .kpi-grid {
@@ -239,6 +389,83 @@ select:focus {
 @media (max-width: 440px) {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .admin-navbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 9px 10px;
+  }
+
+  .admin-menu-toggle {
+    display: inline-flex;
+    width: 40px;
+    min-height: 40px;
+    padding: 8px;
+  }
+
+  .admin-menu-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .admin-navbar .topbar-actions {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    display: none;
+    min-width: 180px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .admin-navbar.menu-open .topbar-actions {
+    display: flex;
+  }
+
+  .admin-navbar .topbar-actions .btn {
+    justify-content: flex-start;
+  }
+
+  .topbar h1 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 400px) {
+  .admin-navbar-meta {
+    gap: 6px;
+  }
+
+  .admin-live-badge {
+    min-height: 35px;
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+
+  .admin-navbar .btn {
+    min-height: 36px;
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .topbar {
+    padding: 14px;
+  }
+
+  .topbar h1 {
+    font-size: 21px;
+  }
+
+  .topbar h1 small {
+    font-size: 12px;
   }
 }
 

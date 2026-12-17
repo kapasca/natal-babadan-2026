@@ -10,11 +10,13 @@ let enrichedRows = [];
 let realtimeChannel = null;
 let sortState = { key: "created_at", dir: "desc" };
 let isLoadingData = false;
+let manualSyncRequested = false;
 let hasCompleteDataSnapshot = false;
 let reloadAfterCurrentLoad = false;
 let realtimeRefreshTimer = null;
 const ADMIN_PAGE_SIZE = 500;
 const REALTIME_REFRESH_DELAY_MS = 3000;
+const SYNC_STATUS_MIN_VISIBLE_MS = 2700;
 const ADMIN_SELECT_COLUMNS = [
   "id",
   "created_at",
@@ -44,6 +46,51 @@ const ADMIN_SELECT_COLUMNS = [
 const filterJadwalEl = document.getElementById("filter-jadwal");
 const filterWilayahEl = document.getElementById("filter-wilayah");
 const filterLingkunganEl = document.getElementById("filter-lingkungan");
+const adminLiveStatus = document.getElementById("admin-live-status");
+const adminLiveClock = document.getElementById("admin-live-clock");
+const syncButton = document.getElementById("refresh-btn");
+const adminNavbar = document.querySelector(".admin-navbar");
+const adminMenuToggle = document.getElementById("admin-menu-toggle");
+
+function setAdminMenuOpen(isOpen) {
+  adminNavbar.classList.toggle("menu-open", isOpen);
+  adminMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  adminMenuToggle.setAttribute("aria-label", isOpen ? "Tutup menu tindakan" : "Buka menu tindakan");
+}
+
+adminMenuToggle.addEventListener("click", () => {
+  setAdminMenuOpen(!adminNavbar.classList.contains("menu-open"));
+});
+
+adminNavbar.querySelector(".topbar-actions").addEventListener("click", (event) => {
+  const actionButton = event.target instanceof Element ? event.target.closest("button") : null;
+  if (actionButton?.id === "refresh-btn" && isLoadingData) return;
+  if (actionButton) setAdminMenuOpen(false);
+});
+
+document.addEventListener("click", (event) => {
+  if (!adminNavbar.contains(event.target)) setAdminMenuOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setAdminMenuOpen(false);
+});
+
+document.getElementById("view-detail-btn").addEventListener("click", () => {
+  document.getElementById("detail-section").scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start"
+  });
+});
+
+function updateAdminLiveClock() {
+  const now = new Date();
+  const pad = (value) => String(value).padStart(2, "0");
+  adminLiveClock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+}
+
+updateAdminLiveClock();
+setInterval(updateAdminLiveClock, 1000);
 
 Object.entries(JADWAL_META).forEach(([id, meta]) => {
   const opt = document.createElement("option");
@@ -111,7 +158,6 @@ sb.auth.onAuthStateChange(async (_event, session) => {
   if (session && session.user) {
     loginView.style.display = "none";
     dashboardView.style.display = "block";
-    document.getElementById("admin-user-info").textContent = `Akun: ${session.user.email}`;
     subscribeRealtime();
     await loadAllData();
   } else {
@@ -142,8 +188,16 @@ async function loadAllData() {
 
   isLoadingData = true;
   hasCompleteDataSnapshot = false;
+  const isManualSync = manualSyncRequested;
+  const syncStartedAt = Date.now();
+  adminLiveStatus.textContent = "";
+  adminLiveStatus.classList.add("is-syncing");
+  adminLiveStatus.classList.remove("live-status-error");
+  adminLiveStatus.setAttribute("aria-label", "Menyinkronkan data dashboard");
+  adminLiveStatus.title = "Mengambil dan menyinkronkan semua data...";
   const loadedRows = [];
   let offset = 0;
+  let hasLoadError = false;
 
   try {
     while (true) {
@@ -165,11 +219,42 @@ async function loadAllData() {
     hasCompleteDataSnapshot = true;
     enrichAndRender();
   } catch (err) {
+    hasLoadError = true;
     hasCompleteDataSnapshot = false;
     console.error("Gagal memuat data dashboard:", err);
     alert("Gagal mengambil data: " + err.message);
   } finally {
+    if (isManualSync) {
+      const remainingButtonTime = 2000 - (Date.now() - syncStartedAt);
+      if (remainingButtonTime > 0) {
+        await new Promise((resolve) => setTimeout(resolve, remainingButtonTime));
+      }
+      if (!reloadAfterCurrentLoad) {
+        syncButton.classList.remove("is-syncing");
+        syncButton.setAttribute("aria-busy", "false");
+        manualSyncRequested = false;
+      }
+    }
+
+    const remainingVisibleTime = SYNC_STATUS_MIN_VISIBLE_MS - (Date.now() - syncStartedAt);
+    if (remainingVisibleTime > 0) {
+      await new Promise((resolve) => setTimeout(resolve, remainingVisibleTime));
+    }
+
+    adminLiveStatus.classList.remove("is-syncing");
+    adminLiveStatus.classList.toggle("live-status-error", hasLoadError);
+    if (hasLoadError) {
+      adminLiveStatus.textContent = "";
+      adminLiveStatus.setAttribute("aria-label", "Gagal menyinkronkan data dashboard");
+      adminLiveStatus.title = "Sinkronisasi gagal. Periksa koneksi, lalu coba refresh.";
+    } else {
+      adminLiveStatus.removeAttribute("aria-label");
+      adminLiveStatus.textContent = "LIVE";
+      adminLiveStatus.title = `Data berhasil disinkronkan pukul ${adminLiveClock.textContent}`;
+    }
+
     isLoadingData = false;
+    if (adminNavbar.classList.contains("menu-open")) setAdminMenuOpen(false);
     if (reloadAfterCurrentLoad) {
       reloadAfterCurrentLoad = false;
       scheduleRealtimeRefresh();
@@ -782,7 +867,12 @@ executeResetBtn.addEventListener("click", async () => {
   }
 });
 
-document.getElementById("refresh-btn").addEventListener("click", loadAllData);
+syncButton.addEventListener("click", () => {
+  manualSyncRequested = true;
+  syncButton.classList.add("is-syncing");
+  syncButton.setAttribute("aria-busy", "true");
+  loadAllData();
+});
 document.getElementById("search-input").addEventListener("input", renderDetailTable);
 filterJadwalEl.addEventListener("change", renderDetailTable);
 filterLingkunganEl.addEventListener("change", renderDetailTable);

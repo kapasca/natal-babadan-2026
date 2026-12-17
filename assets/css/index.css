@@ -434,7 +434,14 @@ select:focus {
 
 .transport-list {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 9px;
+}
+
+@media (max-width: 620px) {
+  .transport-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 .transport-item {
@@ -839,7 +846,7 @@ body.focus-mode::before {
   border-right-color: transparent;
   border-radius: 50%;
   content: "";
-  animation: live-spinner-rotate 1.5s linear infinite;
+  animation: live-spinner-rotate 2.7s linear infinite;
 }
 
 @keyframes live-spinner-rotate {

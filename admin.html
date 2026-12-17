@@ -31,17 +31,29 @@
     </div>
 
     <div class="wrap" id="dashboard-view">
+      <nav class="admin-navbar" aria-label="Navigasi dashboard">
+        <div class="admin-navbar-meta">
+          <span class="admin-live-badge" title="Pembaruan data secara realtime">
+            <span class="admin-live-dot" aria-hidden="true"></span>
+            <span id="admin-live-status" role="status" aria-label="LIVE">LIVE</span>
+            <time id="admin-live-clock" aria-label="Jam saat ini">--:--:--</time>
+          </span>
+        </div>
+        <button type="button" class="btn btn-light admin-menu-toggle" id="admin-menu-toggle" aria-label="Buka menu tindakan" aria-controls="admin-actions" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="topbar-actions" id="admin-actions">
+          <button type="button" class="btn btn-light" id="view-detail-btn">Lihat Entri Data</button>
+          <button type="button" class="btn btn-light" id="refresh-btn" aria-busy="false"><span class="sync-btn-spinner" aria-hidden="true"></span><span class="sync-btn-label">Synchronize</span></button>
+          <button type="button" class="btn btn-light" id="export-csv-btn">Export CSV</button>
+          <button type="button" class="btn btn-danger" id="logout-btn">Keluar</button>
+        </div>
+      </nav>
+
       <header class="topbar">
-        <div>
-          <span class="live-badge"><span class="dot"></span> Realtime</span>
-          <h1>Dashboard Misa Natal 2026 — Gereja St. Petrus &amp; Paulus Babadan Yogyakarta</h1>
-          <p class="topbar-sub" id="admin-user-info">Memuat sesi panitia...</p>
-        </div>
-        <div class="topbar-actions">
-          <button type="button" class="btn btn-light" id="refresh-btn">Refresh</button>
-          <button type="button" class="btn btn-export" id="export-csv-btn">Export CSV</button>
-          <button type="button" class="btn btn-light" id="logout-btn">Keluar</button>
-        </div>
+        <h1><span>Dashboard Misa Natal 2026</span><small>Gereja St. Petrus &amp; Paulus Babadan Yogyakarta</small></h1>
       </header>
 
       <section class="kpi-grid">
@@ -131,7 +143,7 @@
         <div class="wilayah-grid" id="wilayah-grid"></div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="detail-section">
         <h2 class="panel-title">4. Data Rinci Entri Umat (Hadir &amp; Tidak Bisa Ikut)</h2>
         <p class="panel-desc">Filter berdasarkan nama, jadwal misa, wilayah, lingkungan, atau status (termasuk filter penerima komuni di rumah). Klik judul kolom untuk mengurutkan.</p>
 
